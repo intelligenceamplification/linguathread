@@ -121,10 +121,15 @@ export default function ListenButton({ text: requestedText, language, contextTex
   selectedClip.current = approved ? { key: clipKey, clip: approved } : null;
   independentPlayback.current = Boolean(approved?.reviewedAt) && approved?.normalizedText === normalizeAudioText(requestedText);
   if (approved) setContextModel({ key: activeTextKey, text: approved.text });
-  setLiveRateAvailable(Boolean(approved) && (!nativeHandler() || nativeAudioVersion() >= 2));
+  // The iOS bridge only accepts catalog URLs and legacy pack paths. A web
+  // asset can still play in WKWebView while the native catalog refreshes.
+  const useNativeClip = Boolean(approved && nativeHandler() && supportsNativeClip() && (
+   approved.url.startsWith("linguathread-audio://pack/") || approved.url.startsWith("/audio/packs/")
+  ));
+  setLiveRateAvailable(Boolean(approved) && (!useNativeClip || nativeAudioVersion() >= 2));
   if (approved) {
    const native = nativeHandler();
-   if (native && supportsNativeClip()) {
+   if (native && useNativeClip) {
     native.postMessage({ action: "playClip", url: approved.url, language, rate, requestID: nativeRequest.current });
     return;
    }
