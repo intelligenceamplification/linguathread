@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { LessonDefinition } from "./curriculum";
 import { normalizeReviewAnswer, reviewWordBank, reviewDirection } from "./review-language";
-import { edgeEvidenceKey, reviewQueue, reviewTasks, type LearnerModel, type ReviewItem, type ReviewTask } from "./learning-engine";
+import { edgeEvidenceKey, reviewEnglishMeaning, reviewQueue, reviewTasks, type LearnerModel, type ReviewItem, type ReviewTask } from "./learning-engine";
 import ListenButton from "./listen-button";
 import ReviewPhraseBuilder from "./review-phrase-builder";
 import { speechLanguage } from "./speech";
@@ -200,6 +200,7 @@ function ReviewResponse({ session, item, task, position, tasks, supportedByEarli
   useEffect(() => { started.current = Date.now(); }, []);
   const listening = task.edge.fromModality === "audio" && !textFallback;
   const locked = status === "correct" || status === "revealed";
+  const englishMeaning = reviewEnglishMeaning(task, locked && !textFallback);
   function check() {
     if (!restored || !response.trim() || locked || (listening && !heard)) return;
     const correct = (listeningBuild ? [task.prompt] : task.accepted).some(value => normalizeReviewAnswer(value, tileLanguage) === normalizeReviewAnswer(response, tileLanguage));
@@ -222,6 +223,7 @@ function ReviewResponse({ session, item, task, position, tasks, supportedByEarli
     <h1 className="exercise-title">{listening ? "Build what you heard." : task.edge.toModality === "meaning" ? "Build the meaning." : "Build the phrase."}</h1>
     {!listening && <p className="review-prompt">{task.prompt.replace(/^Translate:\s*/i, "")}</p>}
     {position > 1 && <p className="review-note">Same meaning, another language. This is guided stacking practice.</p>}
+    {!listening && englishMeaning && <p className="review-meaning"><span>English meaning</span> <span lang="en">{englishMeaning}</span></p>}
     {listening && <>
       <ListenButton text={task.prompt} language={speechLanguage(task.edge.fromLanguage) || "en"} approvedOnly
         onComplete={reviewed => { setHeard(true); setReviewedAudio(Boolean(reviewed)); }} onError={() => setAudioError(true)} />
@@ -236,7 +238,8 @@ function ReviewResponse({ session, item, task, position, tasks, supportedByEarli
     {hinted && !locked && <p className="review-note">{task.hint || (task.edge.toLanguage === "Vietnamese" ? item.lesson.bridgeMastery.hint : item.lesson.transform.hint)}</p>}
     {locked && <div className="feedback" role="status"><div>
       <p>{status === "correct" ? (independent ? "Correct · reconstructed independently." : "Correct with support. Check it from memory again later.") : "Model revealed · no independent success recorded."}</p>
-      {listening && <p>{task.prompt}</p>}
+      {listening && status === "correct" && <p>{task.prompt}</p>}
+      {listening && englishMeaning && <p className="review-meaning"><span>English meaning</span> <span lang="en">{englishMeaning}</span></p>}
       {/* Showing a checked answer can support later tasks in this short round. */}
       {status === "revealed" && <p>{listeningBuild ? task.prompt : task.answer}</p>}
     </div><button className="text-action" onClick={onNext}>{position < tasks.length ? `Next: ${taskTitle(tasks[position])} →` : "See review summary →"}</button></div>}

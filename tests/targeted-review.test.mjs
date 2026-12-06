@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { emptyLearnerModel, recordEvidence, reviewQueue, reviewTasks, selectNextLesson } from "../app/learning-engine.ts";
+import { emptyLearnerModel, recordEvidence, reviewQueue, reviewEnglishMeaning, reviewTasks, selectNextLesson } from "../app/learning-engine.ts";
 
 const lesson = { id: "one", objectiveId: "one", title: "Time together", skill: "belief", prerequisites: [],
   sentence: { anchor: "Time together is important.", target: "El tiempo juntos es importante.", bridge: "Thời gian bên nhau rất quan trọng." },
@@ -99,4 +99,31 @@ test('English is eligible only when the precise review exercise is authored', ()
   const item = reviewQueue([authored], model, ['English'], now)[0];
   assert.equal(reviewTasks(item, ['English'])[0].id, 'english-authored');
   assert.equal(reviewTasks(item, ['English'])[0].hint, 'Start with the subject.');
+});
+
+test("English meaning is revealed after listening and stays available in both stacking steps", () => {
+  const grewUp = { ...lesson, title: "Where you grew up", sentence: {
+    anchor: "When I was little, I lived near the river.",
+    target: "Cuando era pequeño, vivía cerca del río.",
+    bridge: "Khi còn nhỏ, tôi sống gần sông."
+  } };
+  const listening = { fromLanguage: "Spanish", toLanguage: "English", fromModality: "audio", toModality: "meaning", retrievalType: "recognition" };
+  const item = { lesson: grewUp, evidence: { language: "Spanish", edge: listening } };
+  const [listen, spanish, vietnamese] = reviewTasks(item, ["Spanish", "Vietnamese"]);
+  assert.equal(reviewEnglishMeaning(listen, false), undefined);
+  assert.equal(reviewEnglishMeaning(listen, true), grewUp.sentence.anchor);
+  assert.equal(listen.prompt, grewUp.sentence.target);
+  assert.equal(reviewEnglishMeaning(spanish, false), grewUp.sentence.anchor);
+  assert.equal(reviewEnglishMeaning(vietnamese, false), grewUp.sentence.anchor);
+  assert.equal(vietnamese.prompt, grewUp.sentence.target);
+  assert.deepEqual(vietnamese.accepted, [grewUp.sentence.bridge]);
+  assert.equal(vietnamese.edge.toLanguage, "Vietnamese");
+  assert.equal(reviewTasks(item, ["Spanish"]).length, 1);
+});
+
+test("an authored English response never displays its answer as a meaning cue", () => {
+  const edge = { fromLanguage: "Spanish", toLanguage: "English", fromModality: "written", toModality: "written", retrievalType: "production" };
+  const authored = { ...lesson, reviewExercises: [{ id: "english-authored", language: "English", prompt: lesson.sentence.target, answer: lesson.sentence.anchor, accepted: [lesson.sentence.anchor], edge }] };
+  const [task] = reviewTasks({ lesson: authored, evidence: { language: "English", edge } }, ["English", "Spanish", "Vietnamese"]);
+  assert.equal(reviewEnglishMeaning(task, false), undefined);
 });

@@ -282,7 +282,13 @@ export function selectNextLesson(
 }
 
 export type ReviewItem = { lesson: LessonDefinition; evidence: SkillEvidence; reason: "Needs strengthening" | "Due for recall" };
-export type ReviewTask = { id: string; prompt: string; answer: string; accepted: string[]; language: string; edge: RetrievalEdge; hint?: string };
+export type ReviewTask = { id: string; prompt: string; answer: string; accepted: string[]; language: string; edge: RetrievalEdge; hint?: string; meaningAnchor?: string };
+
+/** Reveal the translation after a listening build, or use it to guide stacking. */
+export function reviewEnglishMeaning(task: ReviewTask, checked: boolean): string | undefined {
+  if (task.edge.fromModality === "audio") return checked ? task.meaningAnchor : undefined;
+  return task.meaningAnchor;
+}
 
 /** Focused review is specific to an attempted skill; daily reinforcement shares these records. */
 export function reviewQueue(course: LessonDefinition[], model: LearnerModel, activeLanguages: string[], now = new Date()): ReviewItem[] {
@@ -318,14 +324,14 @@ export function reviewTasks(item: ReviewItem, activeLanguages: string[]): Review
   let focus: ReviewTask;
   if (edge.retrievalType === "transfer") {
     const answer = edge.toLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target;
-    focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer, accepted: [answer], language, edge };
+    focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer, accepted: [answer], language, edge, meaningAnchor: ["Spanish", "Vietnamese"].includes(edge.toLanguage) ? lesson.sentence.anchor : undefined };
   } else if (edge.retrievalType === "reconstruction") {
     focus = { id: "focus", prompt: lesson.transform.prompt, answer: lesson.transform.answer, accepted: lesson.transform.accepted, language, edge };
   } else if (edge.toModality === "written") {
     const model = edge.toLanguage === "Vietnamese" ? lesson.bridgeMastery : lesson.mastery;
     focus = { id: "focus", prompt: edge.toLanguage === "Vietnamese" ? (lesson.bridgeMastery.instruction || lesson.sentence.anchor) : model.prompt, answer: model.answer, accepted: model.accepted, language, edge };
   } else if (edge.fromModality === "audio" || edge.retrievalType === "reverse") {
-    focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer: lesson.sentence.anchor, accepted: [lesson.sentence.anchor], language, edge };
+    focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer: lesson.sentence.anchor, accepted: [lesson.sentence.anchor], language, edge, meaningAnchor: edge.fromModality === "audio" && ["Spanish", "Vietnamese"].includes(edge.fromLanguage) ? lesson.sentence.anchor : undefined };
   } else {
     focus = { id: "focus", prompt: `${lesson.sentence.target}\n\n${lesson.recall.prompt}`, answer: lesson.recall.rescue.answer, accepted: lesson.recall.accepted, language, edge };
   }
@@ -339,7 +345,7 @@ export function reviewTasks(item: ReviewItem, activeLanguages: string[]): Review
       if (edge.retrievalType === "transfer" && edge.toLanguage === to) continue;
       tasks.push({ id: `stack-${to}`, prompt: from === "Spanish" ? lesson.sentence.target : lesson.sentence.bridge,
         answer: to === "Spanish" ? lesson.sentence.target : lesson.sentence.bridge,
-        accepted: [to === "Spanish" ? lesson.sentence.target : lesson.sentence.bridge], language: to,
+        accepted: [to === "Spanish" ? lesson.sentence.target : lesson.sentence.bridge], language: to, meaningAnchor: lesson.sentence.anchor,
         edge: { fromLanguage: from, toLanguage: to, fromModality: "written", toModality: "written", retrievalType: "transfer" } });
     }
   }

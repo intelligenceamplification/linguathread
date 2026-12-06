@@ -823,6 +823,8 @@ button { color: inherit; }
 .review-exercise .phrase-selected button { background: var(--sage); border-color: transparent; }
 
 .review-exercise .review-prompt { font-style: italic; }
+.review-exercise .review-meaning { margin: 12px 0 16px; font-size: 1rem; line-height: 1.55; overflow-wrap: anywhere; }
+.review-exercise .review-meaning > span:first-child { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
 .review-exercise .translation-direction { margin: 0 0 12px; }
 .review-exercise .audio-controls { margin: 8px auto 0; }
 .review-exercise .listen-action { border: 1px solid var(--line); box-shadow: none; }
