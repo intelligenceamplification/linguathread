@@ -22,7 +22,7 @@
     "app/lesson-tools.ts": "4aff051d9636091847d22e776bc26916a46a14f969e01c199d66eee3b305b758",
     "app/instructional-audio-models.ts": "600ac9661bf127319e91d6f73868014bffba3ec67c37851ed4fbca81a4cb9f30",
     "app/page.tsx": "eb73781b59c5858da16ed321807c95d626337f98b271bf6791152fd5bdb1eb3c",
-    "app/review-section.tsx": "40312db3dfb7c145b6bf27e984e8942051699603a1a7d904302cf337e61d77be",
+    "app/review-section.tsx": "552b46be1556aa69e05b1f4ee53a4f70146392b50fd128d70ae1921ceafc8c2e",
     "app/flashcard-round.tsx": "ea61fcaed8e4bc4361bb08a338ca375d5ed0e5cb5992164bde697d8feefc6078",
     "app/reinforcement.ts": "01825615b5b022f9bf2deccf59dd2a4efb0e0684ccb40b63998c0e9b1735f9d6",
     "app/daily-lesson.tsx": "fa325a8818e085edba24512235cdadffd12227bf66b1d554b15a90b3d538d17a",
@@ -1173,6 +1173,6 @@
     "includeWritingFoundations": false,
     "unitCount": 2
   },
-  "fullInventorySha256": "6a35d01dd40e09f16bac4d660350f9040a7f44ca5bacdca0ac656ffce0508c57",
+  "fullInventorySha256": "8bce351112b765d581c3fa4c46044c50e61e8a95c74e3e4dd41eb945ad0969a1",
   "scopePolicySha256": "0b857c26fef58e112a7d1cc2e7d7d4e64692d4d9c9e70170f3bed0b6ad2d6acf"
 }
