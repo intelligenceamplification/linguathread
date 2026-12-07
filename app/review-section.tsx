@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { LessonDefinition } from "./curriculum";
+import { sentenceAnatomyForLesson, type LessonDefinition } from "./curriculum";
+import { UniversalXRay } from "./universal-xray";
+import { languageSentence } from "./lesson-tools";
 import { normalizeReviewAnswer, reviewWordBank, reviewDirection } from "./review-language";
 import { edgeEvidenceKey, reviewEnglishMeaning, reviewQueue, reviewTasks, type LearnerModel, type ReviewItem, type ReviewTask } from "./learning-engine";
 import ListenButton from "./listen-button";
@@ -146,7 +148,7 @@ function ReviewRound({ item, languages, session, onAttempt, onRevealed, onClose,
     <p className="review-note">Guided practice helps you learn. A later independent check confirms what you remember.</p>
     <button className="primary-action" onClick={onFinish}>Back to review →</button>
   </div>;
-  return <ReviewResponse key={position} session={session} item={item} task={tasks[position]} position={position + 1} tasks={tasks} supportedByEarlierReveal={revealed || position > 0}
+  return <ReviewResponse key={position} session={session} item={item} task={tasks[position]} languages={languages} position={position + 1} tasks={tasks} supportedByEarlierReveal={revealed || position > 0}
     onAttempt={(task, correct, supported, latency, eventId) => {
       onAttempt(item, task, correct, supported, session, latency, eventId);
       if (correct) setResults(previous => [...previous, { task, outcome: supported ? "supported" : task.edge.retrievalType === "reconstruction" ? "reconstructed" : "independent" }]);
@@ -155,12 +157,13 @@ function ReviewRound({ item, languages, session, onAttempt, onRevealed, onClose,
     onNext={() => position + 1 < tasks.length ? setPosition(value => value + 1) : setComplete(true)} />;
 }
 
-function ReviewResponse({ session, item, task, position, tasks, supportedByEarlierReveal, onAttempt, onReveal, onClose, onNext }: {
-  session: string; item: ReviewItem; task: ReviewTask; position: number; tasks: ReviewTask[]; supportedByEarlierReveal: boolean;
+function ReviewResponse({ session, item, task, languages, position, tasks, supportedByEarlierReveal, onAttempt, onReveal, onClose, onNext }: {
+  session: string; item: ReviewItem; task: ReviewTask; languages: string[]; position: number; tasks: ReviewTask[]; supportedByEarlierReveal: boolean;
   onAttempt: (task: ReviewTask, correct: boolean, supported: boolean, latency: number, eventId: string) => void;
   onReveal: () => void; onClose: () => void; onNext: () => void;
 }) {
   const [status, setStatus] = useState<"idle" | "retry" | "correct" | "revealed">("idle");
+  const [xrayOpen, setXrayOpen] = useState(false);
   const [heard, setHeard] = useState(false);
   const [reviewedAudio, setReviewedAudio] = useState(false);
   const [audioError, setAudioError] = useState(false);
@@ -201,6 +204,8 @@ function ReviewResponse({ session, item, task, position, tasks, supportedByEarli
   const listening = task.edge.fromModality === "audio" && !textFallback;
   const locked = status === "correct" || status === "revealed";
   const englishMeaning = reviewEnglishMeaning(task, locked && !textFallback);
+  const modelText = languageSentence(item.lesson, tileLanguage);
+  const canInspect = locked && modelText && normalizeReviewAnswer(modelText, tileLanguage) === normalizeReviewAnswer(tileText, tileLanguage);
   function check() {
     if (!restored || !response.trim() || locked || (listening && !heard)) return;
     const correct = (listeningBuild ? [task.prompt] : task.accepted).some(value => normalizeReviewAnswer(value, tileLanguage) === normalizeReviewAnswer(response, tileLanguage));
@@ -236,6 +241,10 @@ function ReviewResponse({ session, item, task, position, tasks, supportedByEarli
     {status === "retry" && <p role="status">{failures >= 2 ? "Consider showing the answer, or try again." : "Not quite. Try again or open a hint."}</p>}
     {!locked && <div className="review-assistance">{failures > 0 && <button className="text-action" onClick={() => { saveNow({ hinted: true }); setHinted(true); }}>Hint</button>}<button className="text-action" onClick={() => { saveNow({ status: "revealed", attempted: true }); setStatus("revealed"); onReveal(); }}>Show answer</button></div>}
     {hinted && !locked && <p className="review-note">{task.hint || (task.edge.toLanguage === "Vietnamese" ? item.lesson.bridgeMastery.hint : item.lesson.transform.hint)}</p>}
+    {canInspect && <button type="button" className="text-action" onClick={() => setXrayOpen(true)}>Inspect this sentence in X-Ray</button>}
+    {canInspect && xrayOpen && <UniversalXRay lesson={item.lesson}
+      showBridge={languages.includes("Vietnamese")} model={sentenceAnatomyForLesson(item.lesson)}
+      initialLanguage={tileLanguage} onClose={() => setXrayOpen(false)} />}
     {locked && <div className="feedback" role="status"><div>
       <p>{status === "correct" ? (independent ? "Correct · reconstructed independently." : "Correct with support. Check it from memory again later.") : "Model revealed · no independent success recorded."}</p>
       {listening && status === "correct" && <p>{task.prompt}</p>}

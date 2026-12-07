@@ -2,10 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { InteractiveSentenceModel } from "./interactive-sentence";
-import { analyzeXRayScope, languageSentence, xrayLanguages, type LessonForTools, type XRayScope } from "./lesson-tools";
+import { analyzeXRayScope, languageSentence, xrayLanguages, xrayWordMatches, type LessonForTools, type XRayScope } from "./lesson-tools";
 import ListenButton from "./listen-button";
 import { speechLanguage } from "./speech";
 import { buildXRayAnalysis, xrayLanguagePattern, xrayRecall, xrayRoleLabels, type XRayUnit } from "./xray-analysis";
+
+import { inspectXRayRange } from "./xray-focus";
 
 type Props = { lesson: LessonForTools; showBridge: boolean; model?: InteractiveSentenceModel; initialLanguage?: string };
 
@@ -51,7 +53,7 @@ export function XRayWorkspace({ lesson, showBridge, model, initialLanguage = "Sp
       <div className="xray-switch xray-languages" role="group" aria-label="X-Ray language">
         {languages.map((item) => <button key={item} type="button" aria-pressed={active === item} onClick={() => setLanguage(item)}>{item}</button>)}
       </div>
-      <XRayStructure key={active} lesson={lesson} language={active} {...analysis} />
+      <XRayStructure key={active} lesson={lesson} language={active} languages={languages} {...analysis} />
     </>}
     {view === "Compare" && <XRayComparison lesson={lesson} languages={languages} {...analysis} />}
     {view === "Practice" && <XRayPractice lesson={lesson} active={active} languages={languages} transfer={analysis.editorial.transfer} />}
@@ -67,8 +69,8 @@ function FullExpression({ lesson, language, primary = false }: { lesson: LessonF
   </div>;
 }
 
-function XRayStructure({ lesson, language, units, clauses, scopes, editorial }: Pick<ReturnType<typeof buildXRayAnalysis>, "units" | "clauses" | "scopes" | "editorial"> & {
-  lesson: LessonForTools; language: string;
+function XRayStructure({ lesson, language, languages, units, clauses, scopes, editorial }: Pick<ReturnType<typeof buildXRayAnalysis>, "units" | "clauses" | "scopes" | "editorial"> & {
+  lesson: LessonForTools; language: string; languages: string[];
 }) {
   const [selection, setSelection] = useState("");
   const [scopeId, setScopeId] = useState("");
@@ -99,6 +101,7 @@ function XRayStructure({ lesson, language, units, clauses, scopes, editorial }: 
       {selected && <XRayUnitDetail unit={selected} language={language} />}
       <details className="xray-disclosure">
         <summary>Inspect a word or phrase</summary>
+        <XRayFocus lesson={lesson} language={language} languages={languages} analysis={{ units, clauses, scopes, editorial }} />
         <label className="xray-scope-field">
           <span>Word or phrase</span>
           <select value={scopeId} onChange={(event) => { setScopeId(event.target.value); setSelection(""); }}>
@@ -119,6 +122,57 @@ function XRayStructure({ lesson, language, units, clauses, scopes, editorial }: 
       </>}
     </details>
   </>;
+}
+
+function XRayFocus({ lesson, language, languages, analysis }: {
+  lesson: LessonForTools; language: string; languages: string[]; analysis: ReturnType<typeof buildXRayAnalysis>;
+}) {
+  const words = xrayWordMatches(languageSentence(lesson, language)).map((word) => word[0]);
+  const [start, setStart] = useState(0);
+  const [end, setEnd] = useState(1);
+  const [confirmed, setConfirmed] = useState(false);
+  const focus = confirmed ? inspectXRayRange(lesson, language, languages, { start, end }, analysis) : null;
+  const label = (word: string, index: number) => `${index + 1}. ${word}`;
+  if (!words.length) return null;
+  return <div>
+    <p>Choose the first and last words of the part you want to inspect.</p>
+    <label className="xray-scope-field">
+      <span>Start at</span>
+      <select aria-label="Start at" value={start} onChange={(event) => {
+        const next = Number(event.target.value);
+        setStart(next); setEnd(next + 1); setConfirmed(false);
+      }}>
+        {words.map((word, index) => <option value={index} key={index}>{label(word, index)}</option>)}
+      </select>
+    </label>
+    <label className="xray-scope-field">
+      <span>End at</span>
+      <select aria-label="End at" value={end} onChange={(event) => { setEnd(Number(event.target.value)); setConfirmed(false); }}>
+        {words.slice(start).map((word, offset) => <option value={start + offset + 1} key={offset}>{label(word, start + offset)}</option>)}
+      </select>
+    </label>
+    <button className="text-action" type="button" onClick={() => setConfirmed(true)}>Explain selection</button>
+    <div aria-live="polite">
+      {focus && <div className="xray-unit-detail">
+        <h4 lang={speechLanguage(language) ?? undefined}>{focus.text}</h4>
+        {focus.explanation && <p>{focus.explanation}</p>}
+        <XRayFocusForms forms={focus.forms} />
+        {focus.parts.map((part, index) => <div key={index}>
+          <p><strong lang={speechLanguage(language) ?? undefined}>{part.text}</strong> · {part.meaning}</p>
+          <p>{part.explanation}</p>
+          <XRayFocusForms forms={part.forms} />
+        </div>)}
+        {!!focus.uncovered.length && <p>No checked explanation for {focus.uncovered.join(", ")} in this selection.
+          {focus.containing.length > 0 && ` Try the larger expression: ${focus.containing.join(" / ")}.`}</p>}
+      </div>}
+    </div>
+  </div>;
+}
+
+function XRayFocusForms({ forms }: { forms?: Record<string, string | undefined> }) {
+  if (!forms) return null;
+  return <>{Object.entries(forms).map(([language, form]) =>
+    <p key={language}>{language}: <span lang={speechLanguage(language) ?? undefined}>{form}</span></p>)}</>;
 }
 
 function XRayUnitDetail({ unit, language }: { unit: XRayUnit; language: string }) {
@@ -144,6 +198,7 @@ function XRayScopeDetail({ lesson, scope }: { lesson: LessonForTools; scope: XRa
     <p>{analysis.syntacticRole}</p>
     <p>{analysis.morphology}</p>
     <p>{analysis.usage}</p>
+    <p>{analysis.contrast}</p>
     {analysis.pronunciation && <p>{analysis.pronunciation}</p>}
     {analysis.transformation && <p>{analysis.transformation}</p>}
   </div>;

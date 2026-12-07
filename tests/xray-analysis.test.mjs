@@ -16,12 +16,12 @@ async function load(name) {
   for (const [, specifier] of compiled.matchAll(/require\("\.\/(.*?)"\)/g)) {
     imports.set(`./${specifier}`, await load(specifier));
   }
-  const module = { exports: {} };
+  const evaluatedModule = { exports: {} };
   const localRequire = createRequire(file);
   const evaluate = vm.runInThisContext(`(function(module, exports, require) { ${compiled}\n})`);
-  evaluate(module, module.exports, (specifier) => imports.get(specifier) ?? localRequire(specifier));
-  dependencies.set(name, module.exports);
-  return module.exports;
+  evaluate(evaluatedModule, evaluatedModule.exports, (specifier) => imports.get(specifier) ?? localRequire(specifier));
+  dependencies.set(name, evaluatedModule.exports);
+  return evaluatedModule.exports;
 }
 
 const { buildXRayAnalysis, xrayRecall } = await load("xray-analysis");
@@ -92,4 +92,54 @@ test("covers every sentence token and constrains alignment to actual wording acr
       }
     }
   }
+});
+
+const intentionId = "a2-u17-4-a-learning-intention-lesson";
+const purpose = {
+  ...curriculum[0], id: intentionId,
+  sentence: {
+    target: "Practico cada día para que las palabras salgan con naturalidad.",
+    bridge: "Tôi luyện tập mỗi ngày để lời nói trở nên tự nhiên.",
+    anchor: "I practice every day so the words come naturally.", note: "",
+  },
+};
+
+test("X-ray inspects an exact Vietnamese selection across two grammatical units", async () => {
+  const { inspectXRayRange } = await load("xray-focus");
+  const snapshot = process.env.XRAY_CURRICULUM_SNAPSHOT;
+  const lesson = snapshot ? JSON.parse(await readFile(snapshot, "utf8")).lessons.find(l => l.id === intentionId) : purpose;
+  const baseline = buildXRayAnalysis(lesson, "Vietnamese", languages);
+  assert.ok(!baseline.scopes.some(item => item.text === "để lời nói"));
+  const exact = inspectXRayRange(lesson, "Vietnamese", languages, { start: 5, end: 8 });
+  assert.equal(exact.text, "để lời nói");
+  assert.deepEqual(exact.parts.map(part => part.text), ["để", "lời nói"]);
+  assert.equal(exact.forms.Spanish, "para que las palabras");
+  assert.match(exact.explanation, /purpose connector \+ subject/);
+  assert.match(exact.parts[1].explanation, /nói means to speak/);
+  assert.deepEqual(exact.uncovered, []);
+  const word = inspectXRayRange(lesson, "Vietnamese", languages, { start: 5, end: 6 });
+  assert.equal(word.parts[0].forms.Spanish, "para que");
+  const whole = inspectXRayRange(lesson, "Vietnamese", languages, { start: 5, end: 12 });
+  assert.equal(whole.text, "để lời nói trở nên tự nhiên");
+  assert.match(whole.explanation, /subjunctive salgan/);
+  const neighboring = inspectXRayRange(lesson, "Vietnamese", languages, { start: 6, end: 10 });
+  assert.deepEqual(neighboring.parts.map(part => part.text), ["lời nói", "trở nên"]);
+  const inactive = inspectXRayRange(lesson, "Vietnamese", ["Vietnamese", "English"], { start: 5, end: 8 });
+  assert.ok(!("Spanish" in inactive.forms));
+  assert.ok(inactive.parts.every(part => !("Spanish" in part.forms)));
+  const single = inspectXRayRange(lesson, "Vietnamese", languages, { start: 7, end: 8 });
+  assert.match(single.parts[0].explanation, /not the main verb/);
+  const unsupported = inspectXRayRange({ ...lesson, id: "no-note", xray: undefined }, "Vietnamese", languages, { start: 7, end: 8 });
+  assert.deepEqual(unsupported.uncovered, ["nói"]);
+  assert.equal(inspectXRayRange(lesson, "Vietnamese", languages, { start: 0, end: 99 }), null);
+});
+
+test("X-ray combines checked components for a new selection without making up a translation", async () => {
+  const { inspectXRayRange } = await load("xray-focus");
+  const result = inspectXRayRange(reference, "Vietnamese", languages, { start: 5, end: 9 });
+  assert.equal(result.text, "mặc dù đề xuất");
+  assert.deepEqual(result.parts.map(part => part.text), ["mặc dù", "đề xuất"]);
+  assert.equal(result.parts[0].forms.Spanish, "aunque");
+  assert.equal(result.parts[1].forms.Spanish, "la propuesta");
+  assert.deepEqual(result.forms, {});
 });
