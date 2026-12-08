@@ -11,6 +11,7 @@ export type ApprovedAudioClip = {
   sampledBatchApproval?: { batchId: string; approvedAt: string };
   voice?: "male" | "female";
   preferred?: boolean;
+  legacyVoiceReplacement?: boolean;
 };
 
 export type ApprovedAudioPack = {
@@ -74,7 +75,10 @@ function selectClip(pack: ApprovedAudioPack | null, text: string, language: Foun
   const matches = pack.clips.filter((clip) => clip.language === language && clip.normalizedText === normalized && !blocked.has(clip.sha256));
   const reviewed = matches.filter((clip) => Boolean(clip.reviewedAt));
   const preferred = reviewed.filter((clip) => clip.preferred);
-  const candidates = preferred.length ? preferred : reviewed.length ? reviewed : matches;
+  const ranked = preferred.length ? preferred : reviewed.length ? reviewed : matches;
+  const candidates = language === "es" && ranked.some(clip => clip.legacyVoiceReplacement)
+    ? [...ranked, ...matches.filter(clip => clip.voice === "male" && !ranked.includes(clip))]
+    : ranked;
   return candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null;
 }
 

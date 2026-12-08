@@ -32,9 +32,16 @@ import CryptoKit
     static func accepts(_ clip: [String: Any], policies: [[String: Any]], blocked: Set<String>) -> Bool {
         guard let language = clip["language"] as? String, ["en", "es", "vi"].contains(language),
               let voice = clip["voice"] as? String,
-              let policy = policies.first(where: { $0["language"] as? String == language && $0["voice"] as? String == voice && $0["referenceSha256"] as? String == clip["voiceReferenceSha256"] as? String }),
+              let policy = policies.first(where: {
+                  $0["language"] as? String == language && $0["voice"] as? String == voice
+                  && $0["referenceSha256"] as? String == clip["voiceReferenceSha256"] as? String
+                  && ($0["backend"] as? String == nil || $0["backend"] as? String == clip["backend"] as? String)
+                  && ($0["recipeSha256"] as? String == nil || $0["recipeSha256"] as? String == clip["recipeSha256"] as? String)
+                  && abs(($0["normalTempo"] as? Double ?? 0) - (clip["normalTempo"] as? Double ?? -1)) < 0.0001
+              }),
               let digest = clip["sha256"] as? String, digest.count == 64,
               digest.allSatisfy({ "0123456789abcdef".contains($0) }), !blocked.contains(digest),
+              ((policy["approvedClipSha256"] as? [String]).map { $0.contains(digest) } ?? true),
               let file = clip["file"] as? String,
               [digest + ".wav", digest + ".m4a"].contains(file),
               clip["url"] as? String == "linguathread-audio://pack/" + file,

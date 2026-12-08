@@ -147,12 +147,27 @@ def accepted_local_policies(root=ROOT):
                              referenceSha256=dora["references"][0]["sha256"],
                              backend=dora["backend"], recipeSha256=digest(dora_path.read_bytes()),
                              normalTempo=dora["speed"]))
+        alternate = root / "audio/spanish-dora-listening-overrides.json"
+        if alternate.exists():
+            review = read(alternate)
+            speed = review["nativeSpeed"]
+            hashes = review["approvedClipSha256"]
+            if speed != .84 or not hashes or len(set(hashes)) != len(hashes) or not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in hashes):
+                raise ValueError("Invalid exact-clip Dora tempo approval.")
+            policy = policies[-1]
+            policies.append(dict(policy, normalTempo=speed,
+                                 recipeSha256=digest((policy["recipeSha256"] + ":native-speed-0.84").encode()),
+                                 approvedClipSha256=hashes))
     return policies
 
 
 def permitted(row, policies, blocked):
     """Conservative preflight; publication additionally runs the real Swift gate."""
-    policy = next((p for p in policies if (p.get("language"), p.get("voice"), p.get("referenceSha256")) == (row.get("language"), row.get("voice"), row.get("voiceReferenceSha256"))), None)
+    policy = next((p for p in policies
+                   if (p.get("language"), p.get("voice"), p.get("referenceSha256")) == (row.get("language"), row.get("voice"), row.get("voiceReferenceSha256"))
+                   and isinstance(row.get("normalTempo"), (float, int)) and abs(row["normalTempo"] - p["normalTempo"]) < .0001
+                   and all(not isinstance(p.get(k), str) or row.get(k) == p[k] for k in ("backend", "recipeSha256"))
+                   and ("approvedClipSha256" not in p or row.get("sha256") in p["approvedClipSha256"])), None)
     sha = row.get("sha256", "")
     if not policy or not re.fullmatch(r"[0-9a-f]{64}", sha) or sha in blocked:
         return False

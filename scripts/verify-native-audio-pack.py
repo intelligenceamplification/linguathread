@@ -35,7 +35,7 @@ def verify(directory, inventory, registry, defects):
         if hashlib.sha256((ROOT / source).read_bytes()).hexdigest() != digest:
             raise ValueError("Audio inventory is stale relative to authored lesson controls.")
     expected = {key(item["language"], item["text"], voice) for item in authored["items"] for language, voice in voices if language == item["language"]}
-    blocked = {row["sha256"] for row in json.loads(defects.read_text())["defects"] if row["status"] == "blocked"}
+    blocked = {row["sha256"] for row in json.loads(defects.read_text())["defects"] if row["status"] == "blocked"} | set(pack.get("blockedAudioSha256", []))
     actual = set()
     for clip in pack["clips"]:
         identity = key(clip["language"], clip["text"], clip["voice"])
@@ -44,11 +44,19 @@ def verify(directory, inventory, registry, defects):
         if clip.get("normalizedText") != identity[1]:
             raise ValueError("Audio lookup text does not match its authored utterance.")
         voice = voices[(clip["language"], clip["voice"])]
-        if voice.get("nativeBackend") and clip.get("backend") != voice["nativeBackend"]:
+        # A specifically listened-to replacement may take the place of an old
+        # female Spanish seed, but must still match a pinned approved policy.
+        is_reviewed_dora = (registry.resolve() == (ROOT / "audio/voice-registry.json").resolve()
+                            and (clip["language"], clip["voice"]) == ("es", "female")
+                            and clip.get("backend") == "Kokoro-82M-es"
+                            and clip.get("qualityCheck") == "human-text-pace-clarity"
+                            and clip.get("voiceApprovalBasis") == "explicit-listening-approval"
+                            and cloud.permitted(clip, policies, blocked))
+        if not is_reviewed_dora and voice.get("nativeBackend") and clip.get("backend") != voice["nativeBackend"]:
             raise ValueError("Superseded Spanish backend in native audio.")
-        if voice.get("nativeRecipePath") and clip.get("recipeSha256") != hashlib.sha256((ROOT / voice["nativeRecipePath"]).read_bytes()).hexdigest():
+        if not is_reviewed_dora and voice.get("nativeRecipePath") and clip.get("recipeSha256") != hashlib.sha256((ROOT / voice["nativeRecipePath"]).read_bytes()).hexdigest():
             raise ValueError("Superseded Spanish recipe in native audio.")
-        if clip.get("voiceReferenceSha256") != voice.get("sourceReference", {}).get("sha256") or clip.get("voiceApprovalBasis") not in ("reference-hash", "explicit-listening-approval"):
+        if (not is_reviewed_dora and clip.get("voiceReferenceSha256") != voice.get("sourceReference", {}).get("sha256")) or clip.get("voiceApprovalBasis") not in ("reference-hash", "explicit-listening-approval"):
             raise ValueError("Unproven voice identity in native audio.")
         if clip["voiceApprovalBasis"] == "explicit-listening-approval" and not clip.get("reviewedAt"):
             raise ValueError("Explicit voice acceptance has no review record.")
@@ -60,7 +68,7 @@ def verify(directory, inventory, registry, defects):
             raise ValueError("Superseded native audio recognizer.")
         if clip["qualityCheck"] == "automated-text-pace-clarity" and clip.get("reviewedAt"):
             raise ValueError("Automated screening cannot claim human listening review.")
-        if float(clip.get("normalTempo", 1)) != float(voices[(clip["language"], clip["voice"])].get("normalTempo", 1)):
+        if not is_reviewed_dora and float(clip.get("normalTempo", 1)) != float(voices[(clip["language"], clip["voice"])].get("normalTempo", 1)):
             raise ValueError("Native audio uses an outdated teacher pace.")
         if not .75 <= float(clip.get("paceCorrectionFactor", 1)) <= 1:
             raise ValueError("Native audio uses an excessive pace correction.")
