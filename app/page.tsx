@@ -8,7 +8,7 @@ import { UniversalXRay } from "./universal-xray";
 import { FirstLaunchIntro } from "./first-launch-intro";
 import { BrandLogo } from "./brand-mark";
 import { LivePractice } from "./live-practice";
-import { livePracticePrompt, practiceCapsule } from "./live-practice-context";
+import { practiceHandoff, practiceCapsule } from "./live-practice-context";
 import ListenButton from "./listen-button";
 import { AnswerField } from "./answer-field";
 import { prepareNativeAudioWindow } from "./audio-pack";
@@ -24,7 +24,7 @@ import { planStackSession } from "./stack-coordination";
 import {
   activeSelections, chooseAuthoritativeProfile, LanguageName, LanguageProfile,
   LanguageSelection, markProfileSynchronized, normalizeLanguageProfile,
-  launchLanguageChoices, updateSelections,
+  launchLanguageChoices, isLaunchLanguageName, launchProfileView, updateSelections,
 } from "./language-profile";
 import {
   completeSession, coordinateLanguageProgress, emptyLearnerModel, LearnerModel, RetrievalEdge,
@@ -136,7 +136,7 @@ export default function Home() {
   if (!profile) return <LanguageSetup onComplete={saveProfile} />;
   return <>
     <div inert={editingProfile ? true : undefined} aria-hidden={editingProfile || undefined}>
-      <Lesson profile={profile} onEditLanguages={() => setEditingProfile(true)} />
+      <Lesson profile={launchProfileView(profile)} onEditLanguages={() => setEditingProfile(true)} />
     </div>
     {profileSaveError && <p className="profile-save-status" role="status">{profileSaveError}</p>}
     {editingProfile && <div className="language-editor-overlay" role="dialog" aria-modal="true" aria-label="Languages"><LanguageSetup initialProfile={profile} onComplete={saveProfile} onCancel={() => setEditingProfile(false)} /></div>}
@@ -347,6 +347,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
   const literacyLanguages = [...new Set([...selectedLearningLanguages, ...(profile.native === "English" ? ["English" as const] : [])])]
     .map((language) => ({ name: language, id: speechLanguage(language) }))
     .filter((item): item is { name: LanguageName; id: FoundationLanguage } => item.id !== null);
+  const visibleScriptLanguage = literacyLanguages.some((item) => item.id === scriptLanguage) ? scriptLanguage : literacyLanguages[0]?.id || null;
   const courseUnits = course.reduce<Array<{ key: string; level: string; unit: number; title: string; lessons: LessonDefinition[] }>>((units, item) => {
     const key = `${item.level}-${item.unit}`;
     const existing = units.find((unit) => unit.key === key);
@@ -468,7 +469,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
   }
 
   function recordScriptEvidence(unitId: string, mode: import("./script-literacy").ScriptTaskMode, correct: boolean, supported: boolean) {
-    const languageName = literacyLanguages.find((item) => item.id === scriptLanguage)?.name || scriptLanguage || "script";
+    const languageName = literacyLanguages.find((item) => item.id === visibleScriptLanguage)?.name || visibleScriptLanguage || "script";
     const modalities: Record<string, [import("./learning-engine").RetrievalModality, import("./learning-engine").RetrievalModality]> = {
       "visual-recognition": ["script", "meaning"], "sound-to-form": ["sound", "script"], "form-to-sound": ["script", "sound"],
       "component-assembly": ["component", "script"], "keyboard-reconstruction": ["meaning", "input"], "device-dictation": ["sound", "input"],
@@ -690,7 +691,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
             fetch("/api/progress", { method: "POST", headers: jsonHeaders, body: JSON.stringify({ type: "attempt", eventId, lessonId: item.lesson.id, objectiveId: item.lesson.objectiveId || item.lesson.id, skill: item.lesson.skill, kind: "review-revealed", language: task.language }), keepalive: true }).catch(() => undefined);
           }}
           onAttempt={(item, task, correct, supported, session, latency, eventId) => recordAttempt("targeted-review", correct, task.language, item.lesson, task.edge, correct ? undefined : task.edge.fromModality === "audio" ? "listening" : task.edge.toModality === "written" ? "production" : "lexical", supported, session, latency, eventId)}
-          onContinue={() => { if (stage === "complete") continueLearning(); openDestination("lesson"); }} /> : destination === "writing" && scriptLanguage ? <div className="focus-content"><ScriptCourseView key={scriptLanguage} language={scriptLanguage} languages={literacyLanguages} currentLesson={lesson} onLanguage={setScriptLanguage} onClose={() => openDestination("lesson")} onEvidence={recordScriptEvidence} /></div> : destination === "path" ? (
+          onContinue={() => { if (stage === "complete") continueLearning(); openDestination("lesson"); }} /> : destination === "writing" && visibleScriptLanguage ? <div className="focus-content"><ScriptCourseView key={visibleScriptLanguage} language={visibleScriptLanguage} languages={literacyLanguages} currentLesson={lesson} onLanguage={setScriptLanguage} onClose={() => openDestination("lesson")} onEvidence={recordScriptEvidence} /></div> : destination === "path" ? (
           placementUnit ? (() => {
             const unit = courseUnits.find((item) => item.level === placementUnit.level && item.unit === placementUnit.unit)!;
             return <UnitPlacement unit={unit} onClose={() => setPlacementUnit(null)} onFinish={(passed) => completeUnitPlacement(unit.lessons, passed)} onStudy={() => { const index = course.findIndex((item) => item.id === unit.lessons[0].id); resetLesson(index); openDestination("lesson"); }} />;
@@ -698,7 +699,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
             onEdit={() => { closeDailyPractice(); onEditLanguages(); }} onWriting={language => { setScriptLanguage(language); setDestination("writing"); }}
             onLesson={item => { resetLesson(course.findIndex(candidate => candidate.id === item.id)); openDestination("lesson"); }}
             onPlacement={(level, unit) => setPlacementUnit({ level, unit })} />
-        ) : dailyPractice && dailyRoundCards.length > 0 ? <FlashcardRound key={dailyPractice.session} cards={dailyRoundCards} daily={dailyPractice} onDailyChange={saveDailyPractice} onRating={recordCardRating} onFinish={closeDailyPractice} /> : <LivePractice key={lesson.id} languages={selectedLearningLanguages} focus={`${lesson.title} · ${lesson.skill}`} prepareContext={() => livePracticePrompt(practiceCapsule(lesson, profile, learnerModel, course, stage))}>
+        ) : dailyPractice && dailyRoundCards.length > 0 ? <FlashcardRound key={dailyPractice.session} cards={dailyRoundCards} daily={dailyPractice} onDailyChange={saveDailyPractice} onRating={recordCardRating} onFinish={closeDailyPractice} /> : <LivePractice key={lesson.id} languages={selectedLearningLanguages} focus={`${lesson.title} · ${lesson.skill}`} prepareContext={() => practiceHandoff(practiceCapsule(lesson, profile, learnerModel, course, stage))}>
         {stage === "listening" && <AudioFirstListening key={lesson.id} lesson={lesson} course={course} onAttempt={(correct, supported) => recordAttempt("sound-to-meaning", correct, "Spanish", lesson, {
           fromLanguage: "Spanish", toLanguage: "English", fromModality: "audio", toModality: "meaning", retrievalType: "recognition",
         }, correct ? undefined : "listening", supported)} onContinue={() => sessionMode === "review" ? finishLesson() : setStage("transcript")} onTextContinue={() => setStage("transcript")} />}
@@ -719,10 +720,10 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
           <div className="focus-content vocab-content" key={currentWord.word}>
             <p className="eyebrow">{lesson.title} · {wordIndex + 1} of {lesson.vocabulary.length}</p>
             <h1>{currentWord.word}</h1>
-            <ListenButton text={currentWord.word} language="es" contextText={lesson.sentence.target} />
+            <ListenButton text={currentWord.word} language="es" contextText={lesson.sentence.target} vocabulary />
             <div className="language-stack compact-stack">
-              <StackLine role="Meaning anchor" language="English" value={currentWord.english} />
-              {bridgeEnabled && <StackLine role="Supporting bridge" language="Vietnamese" value={currentWord.vietnamese} contextText={lesson.sentence.bridge} />}
+              <StackLine role="Meaning anchor" language="English" value={currentWord.english} contextText={lesson.sentence.anchor} vocabulary />
+              {bridgeEnabled && <StackLine role="Supporting bridge" language="Vietnamese" value={currentWord.vietnamese} contextText={lesson.sentence.bridge} vocabulary />}
             </div>
             <button className="selected-stack-ribbon" onClick={onEditLanguages}><span>Your selected stack</span>{selectedLearningLanguages.join(" · ")}</button>
             <p className="stack-session-note">{stackSession.explanation}</p>
@@ -933,14 +934,15 @@ function UnitPlacement({ unit, onClose, onFinish, onStudy }: {
 }
 
 function LanguageSetup({ initialProfile, onComplete, onCancel }: { initialProfile?: LanguageProfile; onComplete: (profile: LanguageProfile) => void; onCancel?: () => void }) {
+  const launchProfile = initialProfile ? launchProfileView(initialProfile) : undefined;
   const [step, setStep] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [native, setNative] = useState<LanguageName>(initialProfile?.native ?? "English");
-  const [second, setSecond] = useState<LanguageName | null>(initialProfile?.second ?? "Vietnamese");
-  const [secondConfidence, setSecondConfidence] = useState<Confidence>(initialProfile?.secondConfidence ?? "developing");
-  const [additional, setAdditional] = useState<LanguageName[]>(initialProfile?.additional ?? ["Spanish"]);
+  const [native, setNative] = useState<LanguageName>(launchProfile?.native ?? "English");
+  const [second, setSecond] = useState<LanguageName | null>(launchProfile ? launchProfile.second : "Vietnamese");
+  const [secondConfidence, setSecondConfidence] = useState<Confidence>(launchProfile?.secondConfidence ?? "developing");
+  const [additional, setAdditional] = useState<LanguageName[]>(launchProfile?.additional ?? ["Spanish"]);
   const [startingChoices, setStartingChoices] = useState<Record<string, { communicationStart: "foundations" | "check"; writingStart: "foundations" | "check" }>>(() => Object.fromEntries(
-    (initialProfile?.selections || []).map((item) => [item.language, { communicationStart: item.communicationStart, writingStart: item.writingStart }]),
+    (launchProfile?.selections || []).map((item) => [item.language, { communicationStart: item.communicationStart, writingStart: item.writingStart }]),
   ));
 
   const selectedLearningLanguages = Array.from(new Set([...(second ? [second] : []), ...additional]));
@@ -986,13 +988,16 @@ function LanguageSetup({ initialProfile, onComplete, onCancel }: { initialProfil
       };
     });
     const paused: LanguageSelection[] = [...retained.values()]
-      .filter((item) => !selected.includes(item.language) && item.language !== native)
+      .filter((item) => isLaunchLanguageName(item.language) && !selected.includes(item.language) && item.language !== native)
       .map((item, index) => ({ ...item, status: "paused", priority: active.length + index }));
+    // The visible picker cannot change archived languages or their history.
+    const archived = [...retained.values()].filter((item) => !isLaunchLanguageName(item.language))
+      .map((item, index) => ({ ...item, priority: active.length + paused.length + index }));
     const base = normalizeLanguageProfile({
       ...(initialProfile || {}), schemaVersion: 2, revision: initialProfile?.revision || 0,
       modifiedAt: initialProfile?.modifiedAt || now, native, second: active[0]?.language || null,
       secondConfidence: active.length ? secondConfidence : null,
-      additional: active.slice(1).map((item) => item.language), selections: [...active, ...paused],
+      additional: active.slice(1).map((item) => item.language), selections: [...active, ...paused, ...archived],
     }, now)!;
     onComplete(base);
   }
@@ -1108,9 +1113,9 @@ function ProfileLanguage({ index, role, language, detail }: { index: string; rol
   return <div className="profile-language"><span>{index}</span><div><small>{role}{detail && <em> · {detail}</em>}</small><strong>{language}</strong></div></div>;
 }
 
-function StackLine({ role, language, value, contextText }: { role: string; language: string; value: string; contextText?: string }) {
+function StackLine({ role, language, value, contextText, vocabulary = false }: { role: string; language: string; value: string; contextText?: string; vocabulary?: boolean }) {
   const audioLanguage = speechLanguage(language);
-  return <div className="stack-line"><span>{role}<small>{language}</small></span><div><strong>{value}</strong>{audioLanguage && <ListenButton text={value} language={audioLanguage} contextText={contextText} compact />}</div></div>;
+  return <div className="stack-line"><span>{role}<small>{language}</small></span><div><strong>{value}</strong>{audioLanguage && <ListenButton text={value} language={audioLanguage} contextText={contextText} vocabulary={vocabulary} compact />}</div></div>;
 }
 
 function Feedback({ kind, title, detail, action, onClick }: { kind: "correct" | "gentle"; title: string; detail?: string; action: string; onClick: () => void }) {

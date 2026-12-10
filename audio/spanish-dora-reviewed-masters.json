@@ -1,0 +1,62 @@
+[
+  {
+    "recipeSha256": "b5074ab51506419418afffd8b2fe8d3dd95c823776f79e464184e5ad22c52051",
+    "normalTempo": 0.84,
+    "approvedClipSha256": [
+      "4cbf0613b576e9d2b79a6c287226e60f3c221c65e2338545ade5e15ed6b8a776",
+      "f2f38af55a523be25f21bda8bf45d398b779da0fd901ffdd83f6c869fee14352"
+    ]
+  },
+  {
+    "recipeSha256": "8041ce8d5cc6b444f0b745a61a68c36bf319ffad52811c7c78aef537a22f7407",
+    "normalTempo": 0.86,
+    "approvedClipSha256": [
+      "6816bcee64a3b1eeb29970e07273cf52d984d846d9368b1172d7f8a88013c96f",
+      "a0ecc0a36f78c39316d7ae489624a151c805d0c3701e982ce2eab22833f40fe9",
+      "839bc1f9fc8b0043923bf0401bc4fbd7f673f27970968844a4938ea00e938bb2",
+      "a7d0e29eceb56d94493326cbe124890b5fa333ec21b6fd464eada085b7a8f09b",
+      "f77b7bbb07ed1d8eb4980b289b5f86faba30d8f98a448a445451806f2c612473",
+      "e30a134c7c7b0ac99d75f59ca21bd777ec0ef66daef17a043e29e9170fe7bd68",
+      "a530f72f7d712e3a65ac423d87acbf997772237f425e26cf391930857a9f6447",
+      "9550444340f7d78e50e9db559d16db9f2009d3ca122b32c5da8805d512455f97"
+    ]
+  },
+  {
+    "recipeSha256": "7ae55178d872a095258340f6b998f7c32f54d396d644f500ce1e4d9093ad46a3",
+    "normalTempo": 0.8,
+    "approvedClipSha256": [
+      "7ee7be969a0c210ec6f79654865f18e129196044100fc78c9ecdda21955b4219",
+      "e63432a762e69e6caabd124f5de3f12317f73d326ab1e3fe18d7abc5d00a8c27"
+    ]
+  },
+  {
+    "recipeSha256": "978f862ce4d1702bd87f74d3d4f6d65655a456625bffb957ac20d44e6a17e09a",
+    "normalTempo": 0.81,
+    "approvedClipSha256": [
+      "492e3461fb51ba653e0d44b0c33bbb862fbd3cc64718110060b15db358fcc243"
+    ]
+  },
+  {
+    "recipeSha256": "dee0c8a55be09f4624e50a37d2475db3fc4616e014a9c7776e53b86043e3d291",
+    "normalTempo": 0.9,
+    "approvedClipSha256": [
+      "6af9bda560e86a82d0df8658ce4282a9645547afde7e54f3c6edde4f11e444fa"
+    ]
+  },
+  {
+    "recipeSha256": "39dedb11782f3671ba180a7ef7d66ba8bf02acdd62c15d30d6e8cf97f7a2b4cb",
+    "normalTempo": 0.82,
+    "approvedClipSha256": [
+      "31e79f33cb01aec6ed69a0f8a3e05ee21bf03a7eac0143c45ce555c1ea21b953",
+      "03bd33a1b88587a123aa768ab26a40b320a436b64aa5ee3b6f0fc897be9aea1d",
+      "e32addfcf529fce054822187d88cea881f728c7986da73f90acba7ed24343365"
+    ]
+  },
+  {
+    "recipeSha256": "95c2d32cf95c253564cf03b02b22c959b5153a7599c09da87d27eb66f66e9bec",
+    "normalTempo": 0.82,
+    "approvedClipSha256": [
+      "d9dcb98d9e0734c80d318a28e6296711ce0590a38cdf6697c7b65bdf43b1857d"
+    ]
+  }
+]

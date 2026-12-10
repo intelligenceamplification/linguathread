@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { chatGPTDestination, copyPracticeContext, openNativeChatGPT, hasPersonalPracticeConnection, connectPersonalPractice, syncPracticeContext } from "./live-practice-handoff";
+import type { PracticeHandoff } from "./live-practice-context";
 import "./live-practice.css";
 
 type PracticeState = "lesson" | "preparing" | "ready" | "error";
 
-export function LivePractice({ children, prepareContext, languages, focus }: { children: ReactNode; prepareContext: () => string; languages: string[]; focus: string }) {
+export function LivePractice({ children, prepareContext, languages, focus }: { children: ReactNode; prepareContext: () => PracticeHandoff; languages: string[]; focus: string }) {
   const [state, setState] = useState<PracticeState>("lesson");
-  const [context, setContext] = useState("");
+  const [context, setContext] = useState<PracticeHandoff | null>(null);
   const [personalReady, setPersonalReady] = useState(false);
   const [error, setError] = useState("");
   const [copying, setCopying] = useState(false);
@@ -21,7 +22,7 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
   useEffect(() => { if (state !== "lesson") headingRef.current?.focus(); }, [state]);
 
   // Sync the actual open lesson/activity; never copy automatically or record progress.
-  const currentContext = prepareContext();
+  const currentContext = prepareContext().full;
   useEffect(() => {
     const sync = () => { if (document.visibilityState === "visible") syncPracticeContext(currentContext); };
     sync();
@@ -34,13 +35,13 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
     setState("preparing");
     setError("");
     setCopyNote("");
-    let prompt = "";
+    let prompt: PracticeHandoff | null = null;
     try {
       // Construct and request the clipboard inside the original user gesture.
       prompt = prepareContext();
-      if (!prompt.trim()) throw new Error("Missing lesson context");
+      if (!prompt.full.trim()) throw new Error("Missing lesson context");
       setContext(prompt);
-      const shared = await copyPracticeContext(prompt);
+      const shared = await copyPracticeContext(prompt.full, prompt);
       if (generation.current === current) setPersonalReady(shared);
       if (generation.current === current) setState("ready");
     } catch {
@@ -53,7 +54,7 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
   function returnToLesson() {
     generation.current += 1;
     setState("lesson");
-    setContext("");
+    setContext(null);
     setPersonalReady(false);
     setCopying(false);
     requestAnimationFrame(() => startRef.current?.focus());
@@ -64,7 +65,8 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
     setCopying(true);
     setCopyNote("");
     try {
-      const shared = await copyPracticeContext(context);
+      if (!context) return;
+      const shared = await copyPracticeContext(context.full, context);
       if (generation.current === current) setPersonalReady(shared);
       if (generation.current === current) { setState("ready"); setCopyNote("Copied again."); }
     } catch {
@@ -82,12 +84,12 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
     </aside> : <div className="focus-content live-practice-content" aria-busy={state === "preparing"}>
       <p className="eyebrow">Live Practice{state === "ready" && languages.length ? ` · ${languages.join(" + ")}` : ""}</p>
       <h1 ref={headingRef} tabIndex={-1} className="exercise-title">{state === "preparing" ? "Preparing your practice session…" : state === "ready" ? "Your practice context is ready." : "Let’s try that again."}</h1>
-      <p className="instruction" role="status">{state === "preparing" ? "Preparing context from your current lesson." : state === "ready" ? (personalReady ? "Your lesson context is ready for your personal plugin. A copy is also on your clipboard." : "Your lesson context has been copied.") : error}</p>
+      <p className="instruction" role="status">{state === "preparing" ? "Preparing context from your current lesson." : state === "ready" ? (personalReady ? "Your lesson is ready for your personal plugin. The handoff is on your clipboard." : "Your lesson context has been copied.") : error}</p>
       {state !== "error" && <div className="practice-mark-wash" aria-hidden="true"><PracticeMark /></div>}
       {state === "preparing" && <p className="practice-status" role="status">Preparing lesson context and copying it…</p>}
       {state === "ready" && <>
         <a className="primary-action" href={chatGPTDestination} target="_blank" rel="noopener noreferrer" onClick={event => { if (openNativeChatGPT()) event.preventDefault(); }}>Open ChatGPT <span aria-hidden="true">↗</span></a>
-        <p className="practice-handoff-note">{personalReady ? "Start Live Voice and ask Nuevo Flow Personal Practice to continue your current lesson." : "Paste the context, send it, then start Voice."}</p>
+        <p className="practice-handoff-note">{personalReady ? "Paste and send the handoff, or start Live Voice and ask Nuevo Flow Personal Practice to continue." : "Paste the context, send it, then start Voice."}</p>
         <button className="text-action" disabled={copying} onClick={copyAgain}>{copying ? "Copying…" : "Copy Again"}</button>
         {copyNote && <p className="practice-status" role="status">{copyNote}</p>}
         {hasPersonalPracticeConnection() && <button className="text-action" onClick={connectPersonalPractice}>Personal connection</button>}
@@ -96,7 +98,7 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
       {state === "error" && <>
         <button className="primary-action" disabled={copying} onClick={context ? copyAgain : prepare}>{context ? "Retry copy" : "Retry preparation"}</button>
         {copyNote && <p className="practice-status" role="status">{copyNote}</p>}
-        {context && <details className="practice-manual-copy"><summary>Copy context manually</summary><textarea readOnly value={context} aria-label="Practice context" onFocus={event => event.currentTarget.select()} /></details>}
+        {context && <details className="practice-manual-copy"><summary>Copy context manually</summary><textarea readOnly value={context.fallback} aria-label="Practice context" onFocus={event => event.currentTarget.select()} /></details>}
       </>}
       <button className="text-action practice-return" onClick={returnToLesson}>Return to lesson</button>
     </div>}

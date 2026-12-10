@@ -203,7 +203,7 @@ private struct LinguaThreadWebView: UIViewRepresentable {
             guard action == "speak",
                   let text = payload["text"] as? String,
                   let language = payload["language"] as? String else { return }
-            if ["es", "vi"].contains(language.split(separator: "-").first.map(String.init) ?? language) {
+            if ["en", "es", "vi"].contains(language.lowercased().split(separator: "-").first.map(String.init) ?? language.lowercased()) {
                 notifySpeechEvent("linguathread:native-speech-error", requestID: payload["requestID"] as? String)
                 return
             }
@@ -308,11 +308,18 @@ private struct LinguaThreadWebView: UIViewRepresentable {
             if action == "copy",
                let text = payload["text"] as? String, !text.isEmpty, text.utf8.count <= 40_000,
                let requestID = payload["requestID"] as? String, UUID(uuidString: requestID) != nil {
-                UIPasteboard.general.string = text
+                let fallback = (payload["fallbackText"] as? String).flatMap { !$0.isEmpty && $0.utf8.count <= 40_000 ? $0 : nil } ?? text
+                let personal = (payload["personalText"] as? String).flatMap { !$0.isEmpty && $0.utf8.count <= 40_000 ? $0 : nil }
+                UIPasteboard.general.string = fallback
+                let initialChangeCount = UIPasteboard.general.changeCount
                 Task { [weak self] in
                     guard let self else { return }
                     let shared = await self.personalPractice?.save(text) ?? false
-                    let result: [String: Any] = ["requestID": requestID, "copied": true, "personalPracticeReady": shared]
+                    let stillOwnsClipboard = UIPasteboard.general.changeCount == initialChangeCount
+                    if shared, let personal, stillOwnsClipboard {
+                        UIPasteboard.general.string = personal
+                    }
+                    let result: [String: Any] = ["requestID": requestID, "copied": stillOwnsClipboard, "personalPracticeReady": shared]
                     guard let data = try? JSONSerialization.data(withJSONObject: result),
                           let json = String(data: data, encoding: .utf8) else { return }
                     _ = try? await self.webView?.evaluateJavaScript("window.dispatchEvent(new CustomEvent('linguathread:practice-copy', { detail: \(json) }))")

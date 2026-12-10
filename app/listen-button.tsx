@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { languageInfo, type FoundationLanguage } from "./multilingual-foundation";
 import { speechLocales, voiceForLanguage } from "./speech";
-import { approvedAudioFor, normalizeAudioText, nativeAudioNeedsUpdate, requiresNativeApprovedAudio, type ApprovedAudioClip } from "./audio-pack";
+import { audioContextParts, approvedAudioFor, vocabularySentenceModel, normalizeAudioText, mayUseDeviceVoice, nativeAudioNeedsUpdate, requiresNativeApprovedAudio, type ApprovedAudioClip } from "./audio-pack";
 import { spokenText } from "./spoken-text";
 import { instructionalAudioText } from "./instructional-audio-models";
 
@@ -29,18 +29,20 @@ const hasSpeechSupport = () => Boolean(nativeHandler()) || ("speechSynthesis" in
 const noServerSpeechSupport = () => false;
 const nativeAudioVersion = () => (window as Window & { __LINGUATHREAD_NATIVE_AUDIO_VERSION__?: number }).__LINGUATHREAD_NATIVE_AUDIO_VERSION__ ?? 0;
 
-export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean }) {
+export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean }) {
  const text = requiresNativeApprovedAudio(language) ? instructionalAudioText(requestedText, language) : requestedText;
+ const sentenceModel = vocabulary ? vocabularySentenceModel(requestedText, language) : undefined;
+ const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${sentenceModel || contextText || ""}`;
  const [contextModel, setContextModel] = useState<{ key: string; text: string } | null>(null);
- const displayText = contextModel?.key === `${language}\u0000${text}` ? contextModel.text : text;
- const contextual = displayText !== requestedText;
+ const displayText = contextModel?.key === activeTextKey ? contextModel.text : sentenceModel || text;
+ const contextual = normalizeAudioText(displayText) !== normalizeAudioText(requestedText);
+ const contextParts = contextual ? audioContextParts(displayText, requestedText) : [];
  const id = useId();
  const supported = useSyncExternalStore(subscribeToSpeechSupport, hasSpeechSupport, noServerSpeechSupport);
  const [speaking, setSpeaking] = useState(false);
  const [liveRateAvailable, setLiveRateAvailable] = useState(false);
  const [unavailable, setUnavailable] = useState(false);
  const [preparingKey, setPreparingKey] = useState<string | null>(null);
- const activeTextKey = `${language}\u0000${text}`;
  const preparing = preparingKey === activeTextKey;
  const preparingRef = useRef(false);
  const requestGeneration = useRef(0);
@@ -55,14 +57,14 @@ export default function ListenButton({ text: requestedText, language, contextTex
  const selectedClip = useRef<{ key: string; clip: ApprovedAudioClip | null } | null>(null);
  const independentPlayback = useRef(false);
  useEffect(() => {
-  if (!contextText || !supported) return;
+  if ((!contextText && !sentenceModel) || !supported) return;
   let cancelled = false;
-  approvedAudioFor(text, language, contextText).then((clip) => {
+  approvedAudioFor(text, language, contextText, vocabulary).then((clip) => {
    if (cancelled || !clip) return;
    setContextModel({ key: activeTextKey, text: clip.text });
   });
   return () => { cancelled = true; };
- }, [activeTextKey, contextText, language, supported, text]);
+ }, [activeTextKey, contextText, language, sentenceModel, supported, text, vocabulary]);
  useEffect(() => { playback.current = onPlayback; }, [onPlayback]);
  useEffect(() => { completion.current = onComplete; }, [onComplete]);
  useEffect(() => { failure.current = onError; }, [onError]);
@@ -113,10 +115,10 @@ export default function ListenButton({ text: requestedText, language, contextTex
   const generation = ++requestGeneration.current;
   nativeRequest.current = `${id}:${generation}`;
   if (requiresNativeApprovedAudio(language)) { preparingRef.current = true; setPreparingKey(activeTextKey); }
-  const clipKey = `${language}\u0000${text}`;
+  const clipKey = activeTextKey;
   const approved = selectedClip.current?.key === clipKey
    ? selectedClip.current.clip
-   : await approvedAudioFor(text, language, contextText);
+   : await approvedAudioFor(text, language, contextText, vocabulary);
   if (generation !== requestGeneration.current) return;
   selectedClip.current = approved ? { key: clipKey, clip: approved } : null;
   independentPlayback.current = Boolean(approved?.reviewedAt) && approved?.normalizedText === normalizeAudioText(requestedText);
@@ -144,7 +146,7 @@ export default function ListenButton({ text: requestedText, language, contextTex
    try { await audio.play(); } catch { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); failure.current?.(); }
    return;
   }
-  if (approvedOnly || requiresNativeApprovedAudio(language)) {
+  if (sentenceModel || approvedOnly || !mayUseDeviceVoice(language)) {
     setPreparingKey(null);
     setUnavailable(true);
     failure.current?.();
@@ -173,7 +175,7 @@ export default function ListenButton({ text: requestedText, language, contextTex
 
  if (supported === false) return <span className="audio-unavailable">Audio unavailable on this device</span>;
  if (nativeAudioNeedsUpdate(language)) return <span role="status" className="audio-unavailable">Update the iPhone app to use approved lesson audio.</span>;
- return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}`}>{contextual && <span className="audio-model-context"><small>Listen in context</small><span lang={language}>{displayText}</span></span>}<button type="button" className={`listen-action${compact ? " listen-action-compact" : ""}`} disabled={preparing} aria-busy={preparing} aria-label={`${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}${contextual ? " in context" : ""}`} title={compact ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
+ return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}`}>{contextual && <span className="audio-model-context"><small>Listen in context</small><span lang={language}>{contextParts.length ? contextParts.map((part, i) => part.highlight ? <mark key={i}>{part.text}</mark> : part.text) : displayText}</span></span>}<button type="button" className={`listen-action${compact ? " listen-action-compact" : ""}`} disabled={preparing} aria-busy={preparing} aria-label={`${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}${contextual ? " in context" : ""}`} title={compact ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d={speaking ? "M7 7h10v10H7z" : "M4 10v4h4l5 4V6L8 10H4zm12.5-1.8a5 5 0 010 7.6m2.2-9.8a8 8 0 010 12"} /></svg>
   <span className="listen-action-label">{preparing ? "Preparing…" : speaking ? "Stop" : "Listen"}</span>
  </button><select className="audio-speed" aria-label="Audio playback speed" value={speed} disabled={preparing || (speaking && !liveRateAvailable)} onChange={(event) => { memorySpeed = event.target.value; try { window.localStorage.setItem(speedKey, memorySpeed); } catch { /* Playback still works when storage is unavailable. */ } window.dispatchEvent(new Event(speedEvent)); }}><option value="normal">Normal</option><option value="slow">Slow</option></select>{unavailable && <span role="status" className="audio-unavailable">Lesson audio unavailable. Please retry.</span>}</span>;

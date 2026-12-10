@@ -5,11 +5,11 @@ function nativePractice(): NativePractice | undefined {
   return (window as Window & { webkit?: { messageHandlers?: { linguathreadPractice?: NativePractice } } }).webkit?.messageHandlers?.linguathreadPractice;
 }
 
-export async function copyPracticeContext(text: string): Promise<boolean> {
+export async function copyPracticeContext(text: string, clipboard?: { fallback: string; personal: string }): Promise<boolean> {
   const native = nativePractice();
   if (!native) {
     if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
-    await navigator.clipboard.writeText(text);
+    await navigator.clipboard.writeText(clipboard?.fallback ?? text);
     return false;
   }
   return await new Promise<boolean>((resolve, reject) => {
@@ -23,7 +23,7 @@ export async function copyPracticeContext(text: string): Promise<boolean> {
     };
     const timeout = setTimeout(() => { cleanup(); reject(new Error("Clipboard unavailable")); }, 5000);
     window.addEventListener("linguathread:practice-copy", result);
-    try { native.postMessage({ action: "copy", text, requestID }); }
+    try { native.postMessage({ action: "copy", text, requestID, ...(clipboard ? { fallbackText: clipboard.fallback, personalText: clipboard.personal } : {}) }); }
     catch { cleanup(); reject(new Error("Clipboard unavailable")); }
   });
 }

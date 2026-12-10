@@ -234,7 +234,7 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
         onComplete={reviewed => { setHeard(true); setReviewedAudio(Boolean(reviewed)); }} onError={() => setAudioError(true)} />
       {audioError && <button className="text-action" onClick={() => setTextFallback(true)}>Audio unavailable · practise with text instead</button>}
     </>}
-    {!listening && task.edge.toModality === "written" && speechLanguage(task.edge.toLanguage) && <ListenButton text={task.answer} language={speechLanguage(task.edge.toLanguage)!} approvedOnly onPlayback={() => { saveNow({ targetHeard: true }); setTargetHeard(true); }} onError={() => setAudioError(true)} />}
+    {!listening && task.edge.toModality === "written" && speechLanguage(task.edge.toLanguage) && <ListenButton text={task.answer} language={speechLanguage(task.edge.toLanguage)!} contextText={languageSentence(item.lesson, task.edge.toLanguage)} vocabulary approvedOnly onPlayback={() => { saveNow({ targetHeard: true }); setTargetHeard(true); }} onError={() => setAudioError(true)} />}
     {!listening && audioError && <p className="review-note" role="status">Recording unavailable. Retry Listen or continue with text practice.</p>}
     <ReviewPhraseBuilder direction={reviewDirection(tileLanguage)} words={tiles} selected={selected} disabled={locked || (listening && !heard)} onChange={changeTiles} canUndo={history.length > 0} onUndo={() => { setSelected(history[history.length - 1]); setHistory(history.slice(0, -1)); setStatus("idle"); }} />
     {!locked && <button className="primary-action" disabled={!restored || !response.trim() || (listening && !heard)} onClick={check}>Check phrase</button>}

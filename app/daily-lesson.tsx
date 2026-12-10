@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createDailyLessonPlan, type LessonForTools, type TranslationExercise } from "./lesson-tools";
+import { createDailyLessonPlan, languageSentence, type LessonForTools, type TranslationExercise } from "./lesson-tools";
 import ListenButton from "./listen-button";
 import { AnswerField } from "./answer-field";
 import { normalizeAnswer } from "./answer-assessment";
@@ -22,7 +22,7 @@ export function DailyLesson({ course, current, dueIds, completedIds, onClose, on
   const advance = () => { setStep((value) => value + 1); setAnswer(""); setAttempts(0); setFeedback("idle"); };
 
   if (screen.kind === "vocabulary") return <DailyFrame eyebrow="Today · new language" title="A small new foundation.">
-    <div className="daily-vocabulary">{plan.newVocabulary.map((word) => <div key={word.word}><strong>{word.word}</strong><ListenButton text={word.word} language="es" compact/><span>English · {word.english}</span><span>Vietnamese · {word.vietnamese}</span></div>)}</div>
+    <div className="daily-vocabulary">{plan.newVocabulary.map((word) => <div key={word.word}><strong>{word.word}</strong><ListenButton text={word.word} language="es" contextText={plan.application.target} vocabulary compact/><span>English · {word.english}</span><span>Vietnamese · {word.vietnamese}</span></div>)}</div>
     <p className="contemplative-note wide">Two words are enough when they are carried into a living sentence.</p>
     <button className="primary-action" onClick={advance}>Place them in context <span aria-hidden="true">→</span></button>
     <button className="text-action" onClick={onClose}>Return to self-directed learning</button>
@@ -42,6 +42,8 @@ export function DailyLesson({ course, current, dueIds, completedIds, onClose, on
   </DailyFrame>;
 
   const { exercise } = screen;
+  const exerciseLesson = exercise.lessonId === plan.review.id ? plan.review : plan.current;
+  const fragment = exercise.scope !== "sentence";
   const modelVisible = attempts >= 3;
   const targetLabel = exercise.to === "Spanish" ? "Spanish" : exercise.to === "Vietnamese" ? "Vietnamese" : "English";
   const check = () => {
@@ -53,14 +55,14 @@ export function DailyLesson({ course, current, dueIds, completedIds, onClose, on
   return <DailyFrame eyebrow={`Today · ${exercise.phase.replace("-", " ")}`} title={`Translate into ${exercise.to}.`}>
     <p className="instruction">{exercise.scope} scope · {exercise.from} → {exercise.to}</p>
     <p className="daily-prompt">{exercise.prompt}</p>
-    {speechLanguage(exercise.from) && <ListenButton text={exercise.prompt} language={speechLanguage(exercise.from)!} />}
+    {speechLanguage(exercise.from) && <ListenButton text={exercise.prompt} language={speechLanguage(exercise.from)!} vocabulary={fragment} contextText={fragment ? languageSentence(exerciseLesson, exercise.from) : undefined} />}
     <p className="bridge-reminder">{exercise.note}</p>
     {!modelVisible ? <>
       <AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={check} placeholder={`Write in ${exercise.to}`} label={`${exercise.scope} translation into ${exercise.to}`} />
       {feedback === "idle" && <button className="primary-action" disabled={!answer.trim()} onClick={check}>Check translation</button>}
       {feedback === "gentle" && <div className="feedback gentle"><div><strong>Return to the structure.</strong><p>{attempts} of 3 attempts. The next step will keep the model in view.</p></div><button onClick={() => { setAnswer(""); setFeedback("idle"); }}>Try again <span aria-hidden="true">→</span></button></div>}
       {feedback === "correct" && <div className="feedback correct"><div><strong>Meaning carried across.</strong><p>The direction changes; the thought stays available.</p></div><button onClick={advance}>Continue <span aria-hidden="true">→</span></button></div>}
-    </> : <div className="recovery-builder"><p className="recovery-intro"><strong>Here is the model.</strong><span>Type it to reinforce the direction, or leave this part for now.</span></p><div className="target-model"><span>Target model</span><strong>{exercise.answer}</strong>{speechLanguage(exercise.to) && <ListenButton text={exercise.answer} language={speechLanguage(exercise.to)!} />}</div><AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={check} placeholder="Type the model" label="Supported daily translation" />{feedback !== "correct" && <button className="primary-action" onClick={check}>Check model</button>}{feedback === "correct" && <div className="feedback correct"><div><strong>Meaning rebuilt.</strong></div><button onClick={advance}>Continue <span aria-hidden="true">→</span></button></div>}<button className="text-action" onClick={advance}>Skip this part for now</button></div>}
+    </> : <div className="recovery-builder"><p className="recovery-intro"><strong>Here is the model.</strong><span>Type it to reinforce the direction, or leave this part for now.</span></p><div className="target-model"><span>Target model</span><strong>{exercise.answer}</strong>{speechLanguage(exercise.to) && <ListenButton text={exercise.answer} language={speechLanguage(exercise.to)!} vocabulary={fragment} contextText={fragment ? languageSentence(exerciseLesson, exercise.to) : undefined} />}</div><AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={check} placeholder="Type the model" label="Supported daily translation" />{feedback !== "correct" && <button className="primary-action" onClick={check}>Check model</button>}{feedback === "correct" && <div className="feedback correct"><div><strong>Meaning rebuilt.</strong></div><button onClick={advance}>Continue <span aria-hidden="true">→</span></button></div>}<button className="text-action" onClick={advance}>Skip this part for now</button></div>}
     <button className="text-action" onClick={onClose}>Return to self-directed learning</button>
   </DailyFrame>;
 }

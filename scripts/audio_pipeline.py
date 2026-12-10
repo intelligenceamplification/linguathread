@@ -158,6 +158,29 @@ def accepted_local_policies(root=ROOT):
             policies.append(dict(policy, normalTempo=speed,
                                  recipeSha256=digest((policy["recipeSha256"] + ":native-speed-0.84").encode()),
                                  approvedClipSha256=hashes))
+        supplement = root / "audio/spanish-dora-reviewed-masters.json"
+        if supplement.exists():
+            approved = read(supplement)
+            seen = set()
+            base = next(p for p in policies if p["referenceSha256"] == dora["references"][0]["sha256"] and p["backend"] == dora["backend"] and "approvedClipSha256" not in p)
+            for entry in approved:
+                if set(entry) != {"recipeSha256", "normalTempo", "approvedClipSha256"}:
+                    raise ValueError("Invalid Dora master-approval fields.")
+                recipe, tempo, hashes = entry["recipeSha256"], entry["normalTempo"], entry["approvedClipSha256"]
+                if (not re.fullmatch(r"[0-9a-f]{64}", recipe) or not 0.70 <= tempo <= 1
+                        or not hashes or len(set(hashes)) != len(hashes) or set(hashes) & seen
+                        or not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in hashes)):
+                    raise ValueError("Invalid exact-clip Dora master approval.")
+                seen.update(hashes)
+                same = [p for p in policies if p["referenceSha256"] == base["referenceSha256"]
+                        and p["backend"] == base["backend"] and p["recipeSha256"] == recipe
+                        and p["normalTempo"] == tempo]
+                if same:
+                    if len(same) != 1 or "approvedClipSha256" not in same[0]:
+                        raise ValueError("Supplemental policy would shadow an existing Dora policy.")
+                    same[0]["approvedClipSha256"] += hashes
+                else:
+                    policies.append(dict(base, **entry))
     return policies
 
 

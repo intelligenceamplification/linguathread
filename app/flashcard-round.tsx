@@ -5,14 +5,14 @@ import ListenButton from "./listen-button";
 import { speechLanguage } from "./speech";
 import { approvedAudioFor } from "./audio-pack";
 
-function CardAudio({ text, language, contextText, compact = false }: { text: string; language: string; contextText: string; compact?: boolean }) {
+function CardAudio({ text, language, contextText, compact = false, vocabulary = false }: { text: string; language: string; contextText: string; compact?: boolean; vocabulary?: boolean }) {
   const [available, setAvailable] = useState(false);
   useEffect(() => {
     let cancelled = false;
-    approvedAudioFor(text, speechLanguage(language)!, contextText).then(clip => { if (!cancelled) setAvailable(Boolean(clip)); });
+    approvedAudioFor(text, speechLanguage(language)!, contextText, vocabulary).then(clip => { if (!cancelled) setAvailable(Boolean(clip)); });
     return () => { cancelled = true; };
-  }, [text, language, contextText]);
-  return available ? <ListenButton text={text} language={speechLanguage(language)!} contextText={contextText} compact={compact} approvedOnly /> : <p className="review-note">Recording unavailable. Continue with text practice.</p>;
+  }, [text, language, contextText, vocabulary]);
+  return available ? <ListenButton text={text} language={speechLanguage(language)!} contextText={contextText} compact={compact} vocabulary={vocabulary} approvedOnly /> : <p className="review-note">Recording unavailable. Continue with text practice.</p>;
 }
 
 export type CardRating = (card: Flashcard, known: boolean, session: string, latency: number, eventId?: string) => void;
@@ -58,8 +58,8 @@ export default function FlashcardRound({ cards, onRating, onFinish, daily, onDai
     <h1 className="flashcard-prompt">{card.prompt}</h1>
     {!revealed ? <><p className="review-note">Bring the {card.language} to mind, then compare it with the model.</p><button className="primary-action" onClick={() => { setRevealed(true); save(position, true); }}>Reveal</button></> : <div className="flashcard-answer" role="region" aria-label="Revealed model">
       <h2 lang={speechLanguage(card.language) || undefined}>{card.answer}</h2>
-      <CardAudio key={card.id} text={card.answer} language={card.language} contextText={card.language === "Spanish" ? card.lesson.sentence.target : card.language === "Vietnamese" ? card.lesson.sentence.bridge : card.answer} />
-      {card.stack.some(row => row.language !== card.language) && <details><summary>Compare languages</summary>{card.stack.filter(row => row.language !== card.language).map(row => <div className="flashcard-stack" key={row.language}><span>{row.language} · same meaning</span><p lang={speechLanguage(row.language) || undefined}>{row.text}</p><CardAudio key={`${card.id}:${row.language}`} text={row.text} language={row.language} contextText={row.language === "Spanish" ? card.lesson.sentence.target : card.lesson.sentence.bridge} compact /></div>)}</details>}
+      <CardAudio key={card.id} text={card.answer} language={card.language} vocabulary={card.kind === "Vocabulary"} contextText={card.language === "Spanish" ? card.lesson.sentence.target : card.language === "Vietnamese" ? card.lesson.sentence.bridge : card.answer} />
+      {card.stack.some(row => row.language !== card.language) && <details><summary>Compare languages</summary>{card.stack.filter(row => row.language !== card.language).map(row => <div className="flashcard-stack" key={row.language}><span>{row.language} · same meaning</span><p lang={speechLanguage(row.language) || undefined}>{row.text}</p><CardAudio key={`${card.id}:${row.language}`} text={row.text} language={row.language} vocabulary={card.kind === "Vocabulary"} contextText={row.language === "Spanish" ? card.lesson.sentence.target : card.lesson.sentence.bridge} compact /></div>)}</details>}
       {card.explanation && <p className="review-note">{card.explanation}</p>}
     </div>}</div>
     {revealed && <div className="flashcard-actions"><button className="quiet-action" onClick={() => rate(false)}>Practice again</button><button className="primary-action" onClick={() => rate(true)}>Recalled it</button></div>}

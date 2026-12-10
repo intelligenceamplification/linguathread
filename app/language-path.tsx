@@ -37,7 +37,7 @@ export default function LanguagePath({ course, profile, model, completedIds, ski
         <p className="review-note">Listen for rhythm, pronunciation and everyday expressions in Californian, New York, Southern American, British and Australian English. These are starting points for exploration: each region contains many ways of speaking.</p>
         <p className="review-note">Voice examples will appear after listening review. Every speaker has an accent; no accent determines intelligence or education.</p>
       </details>
-      <p className="review-note">Our initial focus is English, Spanish and Vietnamese. Korean and Mandarin are planned for later. Previously saved language selections and progress remain available.</p>
+      <p className="review-note">The current release focuses on English, Spanish and Vietnamese. Saved learning progress is retained.</p>
     </section>
     <section aria-label="Primary communication course"><h2 className="review-heading">Spanish · A1 to C2</h2><p className="review-note">Published describes content availability. Practised describes completed lessons; retention is checked separately. In development marks planned content that is not yet published.</p>
       <div className="unit-path" aria-label="Course units">{courseMap.map(level => {

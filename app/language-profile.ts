@@ -34,6 +34,24 @@ export type LanguageProfile = {
 };
 
 const supported = new Set<string>(supportedLanguageNames);
+const launchChoices = new Set<string>(launchLanguageChoices);
+
+export function isLaunchLanguageName(value: string): boolean {
+  return launchChoices.has(value);
+}
+
+/** View-only projection. Keep tentative languages and their progress in storage. */
+export function launchProfileView(profile: LanguageProfile): LanguageProfile {
+  const native = isLaunchLanguageName(profile.native) ? profile.native : "English";
+  const selections = profile.selections.filter((item) => isLaunchLanguageName(item.language) && item.language !== native);
+  if (native === profile.native && selections.length === profile.selections.length) return profile;
+  const second = profile.second && selections.some((item) => item.language === profile.second && item.status === "active") ? profile.second : null;
+  return normalizeLanguageProfile({
+    ...profile, native, selections, second,
+    secondConfidence: second ? profile.secondConfidence : null,
+    additional: selections.filter((item) => item.status === "active" && item.language !== second).map((item) => item.language),
+  }, profile.modifiedAt)!;
+}
 const confidence = new Set<Confidence>(["developing", "comfortable", "strong"]);
 
 function language(value: unknown): LanguageName | null {

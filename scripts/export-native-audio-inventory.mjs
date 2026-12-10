@@ -44,6 +44,10 @@ for(const lesson of curriculum){
  add('en',lesson.sentence.anchor,`${lesson.id}:sentence`);add('es',lesson.sentence.target,`${lesson.id}:sentence`);add('vi',lesson.sentence.bridge,`${lesson.id}:sentence`);
  add('es',lesson.transform.answer,`${lesson.id}:transform`);add('es',lesson.mastery.answer,`${lesson.id}:mastery`);add('vi',lesson.bridgeMastery.answer,`${lesson.id}:bridge-mastery`);
  for(const word of lesson.vocabulary){add('es',word.word,`${lesson.id}:vocabulary`);add('en',word.english,`${lesson.id}:vocabulary`);add('vi',word.vietnamese,`${lesson.id}:vocabulary`);}
+ if (process.argv.includes("--include-authored-review")) for (const review of lesson.reviewExercises || []) {
+  if (review.edge.fromModality === "audio") add(code[review.edge.fromLanguage], review.prompt, `${lesson.id}:review-listening`);
+  if (review.edge.fromModality !== "audio" && review.edge.toModality === "written") add(code[review.edge.toLanguage], review.answer, `${lesson.id}:review-model`);
+ }
  for(const realization of sentenceAnatomyForLesson(lesson).realizations)add(code[realization.language],realization.sentence,`${lesson.id}:anatomy`);
  for(let day=0;day<7;day++)for(const exercise of createDailyLessonPlan(curriculum,lesson,[],[],day).exercises){add(code[exercise.from],exercise.prompt,`${lesson.id}:daily-phrase`);add(code[exercise.to],exercise.answer,`${lesson.id}:daily-phrase`);}
 }

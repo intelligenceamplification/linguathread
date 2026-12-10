@@ -1,3 +1,4 @@
+import sharedContextAudioHashes from "./shared-context-audio-hashes.json" with { type: "json" };
 import type { FoundationLanguage } from "./multilingual-foundation";
 
 export type ApprovedAudioClip = {
@@ -22,6 +23,8 @@ export type ApprovedAudioPack = {
   clips: ApprovedAudioClip[];
   blockedAudioSha256?: string[];
 };
+
+const sharedContextAudio = new Set(sharedContextAudioHashes);
 
 let packPromise: Promise<ApprovedAudioPack | null> | null = null;
 let packRequestedAt = 0;
@@ -64,6 +67,12 @@ export function requiresNativeApprovedAudio(language: FoundationLanguage) {
   );
 }
 
+export function mayUseDeviceVoice(language: FoundationLanguage) {
+  // An English anchor uses a reviewed recording or stays readable as text.
+  // Never substitute a built-in voice for an unavailable English recording.
+  return language !== "en" && !requiresNativeApprovedAudio(language);
+}
+
 export function nativeAudioNeedsUpdate(language: FoundationLanguage) {
   return requiresNativeApprovedAudio(language) && !(window as NativeAudioWindow).__LINGUATHREAD_NATIVE_AUDIO_PACK__;
 }
@@ -88,31 +97,137 @@ export function normalizeAudioText(text: string) {
 
 // A sampled batch supports an explicitly labelled sentence model only when it
 // actually contains the requested phrase, not an unrelated lesson sentence.
-function containsWholePhrase(text: string, phrase: string) {
-  const context = normalizeAudioText(text).toLocaleLowerCase();
-  const wanted = normalizeAudioText(phrase).toLocaleLowerCase();
-  if (!wanted || !/[\p{L}\p{N}]/u.test(wanted)) return false;
-  const isWord = (value: string | undefined) => Boolean(value && /[\p{L}\p{M}\p{N}]/u.test(value));
-  for (let from = 0; from <= context.length - wanted.length;) {
-    const position = context.indexOf(wanted, from);
-    if (position < 0) return false;
-    const left = Array.from(context.slice(0, position)).at(-1);
-    const right = Array.from(context.slice(position + wanted.length))[0];
-    if (!isWord(left) && !isWord(right)) return true;
-    from = position + 1;
+export function audioContextParts(text: string, phrase: string) {
+  const context = normalizeAudioText(text);
+  const wanted = normalizeAudioText(phrase);
+  if (!wanted || !/[\p{L}\p{N}]/u.test(wanted)) return [];
+  const escaped = wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const matches = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
+  const parts: { text: string; highlight: boolean }[] = [];
+  let offset = 0;
+  for (const match of context.matchAll(matches)) {
+    if (match.index > offset) parts.push({text: context.slice(offset, match.index), highlight: false});
+    parts.push({text: match[0], highlight: true});
+    offset = match.index + match[0].length;
   }
-  return false;
+  if (offset < context.length) parts.push({text: context.slice(offset), highlight: false});
+  return parts;
 }
 
-export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string) {
+function containsWholePhrase(text: string, phrase: string) {
+  return audioContextParts(text, phrase).some(part => part.highlight);
+}
+
+const approvedSpanishVocabularyContexts: Readonly<Record<string, { text: string; sha256: string }>> = {
+  "de": {
+    text: "Soy de Indiana.",
+    sha256: "5ed8ab8732b55399369cc433d51b8146f03f9ea02d1e898536c8d70d1688c6fd"
+  },
+  "al": {
+    "text": "¿Este autobús lleva al centro?",
+    "sha256": "983465fab70ed2e083c66b71fc4f113f6340590aa808b4d54c5baf7d2a9a324e"
+  },
+  "si": {
+    "text": "Si cambia el horario, te avisaré enseguida.",
+    "sha256": "ed6c8044c6d14326ad09b248f0d95b5e12d78df79def61bb7f06f46867d111f3"
+  },
+  "me": {
+    "text": "Me llamo Desmond.",
+    "sha256": "6b0679d2ce032c6bc38ff580566d93a7428c38a2108d4c8d9e01e94e98687ab8"
+  },
+  "llamo": {
+    "text": "Me llamo Desmond.",
+    "sha256": "6b0679d2ce032c6bc38ff580566d93a7428c38a2108d4c8d9e01e94e98687ab8"
+  },
+  "café": {
+    "text": "¿Quieres tomar un café mañana?",
+    "sha256": "fe053697428b611ecbb3ce9535e028f6e3d087f1fd2c2481d6c6b0dbfe9769a1"
+  },
+  "hoy": {
+    "text": "Hoy hace frío y llueve.",
+    "sha256": "df55e363401b8fa3268ccfaf366978cde25004cb4a153022966d75de3cb11152"
+  },
+  "mudé": {
+    "text": "Me mudé de ciudad cuando tenía veinte años.",
+    "sha256": "ce150d914222d7f87606fae7595b4dc6b08efb9e2270ceba20d3452e1a848c03"
+  },
+  "ciudad": {
+    "text": "Me mudé de ciudad cuando tenía veinte años.",
+    "sha256": "ce150d914222d7f87606fae7595b4dc6b08efb9e2270ceba20d3452e1a848c03"
+  },
+  "leía cuando": {
+    "text": "Leía cuando sonó el teléfono.",
+    "sha256": "02b220700ab24fa3c44df59c09fa0aef9f76e57eb2333f7c89017152b2ce490d"
+  },
+  "varias": {
+    "text": "He viajado solo varias veces.",
+    "sha256": "c89e4daddbf9a2249c7f7db2b8520226e45486de52eb03c4b3f386896437c03e"
+  },
+  "este": {
+    "text": "¿Este autobús lleva al centro?",
+    "sha256": "983465fab70ed2e083c66b71fc4f113f6340590aa808b4d54c5baf7d2a9a324e"
+  },
+  "era": {
+    "text": "Cuando era pequeño, vivía cerca del río.",
+    "sha256": "3e221ba5449d0fc91fadc53ef26fc10d596784dd88829a54d342e0e28de73d1e"
+  },
+  "vivía": {
+    "text": "Cuando era pequeño, vivía cerca del río.",
+    "sha256": "3e221ba5449d0fc91fadc53ef26fc10d596784dd88829a54d342e0e28de73d1e"
+  },
+  "veces": {
+    "text": "He viajado solo varias veces.",
+    "sha256": "c89e4daddbf9a2249c7f7db2b8520226e45486de52eb03c4b3f386896437c03e"
+  }
+};
+
+const approvedVietnameseVocabularyContexts: Readonly<Record<string, { text: string; sha256: string }>> = {
+  gia: {
+    text: "Gia đình tôi sống gần đây.",
+    sha256: "b1f583ab9f5c90cb439538469b10ade3818bd4843b1e127506771bb7ae004ada"
+  }
+};
+
+function vocabularySentenceAsset(text: string, language: FoundationLanguage) {
+  const contexts = language === "es" ? approvedSpanishVocabularyContexts : language === "vi" ? approvedVietnameseVocabularyContexts : undefined;
+  if (!contexts) return undefined;
+  const wanted = normalizeAudioText(text).toLocaleLowerCase();
+  const model = Object.hasOwn(contexts, wanted) ? contexts[wanted] : undefined;
+  return model && containsWholePhrase(model.text, wanted) ? model : undefined;
+}
+
+export function vocabularySentenceModel(text: string, language: FoundationLanguage) {
+  return vocabularySentenceAsset(text, language)?.text;
+}
+
+export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false) {
+  const sentenceModel = vocabulary ? vocabularySentenceAsset(text, language) : undefined;
   // Context is explicit lesson material, never an arbitrary substring match.
   const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
-  const choose = (pack: ApprovedAudioPack | null) => selectClip(pack, text, language)
-    ?? (contextText ? selectClip(pack ? { ...pack, clips: pack.clips.filter((clip) => Boolean(clip.reviewedAt) || (
-      allowSampledContext && Boolean(clip.sampledBatchApproval?.batchId && clip.sampledBatchApproval.approvedAt)
-    )) } : null, contextText, language) : null);
-  // English uses exact approved native recordings when available, while keeping
-  // its existing fallback for the remaining uncovered anchor/writing material.
+  const choose = (pack: ApprovedAudioPack | null) => {
+    if (sentenceModel) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
+      Boolean(clip.reviewedAt) && clip.sha256 === sentenceModel.sha256) } : null, sentenceModel.text, language);
+    const exact = selectClip(language === "en" && pack
+      ? { ...pack, clips: pack.clips.filter(clip => Boolean(clip.reviewedAt)) }
+      : pack, text, language);
+    // An exact, individually reviewed take always wins. On fragment study
+    // controls only, prefer a vetted lesson statement to an unreviewed clip.
+    if (!vocabulary && exact) return exact;
+    if (vocabulary) {
+      const vettedExact = exact?.reviewedAt ? exact : selectClip(pack ? {
+        ...pack, clips: pack.clips.filter(clip => Boolean(clip.reviewedAt))
+      } : null, text, language);
+      if (vettedExact) return vettedExact;
+    }
+    const contextual = contextText && (!vocabulary || allowSampledContext) ? selectClip(pack ? {
+      ...pack, clips: pack.clips.filter(clip => vocabulary ? Boolean(clip.reviewedAt && sharedContextAudio.has(clip.sha256)) : Boolean(clip.reviewedAt) || (
+        allowSampledContext && Boolean(clip.sampledBatchApproval?.batchId && clip.sampledBatchApproval.approvedAt)
+      ))
+    } : null, contextText, language) : null;
+    return contextual ?? exact;
+  };
+  // Prefer reviewed English from the native catalog. If that catalog has not
+  // refreshed yet, the approved web recording may still be available.
   if (language === "en" && typeof window !== "undefined") {
     const nativeClip = choose((window as NativeAudioWindow).__LINGUATHREAD_NATIVE_AUDIO_PACK__ ?? null);
     if (nativeClip) return Promise.resolve(nativeClip);

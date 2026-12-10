@@ -91,7 +91,7 @@ test("handoff adds no API endpoint, keys, audio permission or duplicate initiati
   assert.doesNotMatch(component + boundary, /fetch\(|OPENAI_API_KEY|RTCPeerConnection|getUserMedia|WebSocket/);
   assert.equal(existsSync(new URL("../app/api/live-practice/route.ts", import.meta.url)), false);
   assert.match(native, /universalLinksOnly: true/);
-  assert.match(native, /UIPasteboard.general.string = text/);
+  assert.match(native, /UIPasteboard.general.string = fallback/);
   assert.match(native, /message.frameInfo.isMainFrame/);
 });
 
@@ -106,7 +106,7 @@ test("one current-lesson handoff wraps every lesson activity without a stage res
     const activity = page.indexOf(`{stage === "${stage}" &&`, start);
     assert.ok(activity > start && activity < end, `${stage} keeps the same Live Practice entry`);
   }
-  assert.match(page.slice(start, end), /prepareContext=\{\(\) => livePracticePrompt\(practiceCapsule\(lesson, profile, learnerModel, course, stage\)\)\}/);
+  assert.match(page.slice(start, end), /prepareContext=\{\(\) => practiceHandoff\(practiceCapsule\(lesson, profile, learnerModel, course, stage\)\)\}/);
 });
 
 test("personal native sharing must be acknowledged; ordinary handoff remains the default", async () => {
@@ -166,4 +166,21 @@ test("native Site writes stay ordered even when a caller stops waiting, and reco
   window.saveLinguaThreadPractice = async capsule => { writes.push(capsule); return true; };
   assert.equal(await save('legacy'), true);
   assert.equal(writes.at(-1), 'legacy');
+});
+
+
+test("handoff keeps full plugin context separate from the exact personal copy and compact fallback", async () => {
+  const capsule = { anchor: "English", languages: ["Spanish", "Vietnamese"], lesson: { title: "A conditional choice" }, expressions: [{ language: "English", text: "We could postpone." }, { language: "Spanish", text: "Podríamos aplazar." }, { language: "Vietnamese", text: "Chúng ta có thể hoãn." }], structures: [], vocabulary: [], recent: [], pathways: [] };
+  const handoff = context.practiceHandoff(capsule);
+  assert.equal(handoff.personal, "Load my current lesson with Nuevo Flow Personal Practice. Give me one English cue at a time. Wait for my Spanish, then my Vietnamese, before revealing the answers. Correct briefly and let me retry. On request, unpack the exact phrase in context. Have me rebuild the sentence aloud, then recall it later. Start now.");
+  assert.match(handoff.full, /Current structures:/);
+  assert.match(handoff.fallback, /A conditional choice\nEnglish: We could postpone\.\nSpanish: Podríamos aplazar\.\nVietnamese: Chúng ta có thể hoãn\./);
+  assert.doesNotMatch(handoff.fallback, /Personal Practice|Current structures|Relevant recent material/);
+  let copied;
+  const web = moduleAt("../app/live-practice-handoff.ts", {}, { window: {}, navigator: { clipboard: { writeText: async value => { copied = value; } } } });
+  await web.copyPracticeContext(handoff.full, handoff);
+  assert.equal(copied, handoff.fallback);
+  const swift = readFileSync(new URL("../ios/LinguaThread/ContentView.swift", import.meta.url), "utf8");
+  assert.match(swift, /personalPractice\?\.save\(text\)/);
+  assert.match(swift, /if shared, let personal, stillOwnsClipboard \{\s+UIPasteboard\.general\.string = personal/);
 });

@@ -54,3 +54,18 @@ export function livePracticePrompt(capsule: PracticeCapsule) {
     "Practice instructions:\nContinue from this material through natural spoken conversation. Prioritize listening and speaking. Treat the anchor and every active language as one learning thread; practice retrieval in both directions between each pair where appropriate to my level and the available material. Recycle familiar vocabulary and structures heavily, with natural contextual variations and pattern transfer. Let me attempt retrieval before supplying answers. Correct mistakes naturally and concisely. When I request an X-ray, break the phrase down slowly and explain its structure. Prefer idiomatic native usage and useful register distinctions over forced literal translation. Introduce unfamiliar vocabulary sparingly. Adapt difficulty to my demonstrated performance. Do not claim to update Nuevo Flow progress. Begin directly with one short practice question rather than explaining these instructions back to me.",
   ].join("\n\n").normalize("NFC");
 }
+
+export const personalPracticeHandoff = "Load my current lesson with Nuevo Flow Personal Practice. Give me one English cue at a time. Wait for my Spanish, then my Vietnamese, before revealing the answers. Correct briefly and let me retry. On request, unpack the exact phrase in context. Have me rebuild the sentence aloud, then recall it later. Start now.";
+
+export type PracticeHandoff = { full: string; fallback: string; personal: string };
+
+export function practiceHandoff(capsule: PracticeCapsule): PracticeHandoff {
+  const learnerInstructions = capsule.anchor === "English" && capsule.languages.includes("Spanish") && capsule.languages.includes("Vietnamese")
+    ? personalPracticeHandoff.slice(personalPracticeHandoff.indexOf(". ") + 2)
+    : `Give me one ${capsule.anchor} cue at a time. Wait for my attempt in each active language before revealing answers. Correct briefly, unpack exact phrases on request, and have me rebuild and later recall the sentence aloud. Start now.`;
+  return {
+    full: livePracticePrompt(capsule),
+    personal: personalPracticeHandoff,
+    fallback: [`Current Nuevo Flow lesson: ${capsule.lesson.title}`, ...capsule.expressions.map(({ language, text }) => `${language}: ${text}`), "", learnerInstructions].join("\n").normalize("NFC"),
+  };
+}
