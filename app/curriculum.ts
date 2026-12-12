@@ -39,6 +39,7 @@ export type LessonDefinition = {
     accepted: string[];
     correct: string;
     hint: string;
+    partial?: { answer: string; hint: string };
     rescue: { answer: string };
   };
   sentence: { target: string; anchor: string; bridge: string; note: string; translations?: Record<string, string> };
@@ -70,7 +71,7 @@ const foundationalCurriculum: LessonDefinition[] = [
       { word: "eres", english: "you are", vietnamese: "bạn là", note: "Eres is ser shaped for tú. Vietnamese là does not change with the person." },
       { word: "de", english: "from / of", vietnamese: "từ / của", note: "A small word that connects origin, belonging, material, and relationship." },
     ],
-    recall: { prompt: "What does soy carry?", instruction: "Answer in English. Include the person as well as the verb.", accepted: ["i am", "i'm", "am"], correct: "Yes. Soy carries “I am.”", hint: "soy = I am", rescue: { answer: "I am" } },
+    recall: { prompt: "What does soy carry?", instruction: "Answer in English. Include the person as well as the verb.", accepted: ["i am", "i'm"], correct: "Yes. Soy carries “I am.”", hint: "Include the English subject. Who is speaking?", partial: { answer: "am", hint: "You have the verb. Who is speaking?" }, rescue: { answer: "I am" } },
     sentence: { target: "Soy de Indiana.", anchor: "I am from Indiana.", bridge: "Mình đến từ Indiana.", note: "The meaning stays stable. Each language reveals a different way of organizing identity and origin." },
     grammar: {
       focus: "Soy", target: { pattern: "soy + de", explanation: "Ser changes into soy for “I.” The pronoun yo is optional because the verb already identifies the speaker." },

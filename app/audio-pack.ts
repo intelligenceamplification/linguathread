@@ -181,6 +181,35 @@ const approvedSpanishVocabularyContexts: Readonly<Record<string, { text: string;
   }
 };
 
+type VocabularyContext = { text: string; sha256: string; focus?: string };
+
+const foundationVocabularyContexts: Partial<Record<FoundationLanguage, Record<string, VocabularyContext>>> = {
+  en: {
+    you: { text: "Can you speak more slowly?", sha256: "60f803b95b920b1af7d828c419eba0f5edd8e1b3df03c36f50451e50870e003f" },
+  },
+  vi: {
+    "bạn": { text: "Bạn có thể nói chậm hơn không?", sha256: "5b587e26f8ab3dcfc64d0d3214c76f356f23443d7a1468015c3ea3163a9fcc49" },
+    "mình / tôi": { text: "Mình đến từ Indiana.", sha256: "e4c5068c93948addbb47eae9e2211b0c93ff9e25bc3b7e497979f0d0c8973904", focus: "mình" },
+  },
+};
+
+function foundationVocabularyContext(text: string, language: FoundationLanguage) {
+  const contexts = foundationVocabularyContexts[language];
+  const key = normalizeAudioText(text).toLowerCase();
+  const model = contexts && Object.hasOwn(contexts, key) ? contexts[key] : undefined;
+  const focus = model?.focus ?? key;
+  return model && key.split(/\s*[\/／]\s*/).includes(focus) && containsWholePhrase(model.text, focus) ? model : undefined;
+}
+
+export function vocabularyContextFocus(text: string, language: FoundationLanguage) {
+  return foundationVocabularyContext(text, language)?.focus ?? text;
+}
+
+export function vocabularyNeedsReviewedAudio(text: string, language: FoundationLanguage) {
+  return Boolean(foundationVocabularyContext(text, language)) ||
+    (language === "vi" && normalizeAudioText(text).toLowerCase() === "mình là / tôi là");
+}
+
 const approvedVietnameseVocabularyContexts: Readonly<Record<string, { text: string; sha256: string }>> = {
   gia: {
     text: "Gia đình tôi sống gần đây.",
@@ -197,17 +226,19 @@ function vocabularySentenceAsset(text: string, language: FoundationLanguage) {
 }
 
 export function vocabularySentenceModel(text: string, language: FoundationLanguage) {
-  return vocabularySentenceAsset(text, language)?.text;
+  return (foundationVocabularyContext(text, language) ?? vocabularySentenceAsset(text, language))?.text;
 }
 
 export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false) {
   const sentenceModel = vocabulary ? vocabularySentenceAsset(text, language) : undefined;
+  const foundationModel = vocabulary ? foundationVocabularyContext(text, language) : undefined;
+  const reviewedOnly = vocabulary && vocabularyNeedsReviewedAudio(text, language);
   // Context is explicit lesson material, never an arbitrary substring match.
   const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
   const choose = (pack: ApprovedAudioPack | null) => {
     if (sentenceModel) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
       Boolean(clip.reviewedAt) && clip.sha256 === sentenceModel.sha256) } : null, sentenceModel.text, language);
-    const exact = selectClip(language === "en" && pack
+    const exact = selectClip((language === "en" || reviewedOnly) && pack
       ? { ...pack, clips: pack.clips.filter(clip => Boolean(clip.reviewedAt)) }
       : pack, text, language);
     // An exact, individually reviewed take always wins. On fragment study
@@ -218,6 +249,8 @@ export function approvedAudioFor(text: string, language: FoundationLanguage, con
         ...pack, clips: pack.clips.filter(clip => Boolean(clip.reviewedAt))
       } : null, text, language);
       if (vettedExact) return vettedExact;
+      if (foundationModel) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
+        Boolean(clip.reviewedAt) && clip.sha256 === foundationModel.sha256) } : null, foundationModel.text, language);
     }
     const contextual = contextText && (!vocabulary || allowSampledContext) ? selectClip(pack ? {
       ...pack, clips: pack.clips.filter(clip => vocabulary ? Boolean(clip.reviewedAt && sharedContextAudio.has(clip.sha256)) : Boolean(clip.reviewedAt) || (

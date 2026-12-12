@@ -167,10 +167,12 @@ button { color: inherit; }
 .audio-controls { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; max-width: 100%; }
 .audio-speed { min-height: 44px; max-width: 90px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px; background: var(--paper); color: var(--ink); font: inherit; font-size: .72rem; }
 .audio-controls-compact .audio-speed { max-width: 78px; }
+.audio-controls-contextual { justify-content: flex-start; text-align: left; }
+.stack-line > div:has(> .audio-controls-contextual) { grid-template-columns: minmax(0, 1fr); }
 .audio-model-context { flex-basis: 100%; min-width: 0; padding: 4px 0 10px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
-.audio-model-context small { display: block; color: var(--muted); font-size: .72rem; font-family: var(--font-geist), sans-serif; }
-.audio-model-context > span { display: block; }
-.audio-model-context mark { background: transparent; color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+.audio-context-note { flex-basis: 100%; color: var(--muted); font-size: .75rem; }
+.audio-model-context > span { display: block; font-family: var(--serif); font-size: 1.15rem; }
+.audio-model-context mark { background: var(--sage); color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
 
 @keyframes intro-single { 0% { opacity: 0; stroke-dashoffset: 1100; } 16%, 62% { opacity: .72; } 78% { stroke-dashoffset: 0; } 100% { opacity: 0; stroke-dashoffset: 0; } }
 @keyframes intro-separate { 0% { opacity: 0; stroke-dashoffset: 980; } 24% { opacity: .72; } 72%, 100% { opacity: 1; stroke-dashoffset: 0; } }
@@ -231,6 +233,10 @@ button { color: inherit; }
 .feedback.correct { border-color: transparent; }
 .feedback.correct::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 1px; background: var(--moss); transform-origin: left; animation: confirm-thread .42s cubic-bezier(.2,.75,.25,1) both; }
 .feedback.gentle { border-color: var(--gold); }
+.feedback.recall-partial { margin-top: 16px; padding: 12px 16px; border: 0; border-inline-start: 2px solid var(--moss); background: var(--sage); }
+.vocab-content .stack-line:has(.audio-controls-contextual) { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 14px; }
+.vocab-content .stack-line:has(.audio-controls-contextual) > div { gap: 8px; }
+.vocab-content .stack-line:has(.audio-controls-contextual) strong { font-size: 1.4rem; }
 .feedback strong { display: block; font-family: var(--serif); font-size: 1.05rem; font-weight: 400; }
 .feedback p { margin: 6px 0 0; color: var(--muted); font-size: .9rem; }
 .feedback button { border: 0; background: transparent; white-space: nowrap; cursor: pointer; color: var(--text-accent-strong); font-weight: 720; }

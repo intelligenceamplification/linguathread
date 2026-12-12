@@ -195,6 +195,8 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
   const initialCardLanguagesRef = useRef(activeSelections(profile).map(item => item.language));
   const initialScriptLanguageRef = useRef(speechLanguage(activeSelections(profile)[0]?.language || ""));
   const lesson = course[lessonIndex] || course[0];
+  const recallPartial = lesson.recall.partial;
+  const recallPartialHint = feedback === "gentle" && recallPartial && normalizeAnswer(answer) === normalizeAnswer(recallPartial.answer) ? recallPartial.hint : null;
   useEffect(() => {
     if (!sessionHydrated) return;
     const now = Date.now();
@@ -744,7 +746,8 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
             {failedAttempts < 3 ? (
               <>
                 <AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={checkRecall} placeholder="Type your answer" label="Your answer" />
-                {feedback === "idle" && <button className="primary-action" disabled={!answer.trim()} onClick={checkRecall}>Check</button>}
+                {recallPartialHint && <div className="feedback gentle recall-partial" role="status">{recallPartialHint}</div>}
+                {(feedback === "idle" || recallPartialHint) && <button className="primary-action" disabled={!answer.trim()} onClick={checkRecall}>{recallPartial && failedAttempts > 0 ? "Check again" : "Check"}</button>}
               </>
             ) : (
               <RecoveryBuilder
@@ -755,7 +758,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
               />
             )}
             {feedback === "correct" && <Feedback kind="correct" title={lesson.recall.correct} detail="The answer is now connected to the structure beneath it." action={sessionMode === "review" ? "Finish review" : "See the stack"} onClick={() => sessionMode === "review" ? finishLesson() : resetAnswer("sentence")} />}
-            {feedback === "gentle" && failedAttempts < 3 && <Feedback kind="gentle" title="Make the meaning explicit." detail={`${lesson.recall.hint} · ${failedAttempts} of 3 attempts`} action="Try again" onClick={() => resetAnswer()} />}
+            {feedback === "gentle" && !recallPartialHint && failedAttempts < 3 && <Feedback kind="gentle" title="Make the meaning explicit." detail={`${lesson.recall.hint} · ${failedAttempts} of 3 attempts`} action="Try again" onClick={() => resetAnswer()} />}
           </div>
         )}
 

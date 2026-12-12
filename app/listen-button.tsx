@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { languageInfo, type FoundationLanguage } from "./multilingual-foundation";
 import { speechLocales, voiceForLanguage } from "./speech";
-import { audioContextParts, approvedAudioFor, vocabularySentenceModel, normalizeAudioText, mayUseDeviceVoice, nativeAudioNeedsUpdate, requiresNativeApprovedAudio, type ApprovedAudioClip } from "./audio-pack";
+import { audioContextParts, approvedAudioFor, vocabularySentenceModel, vocabularyContextFocus, vocabularyNeedsReviewedAudio, normalizeAudioText, mayUseDeviceVoice, nativeAudioNeedsUpdate, requiresNativeApprovedAudio, type ApprovedAudioClip } from "./audio-pack";
 import { spokenText } from "./spoken-text";
 import { instructionalAudioText } from "./instructional-audio-models";
 
@@ -34,9 +34,15 @@ export default function ListenButton({ text: requestedText, language, contextTex
  const sentenceModel = vocabulary ? vocabularySentenceModel(requestedText, language) : undefined;
  const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${sentenceModel || contextText || ""}`;
  const [contextModel, setContextModel] = useState<{ key: string; text: string } | null>(null);
- const displayText = contextModel?.key === activeTextKey ? contextModel.text : sentenceModel || text;
+ const requireVerifiedModel = vocabulary && vocabularyNeedsReviewedAudio(requestedText, language);
+ const [verifiedModel, setVerifiedModel] = useState<{ key: string; available: boolean } | null>(null);
+ const displayText = contextModel?.key === activeTextKey ? contextModel.text : requireVerifiedModel ? text : sentenceModel || text;
  const contextual = normalizeAudioText(displayText) !== normalizeAudioText(requestedText);
- const contextParts = contextual ? audioContextParts(displayText, requestedText) : [];
+ const contextFocus = vocabulary ? vocabularyContextFocus(requestedText, language) : requestedText;
+ const contextParts = contextual ? audioContextParts(displayText, contextFocus) : [];
+ const partialContext = contextual && contextFocus !== requestedText;
+ const textOnlyAlternatives = partialContext ? requestedText.split(/\s*[\/／]\s*/).filter(form => form !== contextFocus).join(" / ") : "";
+ const listenLabel = partialContext ? `Hear ${contextFocus} in a sentence` : contextual ? "Hear sentence" : "Listen";
  const id = useId();
  const supported = useSyncExternalStore(subscribeToSpeechSupport, hasSpeechSupport, noServerSpeechSupport);
  const [speaking, setSpeaking] = useState(false);
@@ -57,14 +63,18 @@ export default function ListenButton({ text: requestedText, language, contextTex
  const selectedClip = useRef<{ key: string; clip: ApprovedAudioClip | null } | null>(null);
  const independentPlayback = useRef(false);
  useEffect(() => {
-  if ((!contextText && !sentenceModel) || !supported) return;
+  if ((!contextText && !sentenceModel && !requireVerifiedModel) || !supported || nativeAudioNeedsUpdate(language)) return;
   let cancelled = false;
   approvedAudioFor(text, language, contextText, vocabulary).then((clip) => {
-   if (cancelled || !clip) return;
-   setContextModel({ key: activeTextKey, text: clip.text });
+   if (cancelled) return;
+   if (requireVerifiedModel) {
+    selectedClip.current = { key: activeTextKey, clip };
+    setVerifiedModel({ key: activeTextKey, available: Boolean(clip) });
+   }
+   if (clip) setContextModel({ key: activeTextKey, text: clip.text });
   });
   return () => { cancelled = true; };
- }, [activeTextKey, contextText, language, sentenceModel, supported, text, vocabulary]);
+ }, [activeTextKey, contextText, language, requireVerifiedModel, sentenceModel, supported, text, vocabulary]);
  useEffect(() => { playback.current = onPlayback; }, [onPlayback]);
  useEffect(() => { completion.current = onComplete; }, [onComplete]);
  useEffect(() => { failure.current = onError; }, [onError]);
@@ -146,7 +156,7 @@ export default function ListenButton({ text: requestedText, language, contextTex
    try { await audio.play(); } catch { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); failure.current?.(); }
    return;
   }
-  if (sentenceModel || approvedOnly || !mayUseDeviceVoice(language)) {
+  if (sentenceModel || requireVerifiedModel || approvedOnly || !mayUseDeviceVoice(language)) {
     setPreparingKey(null);
     setUnavailable(true);
     failure.current?.();
@@ -175,8 +185,11 @@ export default function ListenButton({ text: requestedText, language, contextTex
 
  if (supported === false) return <span className="audio-unavailable">Audio unavailable on this device</span>;
  if (nativeAudioNeedsUpdate(language)) return <span role="status" className="audio-unavailable">Update the iPhone app to use approved lesson audio.</span>;
- return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}`}>{contextual && <span className="audio-model-context"><small>Listen in context</small><span lang={language}>{contextParts.length ? contextParts.map((part, i) => part.highlight ? <mark key={i}>{part.text}</mark> : part.text) : displayText}</span></span>}<button type="button" className={`listen-action${compact ? " listen-action-compact" : ""}`} disabled={preparing} aria-busy={preparing} aria-label={`${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}${contextual ? " in context" : ""}`} title={compact ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
+ if (requireVerifiedModel && (verifiedModel?.key !== activeTextKey || !verifiedModel.available)) {
+  return <span role="status" className="audio-unavailable">{verifiedModel?.key === activeTextKey ? "Text only · No reviewed recording yet" : "Checking audio…"}</span>;
+ }
+ return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}${contextual ? " audio-controls-contextual" : ""}`}>{contextual && <span className="audio-model-context"><span lang={language}>{contextParts.length ? contextParts.map((part, i) => part.highlight ? <mark key={i}>{part.text}</mark> : part.text) : displayText}</span></span>}<button type="button" className={`listen-action${compact && !contextual ? " listen-action-compact" : ""}`} disabled={preparing} aria-busy={preparing} aria-label={`${speaking ? "Stop" : partialContext ? listenLabel + " in" : contextual ? "Hear sentence in" : "Listen to"} ${languageInfo(language).name}`} title={compact && !contextual ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
   <svg aria-hidden="true" viewBox="0 0 24 24"><path d={speaking ? "M7 7h10v10H7z" : "M4 10v4h4l5 4V6L8 10H4zm12.5-1.8a5 5 0 010 7.6m2.2-9.8a8 8 0 010 12"} /></svg>
-  <span className="listen-action-label">{preparing ? "Preparing…" : speaking ? "Stop" : "Listen"}</span>
- </button><select className="audio-speed" aria-label="Audio playback speed" value={speed} disabled={preparing || (speaking && !liveRateAvailable)} onChange={(event) => { memorySpeed = event.target.value; try { window.localStorage.setItem(speedKey, memorySpeed); } catch { /* Playback still works when storage is unavailable. */ } window.dispatchEvent(new Event(speedEvent)); }}><option value="normal">Normal</option><option value="slow">Slow</option></select>{unavailable && <span role="status" className="audio-unavailable">Lesson audio unavailable. Please retry.</span>}</span>;
+  <span className="listen-action-label">{preparing ? "Preparing…" : speaking ? "Stop" : listenLabel}</span>
+ </button><select className="audio-speed" aria-label="Audio playback speed" value={speed} disabled={preparing || (speaking && !liveRateAvailable)} onChange={(event) => { memorySpeed = event.target.value; try { window.localStorage.setItem(speedKey, memorySpeed); } catch { /* Playback still works when storage is unavailable. */ } window.dispatchEvent(new Event(speedEvent)); }}><option value="normal">Normal</option><option value="slow">Slow</option></select>{textOnlyAlternatives && <small className="audio-context-note">{textOnlyAlternatives} · Text only</small>}{unavailable && <span role="status" className="audio-unavailable">Lesson audio unavailable. Please retry.</span>}</span>;
 }

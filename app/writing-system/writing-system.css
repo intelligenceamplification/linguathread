@@ -42,10 +42,15 @@
 .writing-model { margin: 36px 0; }
 .writing-model > p:first-child, .writing-cue > p, .writing-answer-model { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.6; overflow-wrap: anywhere; }
 .writing-model .listen-action, .writing-cue .listen-action { margin-top: 12px; }
-.writing-form-guide { margin: 24px 0 40px; }
-.writing-form-guide p { display: flex; gap: 24px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 16px; }
-.writing-form-guide strong { font-size: 1.8rem; font-weight: 500; min-width: 60px; }
-.writing-form-guide span { color: var(--muted); }
+.writing-form-guide { list-style: none; padding: 0; margin: 24px 0; }
+.writing-form-guide li { display: grid; grid-template-columns: minmax(3rem, 1fr) minmax(0, 2fr); column-gap: clamp(.75rem, 3vw, 1.5rem); row-gap: .2rem; align-items: baseline; border-top: 1px solid var(--line); padding-block: .55rem; }
+.writing-form-guide li:has(.writing-guide-example) { grid-template-columns: minmax(2rem, 1fr) max-content minmax(0, 1.2fr); }
+.writing-form-guide strong { font-size: 1.8rem; line-height: 1.4; font-weight: 500; overflow-wrap: anywhere; }
+.writing-guide-aid { color: var(--muted); overflow-wrap: anywhere; }
+.writing-form-guide strong:lang(vi), .writing-guide-example { font-family: var(--serif); font-size: clamp(1.9rem, 7vw, 2.4rem); line-height: 1.5; overflow-wrap: anywhere; }
+.writing-example-label { color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.writing-guide-actions { display: grid; justify-items: start; gap: 1rem; }
+.writing-guide-actions > .quiet-action { justify-self: start; }
 .writing-prompt { margin: 24px 0; font-size: 1.15rem; }
 .writing-cue, .writing-audio { margin: 30px 0; }
 .writing-choices { display: grid; gap: 14px; margin: 32px 0; }

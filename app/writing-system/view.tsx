@@ -5,7 +5,7 @@ import { requiresNativeApprovedAudio, vocabularySentenceModel } from "../audio-p
 import { AnswerField } from "../answer-field";
 import { languageInfo, type FoundationLanguage } from "../multilingual-foundation";
 import type { ScriptTaskMode } from "../script-literacy";
-import { writingAnswerLanguage, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
+import { writingAnswerLanguage, writingGuideRows, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
 import "./writing-system.css";
 import type { LessonDefinition } from "../curriculum";
 import { courseMaterial, relatedVocabulary } from "./course-links";
@@ -199,7 +199,20 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
    <p className="eyebrow">{languageInfo(language).name} · {unit.level} · {unit.stage} {step >= 0 && step < unit.exercises.length ? `· ${step + 1} of ${unit.exercises.length}` : ""}</p>
    <h1 ref={heading} tabIndex={-1}>{unit.title}</h1>
    {step === -1 && related.length > 0 && <details className="writing-course-link"><summary>These forms in your current lesson</summary>{related.map(word => <div key={word.form}><p lang={language} dir={dir}>{word.form}</p><ListenButton text={word.form} language={language} contextText={material?.sentence} vocabulary/><p>{word.meaning}</p></div>)}</details>}
-   {step === -1 ? <><p>{showGuide ? unit.explanation : unit.objective}</p>{unit.example && <div className="writing-model"><p lang={language} dir={dir}>{unit.example}</p><ListenButton text={unit.example} language={language}/><p>{unit.meaning}</p></div>}{showGuide ? <div className="writing-form-guide">{unit.exercises.filter(e => e.direction === "recognize").map(e => <p key={e.id}><strong lang={language} dir={dir}>{e.answer}</strong><span>{e.reading || e.explanation}</span></p>)}</div> : <p className="writing-note">Reading aids have receded because these pathways have usable evidence. You can restore them at any time.</p>}<button className="text-action" onClick={() => setShowGuide(value => !value)}>{showGuide ? "Hide reading aids" : "Show reading aids"}</button><button className="primary-action" onClick={start}>Begin practice →</button></> : step >= unit.exercises.length ? <div className="writing-complete"><h2>Lesson practised.</h2><p>Your progress is saved. Further independent practice, separated over time, strengthens these pathways.</p><button className="primary-action" onClick={leaveUnit}>See your updated path →</button></div> : exercise && <>
+   {step === -1 ? <>
+    <p>{showGuide ? unit.explanation : unit.objective}</p>
+    {unit.example && <div className="writing-model"><p lang={language} dir={dir}>{unit.example}</p><ListenButton text={unit.example} language={language}/><p>{unit.meaning}</p></div>}
+    {showGuide ? <ul className="writing-form-guide">
+     {writingGuideRows(unit.exercises, language).map(row => <li key={row.key}>
+      <strong lang={language} dir={dir}>{row.form}</strong>
+      {row.example ? <><span className="writing-example-label">Example</span><span className="writing-guide-example" lang={language} dir={dir}>{row.aid}</span></> : row.aid && <span className="writing-guide-aid">{row.aid}</span>}
+     </li>)}
+    </ul> : <p className="writing-note">Reading aids are hidden. You can show them at any time.</p>}
+    <div className="writing-guide-actions">
+     <button className="quiet-action" onClick={() => setShowGuide(value => !value)}>{showGuide ? "Hide reading aids" : "Show reading aids"}</button>
+     <button className="primary-action" onClick={start}>Begin practice →</button>
+    </div>
+   </> : step >= unit.exercises.length ? <div className="writing-complete"><h2>Lesson practised.</h2><p>Your progress is saved. Further independent practice, separated over time, strengthens these pathways.</p><button className="primary-action" onClick={leaveUnit}>See your updated path →</button></div> : exercise && <>
     <p className="writing-prompt">{exercise.prompt}</p>
     {exercise.cue && <div className="writing-cue"><p lang={language} dir={dir}>{exercise.cue}</p>{exercise.kind !== "audio-choice" && <ListenButton text={exercise.cue} language={language} onUse={() => setHelped(true)}/>}</div>}
     {exercise.audio && <div className="writing-audio"><ListenButton text={exercise.audio} language={language} onComplete={(reviewed) => { noteAudioQuality(reviewed); setHeard(true); setAudioError(false); }} onError={() => setAudioError(true)}/>{!heard && !audioError && <p>Listen to the complete prompt before answering.</p>}{audioError && <p role="status">Audio did not play, so this attempt will not be scored. Try again or return to the path.</p>}</div>}

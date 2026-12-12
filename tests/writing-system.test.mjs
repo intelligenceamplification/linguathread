@@ -16,6 +16,23 @@ const model = await load("../app/writing-system/model.ts");
 const { writingCourses } = await load("../app/writing-system/curriculum.ts");
 const { courseMaterial, relatedVocabulary } = await load("../app/writing-system/course-links.ts");
 
+test("Vietnamese vowel guide shows four distinct form-example pairs without changing exercises", () => {
+ const unit = writingCourses.vi.units.find(unit => unit.title.startsWith("Twelve vowel letters"));
+ const original = JSON.stringify(unit.exercises);
+ const recognition = unit.exercises.filter(exercise => exercise.direction === "recognize");
+ assert.equal(recognition.length, 8);
+ const rows = model.writingGuideRows(unit.exercises, "vi");
+ assert.equal(JSON.stringify(rows.map(({form, aid, example}) => [form, aid, example])), JSON.stringify([
+  ["a", "ba", true], ["ă", "ăn", true], ["â", "ân", true], ["e", "em", true],
+ ]));
+ assert.equal(JSON.stringify(unit.exercises), original);
+ const duplicate = { ...recognition[2], answer: recognition[2].answer.normalize("NFD"), reading: recognition[2].reading.normalize("NFD") };
+ const distinct = { ...recognition[2], reading: "ă · vẫn" };
+ const withVariants = model.writingGuideRows([...unit.exercises, duplicate, distinct], "vi");
+ assert.equal(withVariants.length, 5);
+ assert.equal(withVariants.at(-1).aid, "vẫn");
+});
+
 test("writing audio names or contextual words do not replace assessed written forms", () => {
  const spanish = writingCourses.es.units.flatMap(u => u.exercises);
  const letter = spanish.find(e => e.id === "es:inventory:letters:d:input");

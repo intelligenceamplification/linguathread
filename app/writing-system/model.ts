@@ -13,6 +13,22 @@ export type Exercise = {
 export function writingAnswerLanguage(exercise: Exercise | undefined, language: FoundationLanguage): FoundationLanguage {
  return exercise?.answerLanguage || (exercise?.direction === "meaning" ? "en" : language);
 }
+/** Distill the display guide without altering the underlying retrieval exercises. */
+export function writingGuideRows(exercises: readonly Exercise[], language: FoundationLanguage) {
+ const seen = new Set<string>();
+ return exercises.flatMap(exercise => {
+  if (exercise.direction !== "recognize") return [];
+  const form = exercise.answer.normalize("NFC").trim();
+  const reading = (exercise.reading || exercise.explanation).normalize("NFC").trim();
+  const prefix = form + " · ";
+  const example = language === "vi" && exercise.reading && reading.startsWith(prefix) ? reading.slice(prefix.length) : "";
+  const aid = example || (reading === form ? "" : reading);
+  const key = JSON.stringify([form, aid]);
+  if (seen.has(key)) return [];
+  seen.add(key);
+  return [{ key, form, aid, example: Boolean(example) }];
+ });
+}
 export type Unit = {
  id: string; title: string; track: string; stage: Stage; prerequisites: string[];
  level: "Foundation" | "A1" | "A2" | "B1" | "B2";
