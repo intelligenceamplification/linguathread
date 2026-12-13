@@ -5,7 +5,7 @@ import { requiresNativeApprovedAudio, vocabularySentenceModel } from "../audio-p
 import { AnswerField } from "../answer-field";
 import { languageInfo, type FoundationLanguage } from "../multilingual-foundation";
 import type { ScriptTaskMode } from "../script-literacy";
-import { writingAnswerLanguage, writingGuideRows, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, vietnameseTapAnswer, type WritingInputMethod, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
+import { writingAnswerLanguage, writingGuideRows, writingLetterCase, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, vietnameseTapAnswer, type WritingInputMethod, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
 import "./writing-system.css";
 import type { LessonDefinition } from "../curriculum";
 import { courseMaterial, relatedVocabulary } from "./course-links";
@@ -35,6 +35,16 @@ function inventoryEvidence(item: InventoryItem, progress: Progress, now: number)
  const value = states.reduce((sum, state) => sum + weights[state], 0) / states.length;
  const label = states.every(state => state === "strong") ? "Strong" : states.some(state => state === "weak") ? "Needs repair" : states.some(state => state !== "new") ? "Learning" : "Not introduced";
  return { value, label };
+}
+
+function LetterForm({ form, language }: { form: string; language: FoundationLanguage }) {
+ const pair = writingLetterCase(form, language);
+ if (!pair) return <>{form}</>;
+ return <span className="writing-letter-pair">
+  <span aria-label={`Lowercase ${pair.lower}`}>{pair.lower}</span>
+  <span className="writing-letter-pair-divider" aria-hidden="true">·</span>
+  <span aria-label={`Uppercase ${pair.upper}`}>{pair.upper}</span>
+ </span>;
 }
 
 export default function WritingSystemView({ language, onClose, onEvidence, languages, onLanguage, currentLesson }: Props) {
@@ -180,6 +190,7 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
   {index && !unit && <>
    <p className="eyebrow">{languageInfo(language).name} · Writing System</p><h1>Your path into the written language.</h1>
    <p>Recognize its forms. Understand how they combine. Read and reconstruct with increasing independence.</p>
+   {(language === "es" || language === "vi") && <p className="writing-note">Letter pairs show lowercase first, then uppercase. The marks stay with the letter.</p>}
    <div className="writing-summary"><span>{progress.completed.filter(id => index.units.some(u => u.id === id)).length} of {index.units.length} lessons practised</span><span>{Object.values(progress.edges).filter(e => edgeState(e, clock) === "strong").length} strong pathways</span></div>
    {progress.legacy.length > 0 && <p className="writing-note">Your {progress.legacy.length} earlier foundation completions are retained. The expanded path checks the additional skills separately.</p>}
    {index.editorialStatus !== "reviewed" && <p className="writing-note">Expanded curriculum · Language review in progress.</p>}
@@ -189,7 +200,10 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
    {dueUnits.length > 0 && <button className="quiet-action" disabled={loading} onClick={() => void open(dueUnits[0].id, false, true)}>Review a due pathway</button>}
    <div className="writing-inventory">{index.inventory.filter(section => !activeTrack || section.track === activeTrack).map(section => <section key={section.id} className="inventory-section"><header><div><span className="eyebrow">Complete inventory</span><h2>{section.title}</h2><p>{section.description}</p></div><span>{section.items.filter(item => inventoryEvidence(item, progress, clock).label === "Strong").length} of {section.items.length} strong</span></header><div className="inventory-grid">{section.items.map(item => {
     const evidence = inventoryEvidence(item, progress, clock); const outline = index.units.find(candidate => candidate.id === item.unitId); const ready = Boolean(outline && (progress.completed.includes(outline.id) || outline.prerequisites.every(id => progress.completed.includes(id))));
-    return <button key={item.id} className="inventory-card" disabled={loading || !ready} onClick={() => void open(item.unitId)} aria-label={`${item.form}, ${item.label}. ${evidence.label}${ready ? "" : ". Locked"}`}><span className="inventory-form" lang={language} dir={dir}>{item.form}</span><span className="inventory-label">{item.label}</span><span className="inventory-meter" aria-hidden="true"><i style={{ width: `${Math.round(evidence.value * 100)}%` }}/></span><span className="sr-only">{evidence.label}</span>{!ready && <span className="inventory-lock" aria-hidden="true">Later</span>}</button>;
+    const pair = writingLetterCase(item.form, language);
+    const example = pair && item.reading.startsWith(`${item.form} · `) ? item.reading.slice(item.form.length + 3) : undefined;
+    const caption = example || item.label;
+    return <button key={item.id} className="inventory-card" disabled={loading || !ready} onClick={() => void open(item.unitId)} aria-label={`${pair ? `Lowercase ${pair.lower}, uppercase ${pair.upper}` : item.form}, ${caption}. ${evidence.label}${ready ? "" : ". Locked"}`}><span className="inventory-form" lang={language} dir={dir}><LetterForm form={item.form} language={language} /></span><span className="inventory-label">{caption}</span><span className="inventory-meter" aria-hidden="true"><i style={{ width: `${Math.round(evidence.value * 100)}%` }}/></span><span className="sr-only">{evidence.label}</span>{!ready && <span className="inventory-lock" aria-hidden="true">Later</span>}</button>;
    })}</div></section>)}</div>
    <details className="writing-sequence"><summary>See the complete lesson sequence</summary>{index.tracks.filter(t => !activeTrack || t.id === activeTrack).map(track => <section className="writing-track" key={track.id}><h2>{track.title}</h2><p>{track.description}</p><ol>{visibleUnits.filter(u => u.track === track.id).map(u => {
     const completed = progress.completed.includes(u.id); const ready = completed || u.prerequisites.every(id => progress.completed.includes(id)); const learning = progress.introduced.includes(u.id);
@@ -208,7 +222,7 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
     {unit.example && <div className="writing-model"><p lang={language} dir={dir}>{unit.example}</p><ListenButton text={unit.example} language={language}/><p>{unit.meaning}</p></div>}
     {showGuide ? <ul className="writing-form-guide">
      {writingGuideRows(unit.exercises, language).map(row => <li key={row.key}>
-      <strong lang={language} dir={dir}>{row.form}</strong>
+      <strong lang={language} dir={dir}><LetterForm form={row.form} language={language} /></strong>
       {row.example ? <><span className="writing-example-label">Example</span><span className="writing-guide-example" lang={language} dir={dir}>{row.aid}</span></> : row.aid && <span className="writing-guide-aid">{row.aid}</span>}
      </li>)}
     </ul> : <p className="writing-note">Reading aids are hidden. You can show them at any time.</p>}

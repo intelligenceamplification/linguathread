@@ -290,3 +290,13 @@ test("Vietnamese keyboard-free input offers authored contrasts or reconstructibl
  assert.equal(p.edges[model.edgeKey(e)], undefined);
  assert.equal(p.edges[model.edgeKey(e) + ":tap"].inputMethod, "tap");
 });
+
+test("Latin reference case pairs retain diacritics without capitalizing words or symbols", () => {
+ for (const [ch, upper, lang] of [["ắ","Ắ","vi"],["ẳ","Ẳ","vi"],["â","Â","vi"],["đ","Đ","vi"],["ñ","Ñ","es"],["ü","Ü","es"]]) {
+  const pair = model.writingLetterCase(ch.normalize("NFD"), lang);
+  assert.equal(pair.lower, ch);
+  assert.equal(pair.upper, upper);
+ }
+ for (const form of ["bắt","hola","-ng","¿","3"]) assert.equal(model.writingLetterCase(form, "vi"), undefined);
+ assert.equal(model.writingLetterCase("a", "en"), undefined);
+});

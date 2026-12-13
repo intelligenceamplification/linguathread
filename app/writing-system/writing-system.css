@@ -136,3 +136,12 @@
 @media (max-width: 420px) {
   .writing-system:is([data-language="vi"], [data-language="es"]) .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.writing-letter-pair { display: inline-flex; align-items: baseline; justify-content: center; gap: .23em; white-space: nowrap; }
+.writing-letter-pair-divider { color: var(--muted); font-size: .58em; }
+.writing-form-guide li:has(.writing-letter-pair) { grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr); }
+.writing-form-guide li:has(.writing-letter-pair):has(.writing-guide-example) { grid-template-columns: minmax(6rem, 1fr) max-content minmax(0, 1.15fr); }
+@media (max-width: 420px) {
+  .writing-system .writing-form-guide li:has(.writing-letter-pair):has(.writing-guide-example) { grid-template-columns: minmax(6rem, 1fr) minmax(0, 1.25fr); }
+  .writing-system .writing-form-guide li:has(.writing-letter-pair) .writing-example-label { grid-column: 2; grid-row: 1; align-self: start; }
+  .writing-system .writing-form-guide li:has(.writing-letter-pair) .writing-guide-example { grid-column: 2; grid-row: 2; }
+}

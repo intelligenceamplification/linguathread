@@ -13,6 +13,17 @@ export type Exercise = {
 export function writingAnswerLanguage(exercise: Exercise | undefined, language: FoundationLanguage): FoundationLanguage {
  return exercise?.answerLanguage || (exercise?.direction === "meaning" ? "en" : language);
 }
+/** Show a case pair only for a single Latin letter, never for whole words,
+ * punctuation or a consonant coda. Normalize both forms to retain the marks. */
+export function writingLetterCase(form: string, language: FoundationLanguage) {
+ if (language !== "vi" && language !== "es") return undefined;
+ const letter = form.normalize("NFC");
+ if (!/^\p{Script=Latin}$/u.test(letter)) return undefined;
+ const lower = letter.toLocaleLowerCase(language).normalize("NFC");
+ const upper = lower.toLocaleUpperCase(language).normalize("NFC");
+ return lower !== upper ? { lower, upper } : undefined;
+}
+
 /** Distill the display guide without altering the underlying retrieval exercises. */
 export function writingGuideRows(exercises: readonly Exercise[], language: FoundationLanguage) {
  const seen = new Set<string>();
