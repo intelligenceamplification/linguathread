@@ -181,10 +181,11 @@ const approvedSpanishVocabularyContexts: Readonly<Record<string, { text: string;
   }
 };
 
-type VocabularyContext = { text: string; sha256: string; focus?: string };
+type VocabularyContext = { text: string; sha256: string; focus?: string; preferSentence?: boolean };
 
 const foundationVocabularyContexts: Partial<Record<FoundationLanguage, Record<string, VocabularyContext>>> = {
   en: {
+    i: { text: "I am from Indiana.", sha256: "bbadbd643c06a9ac9d2c8e560ecb01a3a4f43eb60c57a1873fd4da98365e5675", focus: "I", preferSentence: true },
     you: { text: "Can you speak more slowly?", sha256: "60f803b95b920b1af7d828c419eba0f5edd8e1b3df03c36f50451e50870e003f" },
   },
   vi: {
@@ -198,7 +199,7 @@ function foundationVocabularyContext(text: string, language: FoundationLanguage)
   const key = normalizeAudioText(text).toLowerCase();
   const model = contexts && Object.hasOwn(contexts, key) ? contexts[key] : undefined;
   const focus = model?.focus ?? key;
-  return model && key.split(/\s*[\/／]\s*/).includes(focus) && containsWholePhrase(model.text, focus) ? model : undefined;
+  return model && key.split(/\s*[\/／]\s*/).includes(focus.toLowerCase()) && containsWholePhrase(model.text, focus) ? model : undefined;
 }
 
 export function vocabularyContextFocus(text: string, language: FoundationLanguage) {
@@ -236,8 +237,9 @@ export function approvedAudioFor(text: string, language: FoundationLanguage, con
   // Context is explicit lesson material, never an arbitrary substring match.
   const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
   const choose = (pack: ApprovedAudioPack | null) => {
-    if (sentenceModel) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
-      Boolean(clip.reviewedAt) && clip.sha256 === sentenceModel.sha256) } : null, sentenceModel.text, language);
+    const requiredSentence = sentenceModel ?? (foundationModel?.preferSentence ? foundationModel : undefined);
+    if (requiredSentence) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
+      Boolean(clip.reviewedAt) && clip.sha256 === requiredSentence.sha256) } : null, requiredSentence.text, language);
     const exact = selectClip((language === "en" || reviewedOnly) && pack
       ? { ...pack, clips: pack.clips.filter(clip => Boolean(clip.reviewedAt)) }
       : pack, text, language);

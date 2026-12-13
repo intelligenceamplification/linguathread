@@ -10,6 +10,7 @@ const native = JSON.parse(read("../public/audio/native/library.json"));
 // The first launch may also have a bundled seed in addition to its shared library.
 const seed = JSON.parse(read("../ios/LinguaThread/NativeAudio/manifest.json"));
 const contexts = [
+  ["I", "en", "I am from Indiana.", "I"],
   ["you", "en", "Can you speak more slowly?", "you"],
   ["bạn", "vi", "Bạn có thể nói chậm hơn không?", "Bạn"],
   ["mình / tôi", "vi", "Mình đến từ Indiana.", "Mình"],
@@ -33,6 +34,7 @@ test("first-lesson contextual cues select identical reviewed hashes on web and n
       browser.push(clip.sha256);
     }
     assert.equal(await approvedAudioFor("mình là / tôi là", "vi", undefined, true), null);
+    assert.equal((await approvedAudioFor("I", "en"))?.text, "I", "the vocabulary fix does not affect non-vocabulary audio");
     assert.equal(await approvedAudioFor("you", "en"), null, "isolated listening must not use contextual audio");
     assert.ok(await approvedAudioFor("mình là / tôi là", "vi"), "legacy asset was not removed");
     globalThis.window = { __LINGUATHREAD_NATIVE_AUDIO_PACK__: { ...native, clips: [...seed.clips, ...native.clips] } };
@@ -41,7 +43,7 @@ test("first-lesson contextual cues select identical reviewed hashes on web and n
       assertModel(clip, cue, language, sentence, highlight);
       assert.equal(clip.sha256, browser[index]);
     }
-    for (const [cue, language] of [["I", "en"], ["I am", "en"], ["yo", "es"], ["tú", "es"], ["soy", "es"]]) {
+    for (const [cue, language] of [["I am", "en"], ["yo", "es"], ["tú", "es"], ["soy", "es"]]) {
       assert.equal((await approvedAudioFor(cue, language, undefined, true))?.text, cue);
       assert.ok((await approvedAudioFor(cue, language, undefined, true))?.reviewedAt);
     }
