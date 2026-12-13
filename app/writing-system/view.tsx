@@ -172,7 +172,7 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
  const nextUnit = visibleUnits.find(u => !progress.completed.includes(u.id) && u.prerequisites.every(id => progress.completed.includes(id)));
  const dueUnits = visibleUnits.filter(u => u.skills.some(s => progress.edges[s.key] && progress.edges[s.key].due <= clock));
 
- return <section className="writing-system" aria-busy={loading}>
+ return <section className="writing-system" data-language={language} aria-busy={loading}>
   <div className="writing-toolbar"><button className="text-action" onClick={unit ? leaveUnit : onClose}>{unit ? "Back to writing path" : "Return to lesson"}</button>{languageOptions.length > 1 && <label>Language<select value={language} onChange={e => onLanguage?.(e.target.value as FoundationLanguage)}>{languageOptions.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}</select></label>}</div>
   {error && <p role="alert">{error}</p>}
   {offline && <p role="status">Offline · Previously downloaded units remain available.</p>}

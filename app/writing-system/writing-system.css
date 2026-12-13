@@ -78,3 +78,61 @@
 @media (prefers-reduced-transparency: reduce) { .writing-tracks button[aria-pressed=true], .writing-course-link, .inventory-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--paper); } }
 
 .writing-input-switch { min-height: 44px; display: block; margin-block: 0.5rem; }
+
+/* Latin-script study text: make marks readable without zooming the app. */
+.writing-system:is([data-language="vi"], [data-language="es"]) {
+  --writing-reading-size: clamp(1.075rem, 1rem + .35vw, 1.225rem);
+  --writing-choice-size: clamp(1.5rem, 1.35rem + .8vw, 1.9rem);
+  --writing-glyph-size: clamp(2.35rem, 1.95rem + 1.4vw, 3.15rem);
+  font-size: var(--writing-reading-size);
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) .writing-prompt {
+  font-size: clamp(1.25rem, 1.15rem + .45vw, 1.5rem);
+  line-height: 1.5;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) :is(.inventory-label, .writing-note, .writing-track li span:not(.eyebrow), .inventory-section header > span) {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) .writing-track h3 {
+  font-size: clamp(1.3rem, 1.12rem + .65vw, 1.65rem);
+  line-height: 1.4;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) :is(.inventory-form, .writing-form-guide strong, .writing-guide-example) {
+  font-family: system-ui, sans-serif;
+  font-size: var(--writing-glyph-size);
+  font-weight: 550;
+  line-height: 1.4;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) .inventory-card {
+  grid-template-rows: minmax(3.6rem, auto) minmax(2.7rem, auto) 4px;
+  min-height: 8.1rem;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) :is(.writing-cue > p, .writing-answer-model, .writing-model > p:first-child) {
+  font-family: system-ui, sans-serif;
+  font-size: var(--writing-glyph-size);
+  font-weight: 550;
+  line-height: 1.4;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) :is(.writing-choices .quiet-action, .writing-bank button, .writing-input .answer-field) {
+  font-family: system-ui, sans-serif;
+  font-size: var(--writing-choice-size);
+  line-height: 1.4;
+  min-height: 58px;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) :is(.writing-choices .quiet-action, .writing-bank button) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.writing-system:is([data-language="vi"], [data-language="es"]) .writing-choices > div { flex-wrap: wrap; }
+.writing-system:is([data-language="vi"], [data-language="es"]) .writing-note span[lang] {
+  font-size: 1.3em;
+  color: var(--text-accent-strong);
+}
+@media (max-width: 600px) {
+  .writing-system:is([data-language="vi"], [data-language="es"]) .writing-tracks button { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  .writing-system:is([data-language="vi"], [data-language="es"]) .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
