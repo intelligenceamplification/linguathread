@@ -29,12 +29,12 @@ const hasSpeechSupport = () => Boolean(nativeHandler()) || ("speechSynthesis" in
 const noServerSpeechSupport = () => false;
 const nativeAudioVersion = () => (window as Window & { __LINGUATHREAD_NATIVE_AUDIO_VERSION__?: number }).__LINGUATHREAD_NATIVE_AUDIO_VERSION__ ?? 0;
 
-export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false, labelText }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean; labelText?: string }) {
+export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false, labelText, reviewedOnly = false }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean; labelText?: string; reviewedOnly?: boolean }) {
  const text = requiresNativeApprovedAudio(language) ? instructionalAudioText(requestedText, language) : requestedText;
  const sentenceModel = vocabulary ? vocabularySentenceModel(requestedText, language) : undefined;
- const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${sentenceModel || contextText || ""}`;
+ const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${reviewedOnly}\u0000${sentenceModel || contextText || ""}`;
  const [contextModel, setContextModel] = useState<{ key: string; text: string } | null>(null);
- const requireVerifiedModel = vocabulary && vocabularyNeedsReviewedAudio(requestedText, language);
+ const requireVerifiedModel = reviewedOnly || (vocabulary && vocabularyNeedsReviewedAudio(requestedText, language));
  const [verifiedModel, setVerifiedModel] = useState<{ key: string; available: boolean } | null>(null);
  const displayText = contextModel?.key === activeTextKey ? contextModel.text : requireVerifiedModel ? text : sentenceModel || text;
  const contextual = normalizeAudioText(displayText) !== normalizeAudioText(requestedText);
@@ -65,16 +65,17 @@ export default function ListenButton({ text: requestedText, language, contextTex
  useEffect(() => {
   if ((!contextText && !sentenceModel && !requireVerifiedModel) || !supported || nativeAudioNeedsUpdate(language)) return;
   let cancelled = false;
-  approvedAudioFor(text, language, contextText, vocabulary).then((clip) => {
+  approvedAudioFor(text, language, contextText, vocabulary, reviewedOnly).then((clip) => {
    if (cancelled) return;
    if (requireVerifiedModel) {
     selectedClip.current = { key: activeTextKey, clip };
     setVerifiedModel({ key: activeTextKey, available: Boolean(clip) });
+    if (reviewedOnly && !clip) failure.current?.();
    }
    if (clip) setContextModel({ key: activeTextKey, text: clip.text });
   });
   return () => { cancelled = true; };
- }, [activeTextKey, contextText, language, requireVerifiedModel, sentenceModel, supported, text, vocabulary]);
+ }, [activeTextKey, contextText, language, requireVerifiedModel, reviewedOnly, sentenceModel, supported, text, vocabulary]);
  useEffect(() => { playback.current = onPlayback; }, [onPlayback]);
  useEffect(() => { completion.current = onComplete; }, [onComplete]);
  useEffect(() => { failure.current = onError; }, [onError]);
@@ -128,7 +129,7 @@ export default function ListenButton({ text: requestedText, language, contextTex
   const clipKey = activeTextKey;
   const approved = selectedClip.current?.key === clipKey
    ? selectedClip.current.clip
-   : await approvedAudioFor(text, language, contextText, vocabulary);
+   : await approvedAudioFor(text, language, contextText, vocabulary, reviewedOnly);
   if (generation !== requestGeneration.current) return;
   selectedClip.current = approved ? { key: clipKey, clip: approved } : null;
   independentPlayback.current = Boolean(approved?.reviewedAt) && approved?.normalizedText === normalizeAudioText(requestedText);

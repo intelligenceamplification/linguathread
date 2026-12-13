@@ -235,13 +235,14 @@ export function vocabularySentenceModel(text: string, language: FoundationLangua
   return (foundationVocabularyContext(text, language) ?? vocabularySentenceAsset(text, language))?.text;
 }
 
-export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false) {
+export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false, requireReviewed = false) {
   const sentenceModel = vocabulary ? vocabularySentenceAsset(text, language) : undefined;
   const foundationModel = vocabulary ? foundationVocabularyContext(text, language) : undefined;
   const reviewedOnly = vocabulary && vocabularyNeedsReviewedAudio(text, language);
   // Context is explicit lesson material, never an arbitrary substring match.
   const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
-  const choose = (pack: ApprovedAudioPack | null) => {
+  const choose = (source: ApprovedAudioPack | null) => {
+    const pack = requireReviewed && source ? { ...source, clips: source.clips.filter(clip => Boolean(clip.reviewedAt)) } : source;
     const exactOptions = foundationVocabularyExact[language];
     const exactKey = normalizeAudioText(text);
     const reviewedHash = (vocabulary || language === "en") && exactOptions && Object.hasOwn(exactOptions, exactKey) ? exactOptions[exactKey] : undefined;

@@ -71,3 +71,16 @@ test("a reviewed exact take wins, and blocked contextual audio does not fall thr
     assert.equal(await approvedAudioFor("bạn", "vi", undefined, true), null);
   } finally { globalThis.window = window; }
 });
+
+test("reviewed-only Writing audio never selects an old unreviewed or missing Vietnamese clip", async () => {
+ const { window } = globalThis;
+ try {
+  const old = { id: "old", text: "ma", normalizedText: "ma", sha256: "old", language: "vi" };
+  const current = native.clips.find(c => c.text === "mà" && c.reviewedAt);
+  globalThis.window = { __LINGUATHREAD_NATIVE_AUDIO_PACK__: { ...native, clips: [old, current] } };
+  assert.equal((await approvedAudioFor("ma", "vi"))?.id, "old");
+  assert.equal(await approvedAudioFor("ma", "vi", undefined, false, true), null);
+  assert.equal(await approvedAudioFor("má", "vi", undefined, false, true), null);
+  assert.equal((await approvedAudioFor("mà", "vi", undefined, false, true))?.sha256, current.sha256);
+ } finally { globalThis.window = window; }
+});
