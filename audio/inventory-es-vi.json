@@ -1,34 +1,35 @@
 {
-  "generatedAt": "2026-12-10T19:23:53.813Z",
+  "generatedAt": "2026-12-13T15:06:50.180Z",
   "sourceLessonCount": 288,
   "publishedRevision": 8,
   "publishedCurriculumSha256": "290f5e5ab347933752cf3f88d0c8041e405803685077905a7709b6a1ecf9d506",
   "sourceHashes": {
-    "app/curriculum.ts": "b02c5659bbd10dbca2e3b7367354ef51fa316a209f3899b0fe383b5eddb0c9a3",
+    "app/curriculum.ts": "cf4a8efb9899ee26acbec8b1a780c8f3487b2592922a8fb956a8e05da76e37dd",
     "app/interactive-sentence.ts": "c831dd63f9a32702065937ccc7e9765db7e718c45d9854b8b0abc7f967858fe6",
     "app/answer-assessment.ts": "728f9aa4948cab93657136f6259fe5e0b008affa2b72df357a6e1e1c59de33fb",
     "app/lesson-audio-corrections.ts": "d9ad6701f67a1a57ba9bc015fb5f8a95f97f1a5c4449958e9823379e5ecae3a2",
-    "app/writing-system/model.ts": "863e48823417e68543701dd7a6c3bebf5981221a7ef6bd3cf5c020f7e2811c32",
-    "app/writing-system/curriculum.ts": "f67c45e21f211f33edc5f872728b6847e1ad01d8bf010b445ca20ac58ee783d6",
+    "app/writing-system/model.ts": "fe32f21033f844983546dbf1bc634c5a6867967dd6e32d544fccc6c7e4270534",
+    "app/writing-system/curriculum.ts": "b8c2870e463ee09a71752f08eae031ac138298e2d91918ba659d89277a630af8",
     "app/script-course-engine.ts": "63056842d9a7d2c9394af4a775742910069198bb0018ce7f5ba19a178c6d6332",
     "app/script-courses.ts": "6b430d00bba9223af284613ddb108b84bb2ed5bd0966aa559a3666fd158b04a5",
     "app/script-literacy.ts": "233b5bb2e7e576daa235720a9893c3e6af93485edefa82b2fc039f0a1dd07fc4",
-    "app/writing-system/architecture.ts": "720cf91c4cdd5e28cfc55d0908875cc46f06baeb3626fe43596b1212eca44da7",
+    "app/writing-system/architecture.ts": "25cf5b267aacb2fd647fb0d7683859fcb3583daf23047a0ea945fb3194497efc",
+    "app/writing-system/vietnamese-tone-words.ts": "0b69917353e1b450ef39b8924e2af128ad205374f5aca3b58f156acd598c8780",
     "app/writing-system/reading.ts": "30bc51680112dd2fab2754db861eeaccc8c6932b5fd8609cae01f3588e58d58c",
     "app/writing-system/families.ts": "268e60ba13ebe14713447617c55648d31377c3be2de23cd6acc8cf274279cb7d",
-    "app/writing-system/inventories.ts": "e3cb38bd834781e0df36871d4a56dc1a0072f973a2aed33985d41a6868373f6c",
-    "app/writing-system/audio-models.ts": "570684677b2dbd7d9f6125efb99b16360fa305f433c9d7f333c68f532bcd1ec2",
+    "app/writing-system/inventories.ts": "dac4b62fcf13e82724d8f73a8f68eea4f5beee45b56bc56534ab95315a2a7e0c",
+    "app/writing-system/audio-models.ts": "236d9b2c45c5e22f4b5d9ce58822003c676537b508671e57d3e748e5c8766bf4",
     "app/multilingual-foundation.ts": "2cbb15e00bae675ba3ebf24e31aa0c4d7fbc393f058836fe28a6bbe519fdaf1e",
     "app/lesson-tools.ts": "4aff051d9636091847d22e776bc26916a46a14f969e01c199d66eee3b305b758",
     "app/instructional-audio-models.ts": "600ac9661bf127319e91d6f73868014bffba3ec67c37851ed4fbca81a4cb9f30",
-    "app/page.tsx": "25e2b79a09e38365d8ea172e7f0ec30225d45c3a84ed0e5794df391cd2cb6ce9",
+    "app/page.tsx": "5daccc9fbfcf838baa994d7f8f33ec6fc5705140e64d2b7752ac79a837579ab6",
     "app/review-section.tsx": "57f67be19ab07aeef52b05fb41fb724fc6d66349789a897ef4ec93c5cfb4547b",
     "app/flashcard-round.tsx": "2506964bf36ae244a7cda92f0420ba419780872be89e2e5448838928dd1f0f36",
     "app/reinforcement.ts": "01825615b5b022f9bf2deccf59dd2a4efb0e0684ccb40b63998c0e9b1735f9d6",
     "app/daily-lesson.tsx": "1fe7509ef7d9e8ecce6056b4bbfc2be63a40d90d9c20bc7d072befa4d8b329ec",
     "app/sentence-anatomy.tsx": "1995a4f61e9dbdde1cc404c036c7665428fc5ba1f3197bb7be7b08bed87c58ac",
     "app/universal-xray.tsx": "9616da8d9624d9e46ea3462ec009371a6dba474d28946d145bbef06d0fcbbefd",
-    "app/writing-system/view.tsx": "2be5fd82ec08ff1f2f60ac39e1d97eef957018a3564563a0b26eba1b97f8e383",
+    "app/writing-system/view.tsx": "dfe52336d873711d89bc46c24832ebf9522207240595fd4de1acfbae7fae583b",
     "app/multilingual-preview/readiness.tsx": "1da67a52f2ffc8318a6d70e26d7cc4d7928b1aa988182855ad8cd070937a5790",
     "app/multilingual-preview/script-course-view.tsx": "9203cd6f50b7a3109e6ba1d044565fb26a80fbb5fb330406a1b4cca4680ea64d",
     "app/multilingual-preview/preview-client.tsx": "6ad7873be2258d3e6105aae9d6356d8b3fed759bcf266f90296ea868a7026dcb"
@@ -347,7 +348,23 @@
       "text": "yo",
       "sources": [
         "es-u1-l1-identity-origin:vocabulary",
-        "es-u1-l1-identity-origin:daily-phrase"
+        "es-u1-l1-identity-origin:daily-phrase",
+        "es:inventory:letters:r:form-sound:choice-audio",
+        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:t:form-sound:choice-audio",
+        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:y:identify:answer",
+        "es:inventory:letters:y:identify-context:answer",
+        "es:inventory:letters:y:sound-form:exercise-audio",
+        "es:inventory:letters:y:sound-form:answer",
+        "es:inventory:letters:y:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:y:sound-form-retrieval:answer",
+        "es:inventory:letters:y:form-sound:answer",
+        "es:inventory:letters:y:form-sound:choice-audio",
+        "es:inventory:letters:y:form-sound-retrieval:answer",
+        "es:inventory:letters:y:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:y:input:answer",
+        "es:inventory:letters:y:input-retrieval:answer"
       ]
     },
     {
@@ -465,23 +482,7 @@
       "language": "es",
       "text": "de",
       "sources": [
-        "es-u1-l1-identity-origin:vocabulary",
-        "es:inventory:letters:b:form-sound:choice-audio",
-        "es:inventory:letters:b:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:c:form-sound:choice-audio",
-        "es:inventory:letters:c:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:d:identify:answer",
-        "es:inventory:letters:d:identify-context:answer",
-        "es:inventory:letters:d:sound-form:exercise-audio",
-        "es:inventory:letters:d:sound-form:answer",
-        "es:inventory:letters:d:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:d:sound-form-retrieval:answer",
-        "es:inventory:letters:d:form-sound:answer",
-        "es:inventory:letters:d:form-sound:choice-audio",
-        "es:inventory:letters:d:form-sound-retrieval:answer",
-        "es:inventory:letters:d:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:d:input:answer",
-        "es:inventory:letters:d:input-retrieval:answer"
+        "es-u1-l1-identity-origin:vocabulary"
       ]
     },
     {
@@ -741,7 +742,23 @@
       "language": "es",
       "text": "café",
       "sources": [
-        "es-u1-l3-needs:vocabulary"
+        "es-u1-l3-needs:vocabulary",
+        "es:inventory:marked-vowels:á:form-sound:choice-audio",
+        "es:inventory:marked-vowels:á:form-sound-retrieval:choice-audio",
+        "es:inventory:marked-vowels:é:identify:answer",
+        "es:inventory:marked-vowels:é:identify-context:answer",
+        "es:inventory:marked-vowels:é:sound-form:exercise-audio",
+        "es:inventory:marked-vowels:é:sound-form:answer",
+        "es:inventory:marked-vowels:é:sound-form-retrieval:exercise-audio",
+        "es:inventory:marked-vowels:é:sound-form-retrieval:answer",
+        "es:inventory:marked-vowels:é:form-sound:answer",
+        "es:inventory:marked-vowels:é:form-sound:choice-audio",
+        "es:inventory:marked-vowels:é:form-sound-retrieval:answer",
+        "es:inventory:marked-vowels:é:form-sound-retrieval:choice-audio",
+        "es:inventory:marked-vowels:é:input:answer",
+        "es:inventory:marked-vowels:é:input-retrieval:answer",
+        "es:inventory:marked-vowels:ü:form-sound:choice-audio",
+        "es:inventory:marked-vowels:ü:form-sound-retrieval:choice-audio"
       ]
     },
     {
@@ -1070,6 +1087,20 @@
       "sources": [
         "es-u2-l1-routines:vocabulary",
         "es-u3-l4-people-review:vocabulary",
+        "es:inventory:letters:c:identify:answer",
+        "es:inventory:letters:c:identify-context:answer",
+        "es:inventory:letters:c:sound-form:exercise-audio",
+        "es:inventory:letters:c:sound-form:answer",
+        "es:inventory:letters:c:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:c:sound-form-retrieval:answer",
+        "es:inventory:letters:c:form-sound:answer",
+        "es:inventory:letters:c:form-sound:choice-audio",
+        "es:inventory:letters:c:form-sound-retrieval:answer",
+        "es:inventory:letters:c:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:c:input:answer",
+        "es:inventory:letters:c:input-retrieval:answer",
+        "es:inventory:letters:x:form-sound:choice-audio",
+        "es:inventory:letters:x:form-sound-retrieval:choice-audio",
         "es-literacy-word-0:example",
         "es:word:casa:meaning:cue",
         "es:word:casa:meaning-2:cue",
@@ -1852,7 +1883,25 @@
       "language": "es",
       "text": "mesa",
       "sources": [
-        "es-u3-l3-home:vocabulary"
+        "es-u3-l3-home:vocabulary",
+        "es:inventory:letters:b:form-sound:choice-audio",
+        "es:inventory:letters:b:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:e:identify:answer",
+        "es:inventory:letters:e:identify-context:answer",
+        "es:inventory:letters:e:sound-form:exercise-audio",
+        "es:inventory:letters:e:sound-form:answer",
+        "es:inventory:letters:e:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:e:sound-form-retrieval:answer",
+        "es:inventory:letters:e:form-sound:answer",
+        "es:inventory:letters:e:form-sound:choice-audio",
+        "es:inventory:letters:e:form-sound-retrieval:answer",
+        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:e:input:answer",
+        "es:inventory:letters:e:input-retrieval:answer",
+        "es:inventory:letters:z:form-sound:choice-audio",
+        "es:inventory:letters:z:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:ñ:form-sound:choice-audio",
+        "es:inventory:letters:ñ:form-sound-retrieval:choice-audio"
       ]
     },
     {
@@ -3669,7 +3718,23 @@
       "language": "vi",
       "text": "từ",
       "sources": [
-        "a1-u8-l1-body:vocabulary"
+        "a1-u8-l1-body:vocabulary",
+        "vi:inventory:vowel-tone-layers:ợ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ợ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ứ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ứ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ừ:identify:answer",
+        "vi:inventory:vowel-tone-layers:ừ:identify-context:answer",
+        "vi:inventory:vowel-tone-layers:ừ:sound-form:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ừ:sound-form:answer",
+        "vi:inventory:vowel-tone-layers:ừ:sound-form-retrieval:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ừ:sound-form-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound:answer",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ừ:input:answer",
+        "vi:inventory:vowel-tone-layers:ừ:input-retrieval:answer"
       ]
     },
     {
@@ -4025,7 +4090,21 @@
       "language": "es",
       "text": "sol",
       "sources": [
-        "a1-u9-l1-weather:vocabulary"
+        "a1-u9-l1-weather:vocabulary",
+        "es:inventory:letters:m:form-sound:choice-audio",
+        "es:inventory:letters:m:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:s:identify:answer",
+        "es:inventory:letters:s:identify-context:answer",
+        "es:inventory:letters:s:sound-form:exercise-audio",
+        "es:inventory:letters:s:sound-form:answer",
+        "es:inventory:letters:s:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:s:sound-form-retrieval:answer",
+        "es:inventory:letters:s:form-sound:answer",
+        "es:inventory:letters:s:form-sound:choice-audio",
+        "es:inventory:letters:s:form-sound-retrieval:answer",
+        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:s:input:answer",
+        "es:inventory:letters:s:input-retrieval:answer"
       ]
     },
     {
@@ -5035,7 +5114,23 @@
       "language": "vi",
       "text": "vẫn",
       "sources": [
-        "a1-u11-l4-ability:vocabulary"
+        "a1-u11-l4-ability:vocabulary",
+        "vi:inventory:vowel-tone-layers:ầ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ầ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẩ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẩ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:identify:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:identify-context:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:sound-form:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:sound-form:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:sound-form-retrieval:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:sound-form-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:input:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:input-retrieval:answer"
       ]
     },
     {
@@ -7578,7 +7673,23 @@
       "language": "vi",
       "text": "thử",
       "sources": [
-        "a2-u18-4-restoring-connection-lesson:vocabulary"
+        "a2-u18-4-restoring-connection-lesson:vocabulary",
+        "vi:inventory:vowel-tone-layers:ứ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ứ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ử:identify:answer",
+        "vi:inventory:vowel-tone-layers:ử:identify-context:answer",
+        "vi:inventory:vowel-tone-layers:ử:sound-form:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ử:sound-form:answer",
+        "vi:inventory:vowel-tone-layers:ử:sound-form-retrieval:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ử:sound-form-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ử:form-sound:answer",
+        "vi:inventory:vowel-tone-layers:ử:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ử:form-sound-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ử:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ử:input:answer",
+        "vi:inventory:vowel-tone-layers:ử:input-retrieval:answer"
       ]
     },
     {
@@ -27661,9 +27772,9 @@
       ]
     },
     {
-      "id": "es-38fe14925dcfe44f",
+      "id": "es-2b68d408b2e05016",
       "language": "es",
-      "text": "Esta es la letra a.",
+      "text": "pan",
       "sources": [
         "es:inventory:letters:a:identify:answer",
         "es:inventory:letters:a:identify-context:answer",
@@ -27677,19 +27788,69 @@
         "es:inventory:letters:a:form-sound-retrieval:choice-audio",
         "es:inventory:letters:a:input:answer",
         "es:inventory:letters:a:input-retrieval:answer",
-        "es:inventory:letters:z:form-sound:choice-audio",
-        "es:inventory:letters:z:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:s:form-sound:choice-audio",
+        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:y:form-sound:choice-audio",
+        "es:inventory:letters:y:form-sound-retrieval:choice-audio"
+      ]
+    },
+    {
+      "id": "es-9353c85106e99364",
+      "language": "es",
+      "text": "dedo",
+      "sources": [
+        "es:inventory:letters:a:form-sound:choice-audio",
+        "es:inventory:letters:a:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:d:identify:answer",
+        "es:inventory:letters:d:identify-context:answer",
+        "es:inventory:letters:d:sound-form:exercise-audio",
+        "es:inventory:letters:d:sound-form:answer",
+        "es:inventory:letters:d:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:d:sound-form-retrieval:answer",
+        "es:inventory:letters:d:form-sound:answer",
+        "es:inventory:letters:d:form-sound:choice-audio",
+        "es:inventory:letters:d:form-sound-retrieval:answer",
+        "es:inventory:letters:d:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:d:input:answer",
+        "es:inventory:letters:d:input-retrieval:answer",
         "es:inventory:letters:ñ:form-sound:choice-audio",
         "es:inventory:letters:ñ:form-sound-retrieval:choice-audio"
       ]
     },
     {
-      "id": "es-32e7ce2ca64301ca",
+      "id": "es-70711f69f82422b7",
       "language": "es",
-      "text": "Esta es la letra be.",
+      "text": "flor",
       "sources": [
         "es:inventory:letters:a:form-sound:choice-audio",
         "es:inventory:letters:a:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:b:form-sound:choice-audio",
+        "es:inventory:letters:b:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:c:form-sound:choice-audio",
+        "es:inventory:letters:c:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:d:form-sound:choice-audio",
+        "es:inventory:letters:d:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:f:identify:answer",
+        "es:inventory:letters:f:identify-context:answer",
+        "es:inventory:letters:f:sound-form:exercise-audio",
+        "es:inventory:letters:f:sound-form:answer",
+        "es:inventory:letters:f:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:f:sound-form-retrieval:answer",
+        "es:inventory:letters:f:form-sound:answer",
+        "es:inventory:letters:f:form-sound:choice-audio",
+        "es:inventory:letters:f:form-sound-retrieval:answer",
+        "es:inventory:letters:f:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:f:input:answer",
+        "es:inventory:letters:f:input-retrieval:answer",
+        "es:inventory:letters:z:form-sound:choice-audio",
+        "es:inventory:letters:z:form-sound-retrieval:choice-audio"
+      ]
+    },
+    {
+      "id": "es-0962659891afaa47",
+      "language": "es",
+      "text": "barco",
+      "sources": [
         "es:inventory:letters:b:identify:answer",
         "es:inventory:letters:b:identify-context:answer",
         "es:inventory:letters:b:sound-form:exercise-audio",
@@ -27702,86 +27863,25 @@
         "es:inventory:letters:b:form-sound-retrieval:choice-audio",
         "es:inventory:letters:b:input:answer",
         "es:inventory:letters:b:input-retrieval:answer",
-        "es:inventory:letters:ñ:form-sound:choice-audio",
-        "es:inventory:letters:ñ:form-sound-retrieval:choice-audio"
+        "es:inventory:letters:s:form-sound:choice-audio",
+        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:u:form-sound:choice-audio",
+        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:v:form-sound:choice-audio",
+        "es:inventory:letters:v:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:x:form-sound:choice-audio",
+        "es:inventory:letters:x:form-sound-retrieval:choice-audio"
       ]
     },
     {
-      "id": "es-34b0ffc83cf85f63",
+      "id": "es-4ac2e20acd9b9c95",
       "language": "es",
-      "text": "Esta es la letra ce.",
-      "sources": [
-        "es:inventory:letters:a:form-sound:choice-audio",
-        "es:inventory:letters:a:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:b:form-sound:choice-audio",
-        "es:inventory:letters:b:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:c:identify:answer",
-        "es:inventory:letters:c:identify-context:answer",
-        "es:inventory:letters:c:sound-form:exercise-audio",
-        "es:inventory:letters:c:sound-form:answer",
-        "es:inventory:letters:c:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:c:sound-form-retrieval:answer",
-        "es:inventory:letters:c:form-sound:answer",
-        "es:inventory:letters:c:form-sound:choice-audio",
-        "es:inventory:letters:c:form-sound-retrieval:answer",
-        "es:inventory:letters:c:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:c:input:answer",
-        "es:inventory:letters:c:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-b8624bc29fe57849",
-      "language": "es",
-      "text": "Esta es la letra e.",
+      "text": "gato",
       "sources": [
         "es:inventory:letters:c:form-sound:choice-audio",
         "es:inventory:letters:c:form-sound-retrieval:choice-audio",
         "es:inventory:letters:d:form-sound:choice-audio",
         "es:inventory:letters:d:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:e:identify:answer",
-        "es:inventory:letters:e:identify-context:answer",
-        "es:inventory:letters:e:sound-form:exercise-audio",
-        "es:inventory:letters:e:sound-form:answer",
-        "es:inventory:letters:e:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:e:sound-form-retrieval:answer",
-        "es:inventory:letters:e:form-sound:answer",
-        "es:inventory:letters:e:form-sound:choice-audio",
-        "es:inventory:letters:e:form-sound-retrieval:answer",
-        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:e:input:answer",
-        "es:inventory:letters:e:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-c9bbfdfb4e079e7e",
-      "language": "es",
-      "text": "Esta es la letra efe.",
-      "sources": [
-        "es:inventory:letters:d:form-sound:choice-audio",
-        "es:inventory:letters:d:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:e:form-sound:choice-audio",
-        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:f:identify:answer",
-        "es:inventory:letters:f:identify-context:answer",
-        "es:inventory:letters:f:sound-form:exercise-audio",
-        "es:inventory:letters:f:sound-form:answer",
-        "es:inventory:letters:f:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:f:sound-form-retrieval:answer",
-        "es:inventory:letters:f:form-sound:answer",
-        "es:inventory:letters:f:form-sound:choice-audio",
-        "es:inventory:letters:f:form-sound-retrieval:answer",
-        "es:inventory:letters:f:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:f:input:answer",
-        "es:inventory:letters:f:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-67e2bb2b061a52fa",
-      "language": "es",
-      "text": "Esta es la letra ge.",
-      "sources": [
-        "es:inventory:letters:e:form-sound:choice-audio",
-        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
         "es:inventory:letters:f:form-sound:choice-audio",
         "es:inventory:letters:f:form-sound-retrieval:choice-audio",
         "es:inventory:letters:g:identify:answer",
@@ -27799,14 +27899,14 @@
       ]
     },
     {
-      "id": "es-306589d48df64341",
+      "id": "es-0edf431643f42266",
       "language": "es",
-      "text": "Esta es la letra hache.",
+      "text": "hola",
       "sources": [
+        "es:inventory:letters:e:form-sound:choice-audio",
+        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
         "es:inventory:letters:f:form-sound:choice-audio",
         "es:inventory:letters:f:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:g:form-sound:choice-audio",
-        "es:inventory:letters:g:form-sound-retrieval:choice-audio",
         "es:inventory:letters:h:identify:answer",
         "es:inventory:letters:h:identify-context:answer",
         "es:inventory:letters:h:sound-form:exercise-audio",
@@ -27822,14 +27922,14 @@
       ]
     },
     {
-      "id": "es-80149b4d8ed99ad1",
+      "id": "es-a041eb821b37dbaa",
       "language": "es",
-      "text": "Esta es la letra i.",
+      "text": "isla",
       "sources": [
+        "es:inventory:letters:e:form-sound:choice-audio",
+        "es:inventory:letters:e:form-sound-retrieval:choice-audio",
         "es:inventory:letters:g:form-sound:choice-audio",
         "es:inventory:letters:g:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:h:form-sound:choice-audio",
-        "es:inventory:letters:h:form-sound-retrieval:choice-audio",
         "es:inventory:letters:i:identify:answer",
         "es:inventory:letters:i:identify-context:answer",
         "es:inventory:letters:i:sound-form:exercise-audio",
@@ -27841,18 +27941,20 @@
         "es:inventory:letters:i:form-sound-retrieval:answer",
         "es:inventory:letters:i:form-sound-retrieval:choice-audio",
         "es:inventory:letters:i:input:answer",
-        "es:inventory:letters:i:input-retrieval:answer"
+        "es:inventory:letters:i:input-retrieval:answer",
+        "es:inventory:letters:o:form-sound:choice-audio",
+        "es:inventory:letters:o:form-sound-retrieval:choice-audio"
       ]
     },
     {
-      "id": "es-b6e2c37693a3e99b",
+      "id": "es-f628146c379c0022",
       "language": "es",
-      "text": "Esta es la letra jota.",
+      "text": "jamón",
       "sources": [
+        "es:inventory:letters:g:form-sound:choice-audio",
+        "es:inventory:letters:g:form-sound-retrieval:choice-audio",
         "es:inventory:letters:h:form-sound:choice-audio",
         "es:inventory:letters:h:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:i:form-sound:choice-audio",
-        "es:inventory:letters:i:form-sound-retrieval:choice-audio",
         "es:inventory:letters:j:identify:answer",
         "es:inventory:letters:j:identify-context:answer",
         "es:inventory:letters:j:sound-form:exercise-audio",
@@ -27868,14 +27970,12 @@
       ]
     },
     {
-      "id": "es-3e721c9bd94ca44b",
+      "id": "es-9aa8ae0392623bdd",
       "language": "es",
-      "text": "Esta es la letra ka.",
+      "text": "kilo",
       "sources": [
-        "es:inventory:letters:i:form-sound:choice-audio",
-        "es:inventory:letters:i:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:j:form-sound:choice-audio",
-        "es:inventory:letters:j:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:h:form-sound:choice-audio",
+        "es:inventory:letters:h:form-sound-retrieval:choice-audio",
         "es:inventory:letters:k:identify:answer",
         "es:inventory:letters:k:identify-context:answer",
         "es:inventory:letters:k:sound-form:exercise-audio",
@@ -27891,37 +27991,12 @@
       ]
     },
     {
-      "id": "es-9e5d040572bc9921",
+      "id": "es-0d0ecb5dad5f44ca",
       "language": "es",
-      "text": "Esta es la letra ele.",
+      "text": "mano",
       "sources": [
-        "es:inventory:letters:j:form-sound:choice-audio",
-        "es:inventory:letters:j:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:k:form-sound:choice-audio",
-        "es:inventory:letters:k:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:l:identify:answer",
-        "es:inventory:letters:l:identify-context:answer",
-        "es:inventory:letters:l:sound-form:exercise-audio",
-        "es:inventory:letters:l:sound-form:answer",
-        "es:inventory:letters:l:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:l:sound-form-retrieval:answer",
-        "es:inventory:letters:l:form-sound:answer",
-        "es:inventory:letters:l:form-sound:choice-audio",
-        "es:inventory:letters:l:form-sound-retrieval:answer",
-        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:l:input:answer",
-        "es:inventory:letters:l:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-0d183f248c5c6f57",
-      "language": "es",
-      "text": "Esta es la letra eme.",
-      "sources": [
-        "es:inventory:letters:k:form-sound:choice-audio",
-        "es:inventory:letters:k:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:l:form-sound:choice-audio",
-        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:i:form-sound:choice-audio",
+        "es:inventory:letters:i:form-sound-retrieval:choice-audio",
         "es:inventory:letters:m:identify:answer",
         "es:inventory:letters:m:identify-context:answer",
         "es:inventory:letters:m:sound-form:exercise-audio",
@@ -27937,14 +28012,14 @@
       ]
     },
     {
-      "id": "es-74643bcd344af4eb",
+      "id": "es-d6cb06181f27a20a",
       "language": "es",
-      "text": "Esta es la letra ene.",
+      "text": "nube",
       "sources": [
-        "es:inventory:letters:l:form-sound:choice-audio",
-        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:m:form-sound:choice-audio",
-        "es:inventory:letters:m:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:i:form-sound:choice-audio",
+        "es:inventory:letters:i:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:k:form-sound:choice-audio",
+        "es:inventory:letters:k:form-sound-retrieval:choice-audio",
         "es:inventory:letters:n:identify:answer",
         "es:inventory:letters:n:identify-context:answer",
         "es:inventory:letters:n:sound-form:exercise-audio",
@@ -27960,37 +28035,37 @@
       ]
     },
     {
-      "id": "es-dff7357857f64266",
+      "id": "es-0950636127553ce5",
       "language": "es",
-      "text": "Esta es la letra o.",
+      "text": "luna",
       "sources": [
-        "es:inventory:letters:m:form-sound:choice-audio",
-        "es:inventory:letters:m:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:n:form-sound:choice-audio",
-        "es:inventory:letters:n:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:o:identify:answer",
-        "es:inventory:letters:o:identify-context:answer",
-        "es:inventory:letters:o:sound-form:exercise-audio",
-        "es:inventory:letters:o:sound-form:answer",
-        "es:inventory:letters:o:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:o:sound-form-retrieval:answer",
-        "es:inventory:letters:o:form-sound:answer",
+        "es:inventory:letters:j:form-sound:choice-audio",
+        "es:inventory:letters:j:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:l:identify:answer",
+        "es:inventory:letters:l:identify-context:answer",
+        "es:inventory:letters:l:sound-form:exercise-audio",
+        "es:inventory:letters:l:sound-form:answer",
+        "es:inventory:letters:l:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:l:sound-form-retrieval:answer",
+        "es:inventory:letters:l:form-sound:answer",
+        "es:inventory:letters:l:form-sound:choice-audio",
+        "es:inventory:letters:l:form-sound-retrieval:answer",
+        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:l:input:answer",
+        "es:inventory:letters:l:input-retrieval:answer",
         "es:inventory:letters:o:form-sound:choice-audio",
-        "es:inventory:letters:o:form-sound-retrieval:answer",
-        "es:inventory:letters:o:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:o:input:answer",
-        "es:inventory:letters:o:input-retrieval:answer"
+        "es:inventory:letters:o:form-sound-retrieval:choice-audio"
       ]
     },
     {
-      "id": "es-76b884c0122ba27b",
+      "id": "es-2fcf0c7d8a0861ae",
       "language": "es",
-      "text": "Esta es la letra pe.",
+      "text": "papel",
       "sources": [
-        "es:inventory:letters:n:form-sound:choice-audio",
-        "es:inventory:letters:n:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:o:form-sound:choice-audio",
-        "es:inventory:letters:o:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:j:form-sound:choice-audio",
+        "es:inventory:letters:j:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:k:form-sound:choice-audio",
+        "es:inventory:letters:k:form-sound-retrieval:choice-audio",
         "es:inventory:letters:p:identify:answer",
         "es:inventory:letters:p:identify-context:answer",
         "es:inventory:letters:p:sound-form:exercise-audio",
@@ -28006,129 +28081,16 @@
       ]
     },
     {
-      "id": "es-ab3747f8d16a9100",
+      "id": "es-84b5c759d1d31d86",
       "language": "es",
-      "text": "Esta es la letra cu.",
+      "text": "vaso",
       "sources": [
-        "es:inventory:letters:o:form-sound:choice-audio",
-        "es:inventory:letters:o:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:p:form-sound:choice-audio",
-        "es:inventory:letters:p:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:q:identify:answer",
-        "es:inventory:letters:q:identify-context:answer",
-        "es:inventory:letters:q:sound-form:exercise-audio",
-        "es:inventory:letters:q:sound-form:answer",
-        "es:inventory:letters:q:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:q:sound-form-retrieval:answer",
-        "es:inventory:letters:q:form-sound:answer",
-        "es:inventory:letters:q:form-sound:choice-audio",
-        "es:inventory:letters:q:form-sound-retrieval:answer",
-        "es:inventory:letters:q:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:q:input:answer",
-        "es:inventory:letters:q:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-ee96f6978b26bc64",
-      "language": "es",
-      "text": "Esta es la letra erre.",
-      "sources": [
-        "es:inventory:letters:p:form-sound:choice-audio",
-        "es:inventory:letters:p:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:l:form-sound:choice-audio",
+        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:n:form-sound:choice-audio",
+        "es:inventory:letters:n:form-sound-retrieval:choice-audio",
         "es:inventory:letters:q:form-sound:choice-audio",
         "es:inventory:letters:q:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:r:identify:answer",
-        "es:inventory:letters:r:identify-context:answer",
-        "es:inventory:letters:r:sound-form:exercise-audio",
-        "es:inventory:letters:r:sound-form:answer",
-        "es:inventory:letters:r:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:r:sound-form-retrieval:answer",
-        "es:inventory:letters:r:form-sound:answer",
-        "es:inventory:letters:r:form-sound:choice-audio",
-        "es:inventory:letters:r:form-sound-retrieval:answer",
-        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:r:input:answer",
-        "es:inventory:letters:r:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-ecf6f6cb22ceb28d",
-      "language": "es",
-      "text": "Esta es la letra ese.",
-      "sources": [
-        "es:inventory:letters:q:form-sound:choice-audio",
-        "es:inventory:letters:q:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:r:form-sound:choice-audio",
-        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:s:identify:answer",
-        "es:inventory:letters:s:identify-context:answer",
-        "es:inventory:letters:s:sound-form:exercise-audio",
-        "es:inventory:letters:s:sound-form:answer",
-        "es:inventory:letters:s:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:s:sound-form-retrieval:answer",
-        "es:inventory:letters:s:form-sound:answer",
-        "es:inventory:letters:s:form-sound:choice-audio",
-        "es:inventory:letters:s:form-sound-retrieval:answer",
-        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:s:input:answer",
-        "es:inventory:letters:s:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-6e1e2aecaeaf3b00",
-      "language": "es",
-      "text": "Esta es la letra te.",
-      "sources": [
-        "es:inventory:letters:r:form-sound:choice-audio",
-        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:s:form-sound:choice-audio",
-        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:t:identify:answer",
-        "es:inventory:letters:t:identify-context:answer",
-        "es:inventory:letters:t:sound-form:exercise-audio",
-        "es:inventory:letters:t:sound-form:answer",
-        "es:inventory:letters:t:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:t:sound-form-retrieval:answer",
-        "es:inventory:letters:t:form-sound:answer",
-        "es:inventory:letters:t:form-sound:choice-audio",
-        "es:inventory:letters:t:form-sound-retrieval:answer",
-        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:t:input:answer",
-        "es:inventory:letters:t:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-4c138f7ab76aa79e",
-      "language": "es",
-      "text": "Esta es la letra u.",
-      "sources": [
-        "es:inventory:letters:s:form-sound:choice-audio",
-        "es:inventory:letters:s:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:t:form-sound:choice-audio",
-        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:u:identify:answer",
-        "es:inventory:letters:u:identify-context:answer",
-        "es:inventory:letters:u:sound-form:exercise-audio",
-        "es:inventory:letters:u:sound-form:answer",
-        "es:inventory:letters:u:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:u:sound-form-retrieval:answer",
-        "es:inventory:letters:u:form-sound:answer",
-        "es:inventory:letters:u:form-sound:choice-audio",
-        "es:inventory:letters:u:form-sound-retrieval:answer",
-        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:u:input:answer",
-        "es:inventory:letters:u:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-03bee6e2d356dde1",
-      "language": "es",
-      "text": "Esta es la letra uve.",
-      "sources": [
-        "es:inventory:letters:t:form-sound:choice-audio",
-        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:u:form-sound:choice-audio",
-        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
         "es:inventory:letters:v:identify:answer",
         "es:inventory:letters:v:identify-context:answer",
         "es:inventory:letters:v:sound-form:exercise-audio",
@@ -28144,14 +28106,18 @@
       ]
     },
     {
-      "id": "es-03886e622e0a2f7c",
+      "id": "es-d3b4f54a06d64f7f",
       "language": "es",
-      "text": "Esta es la letra uve doble.",
+      "text": "wifi",
       "sources": [
-        "es:inventory:letters:u:form-sound:choice-audio",
-        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:v:form-sound:choice-audio",
-        "es:inventory:letters:v:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:l:form-sound:choice-audio",
+        "es:inventory:letters:l:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:n:form-sound:choice-audio",
+        "es:inventory:letters:n:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:q:form-sound:choice-audio",
+        "es:inventory:letters:q:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:t:form-sound:choice-audio",
+        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
         "es:inventory:letters:w:identify:answer",
         "es:inventory:letters:w:identify-context:answer",
         "es:inventory:letters:w:sound-form:exercise-audio",
@@ -28167,14 +28133,133 @@
       ]
     },
     {
-      "id": "es-ce6b48f0023c067f",
+      "id": "es-d8f5ca5e9e533135",
       "language": "es",
-      "text": "Esta es la letra equis.",
+      "text": "taza",
       "sources": [
-        "es:inventory:letters:v:form-sound:choice-audio",
-        "es:inventory:letters:v:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:w:form-sound:choice-audio",
-        "es:inventory:letters:w:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:m:form-sound:choice-audio",
+        "es:inventory:letters:m:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:p:form-sound:choice-audio",
+        "es:inventory:letters:p:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:t:identify:answer",
+        "es:inventory:letters:t:identify-context:answer",
+        "es:inventory:letters:t:sound-form:exercise-audio",
+        "es:inventory:letters:t:sound-form:answer",
+        "es:inventory:letters:t:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:t:sound-form-retrieval:answer",
+        "es:inventory:letters:t:form-sound:answer",
+        "es:inventory:letters:t:form-sound:choice-audio",
+        "es:inventory:letters:t:form-sound-retrieval:answer",
+        "es:inventory:letters:t:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:t:input:answer",
+        "es:inventory:letters:t:input-retrieval:answer"
+      ]
+    },
+    {
+      "id": "es-9d080fe8e92c2df5",
+      "language": "es",
+      "text": "ojo",
+      "sources": [
+        "es:inventory:letters:o:identify:answer",
+        "es:inventory:letters:o:identify-context:answer",
+        "es:inventory:letters:o:sound-form:exercise-audio",
+        "es:inventory:letters:o:sound-form:answer",
+        "es:inventory:letters:o:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:o:sound-form-retrieval:answer",
+        "es:inventory:letters:o:form-sound:answer",
+        "es:inventory:letters:o:form-sound:choice-audio",
+        "es:inventory:letters:o:form-sound-retrieval:answer",
+        "es:inventory:letters:o:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:o:input:answer",
+        "es:inventory:letters:o:input-retrieval:answer"
+      ]
+    },
+    {
+      "id": "es-507e9ab982ffc538",
+      "language": "es",
+      "text": "uva",
+      "sources": [
+        "es:inventory:letters:p:form-sound:choice-audio",
+        "es:inventory:letters:p:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:u:identify:answer",
+        "es:inventory:letters:u:identify-context:answer",
+        "es:inventory:letters:u:sound-form:exercise-audio",
+        "es:inventory:letters:u:sound-form:answer",
+        "es:inventory:letters:u:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:u:sound-form-retrieval:answer",
+        "es:inventory:letters:u:form-sound:answer",
+        "es:inventory:letters:u:form-sound:choice-audio",
+        "es:inventory:letters:u:form-sound-retrieval:answer",
+        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:u:input:answer",
+        "es:inventory:letters:u:input-retrieval:answer"
+      ]
+    },
+    {
+      "id": "es-03206",
+      "language": "es",
+      "text": "queso",
+      "sources": [
+        "es:inventory:letters:q:identify:answer",
+        "es:inventory:letters:q:identify-context:answer",
+        "es:inventory:letters:q:sound-form:exercise-audio",
+        "es:inventory:letters:q:sound-form:answer",
+        "es:inventory:letters:q:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:q:sound-form-retrieval:answer",
+        "es:inventory:letters:q:form-sound:answer",
+        "es:inventory:letters:q:form-sound:choice-audio",
+        "es:inventory:letters:q:form-sound-retrieval:answer",
+        "es:inventory:letters:q:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:q:input:answer",
+        "es:inventory:letters:q:input-retrieval:answer",
+        "es:word:perro:sound:choice-audio",
+        "es:word:perro:sound-2:choice-audio",
+        "es:word:gente:sound:choice-audio",
+        "es:word:gente:sound-2:choice-audio",
+        "es-literacy-word-4:example",
+        "es:word:queso:meaning:cue",
+        "es:word:queso:meaning-2:cue",
+        "es:word:queso:listen:exercise-audio",
+        "es:word:queso:listen:answer",
+        "es:word:queso:sound:answer",
+        "es:word:queso:sound:choice-audio",
+        "es:word:queso:sound-2:answer",
+        "es:word:queso:sound-2:choice-audio",
+        "es:word:queso:write:answer",
+        "es:word:queso:write-2:answer",
+        "es:word:queso:heard-input:exercise-audio",
+        "es:word:queso:heard-input:answer",
+        "es-architecture-hard-soft-c:example",
+        "es-architecture-hard-soft-c:recognize:answer",
+        "es-architecture-hard-soft-c:input:answer"
+      ]
+    },
+    {
+      "id": "es-b0469837ce5548d2",
+      "language": "es",
+      "text": "rosa",
+      "sources": [
+        "es:inventory:letters:r:identify:answer",
+        "es:inventory:letters:r:identify-context:answer",
+        "es:inventory:letters:r:sound-form:exercise-audio",
+        "es:inventory:letters:r:sound-form:answer",
+        "es:inventory:letters:r:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:r:sound-form-retrieval:answer",
+        "es:inventory:letters:r:form-sound:answer",
+        "es:inventory:letters:r:form-sound:choice-audio",
+        "es:inventory:letters:r:form-sound-retrieval:answer",
+        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:r:input:answer",
+        "es:inventory:letters:r:input-retrieval:answer"
+      ]
+    },
+    {
+      "id": "es-27e24de892a7ca83",
+      "language": "es",
+      "text": "taxi",
+      "sources": [
+        "es:inventory:letters:r:form-sound:choice-audio",
+        "es:inventory:letters:r:form-sound-retrieval:choice-audio",
         "es:inventory:letters:x:identify:answer",
         "es:inventory:letters:x:identify-context:answer",
         "es:inventory:letters:x:sound-form:exercise-audio",
@@ -28190,37 +28275,41 @@
       ]
     },
     {
-      "id": "es-29ba7cdce82d113e",
+      "id": "es-03207",
       "language": "es",
-      "text": "Esta es la letra ye.",
+      "text": "niño",
       "sources": [
+        "es:inventory:letters:u:form-sound:choice-audio",
+        "es:inventory:letters:u:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:v:form-sound:choice-audio",
+        "es:inventory:letters:v:form-sound-retrieval:choice-audio",
         "es:inventory:letters:w:form-sound:choice-audio",
         "es:inventory:letters:w:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:x:form-sound:choice-audio",
-        "es:inventory:letters:x:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:y:identify:answer",
-        "es:inventory:letters:y:identify-context:answer",
-        "es:inventory:letters:y:sound-form:exercise-audio",
-        "es:inventory:letters:y:sound-form:answer",
-        "es:inventory:letters:y:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:y:sound-form-retrieval:answer",
-        "es:inventory:letters:y:form-sound:answer",
         "es:inventory:letters:y:form-sound:choice-audio",
-        "es:inventory:letters:y:form-sound-retrieval:answer",
         "es:inventory:letters:y:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:y:input:answer",
-        "es:inventory:letters:y:input-retrieval:answer"
+        "es:inventory:letters:ñ:identify:answer",
+        "es:inventory:letters:ñ:identify-context:answer",
+        "es:inventory:letters:ñ:sound-form:exercise-audio",
+        "es:inventory:letters:ñ:sound-form:answer",
+        "es:inventory:letters:ñ:sound-form-retrieval:exercise-audio",
+        "es:inventory:letters:ñ:sound-form-retrieval:answer",
+        "es:inventory:letters:ñ:form-sound:answer",
+        "es:inventory:letters:ñ:form-sound:choice-audio",
+        "es:inventory:letters:ñ:form-sound-retrieval:answer",
+        "es:inventory:letters:ñ:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:ñ:input:answer",
+        "es:inventory:letters:ñ:input-retrieval:answer",
+        "es-architecture-enye:recognize-2:answer",
+        "es-architecture-enye:input-2:answer"
       ]
     },
     {
-      "id": "es-c5701b7dde51a6f5",
+      "id": "es-e751a3f35dba79a5",
       "language": "es",
-      "text": "Esta es la letra zeta.",
+      "text": "zapato",
       "sources": [
-        "es:inventory:letters:x:form-sound:choice-audio",
-        "es:inventory:letters:x:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:y:form-sound:choice-audio",
-        "es:inventory:letters:y:form-sound-retrieval:choice-audio",
+        "es:inventory:letters:w:form-sound:choice-audio",
+        "es:inventory:letters:w:form-sound-retrieval:choice-audio",
         "es:inventory:letters:z:identify:answer",
         "es:inventory:letters:z:identify-context:answer",
         "es:inventory:letters:z:sound-form:exercise-audio",
@@ -28233,29 +28322,6 @@
         "es:inventory:letters:z:form-sound-retrieval:choice-audio",
         "es:inventory:letters:z:input:answer",
         "es:inventory:letters:z:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "es-f04179355faf80b9",
-      "language": "es",
-      "text": "Esta es la letra eñe.",
-      "sources": [
-        "es:inventory:letters:y:form-sound:choice-audio",
-        "es:inventory:letters:y:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:z:form-sound:choice-audio",
-        "es:inventory:letters:z:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:ñ:identify:answer",
-        "es:inventory:letters:ñ:identify-context:answer",
-        "es:inventory:letters:ñ:sound-form:exercise-audio",
-        "es:inventory:letters:ñ:sound-form:answer",
-        "es:inventory:letters:ñ:sound-form-retrieval:exercise-audio",
-        "es:inventory:letters:ñ:sound-form-retrieval:answer",
-        "es:inventory:letters:ñ:form-sound:answer",
-        "es:inventory:letters:ñ:form-sound:choice-audio",
-        "es:inventory:letters:ñ:form-sound-retrieval:answer",
-        "es:inventory:letters:ñ:form-sound-retrieval:choice-audio",
-        "es:inventory:letters:ñ:input:answer",
-        "es:inventory:letters:ñ:input-retrieval:answer"
       ]
     },
     {
@@ -28489,9 +28555,9 @@
       ]
     },
     {
-      "id": "es-28b4493a1f4d2f09",
+      "id": "es-64d479c085909404",
       "language": "es",
-      "text": "Esta es la letra a con tilde.",
+      "text": "pájaro",
       "sources": [
         "es:inventory:marked-vowels:á:identify:answer",
         "es:inventory:marked-vowels:á:identify-context:answer",
@@ -28512,32 +28578,9 @@
       ]
     },
     {
-      "id": "es-ec873b68e059de84",
+      "id": "es-848fea626f00379c",
       "language": "es",
-      "text": "Esta es la letra e con tilde.",
-      "sources": [
-        "es:inventory:marked-vowels:á:form-sound:choice-audio",
-        "es:inventory:marked-vowels:á:form-sound-retrieval:choice-audio",
-        "es:inventory:marked-vowels:é:identify:answer",
-        "es:inventory:marked-vowels:é:identify-context:answer",
-        "es:inventory:marked-vowels:é:sound-form:exercise-audio",
-        "es:inventory:marked-vowels:é:sound-form:answer",
-        "es:inventory:marked-vowels:é:sound-form-retrieval:exercise-audio",
-        "es:inventory:marked-vowels:é:sound-form-retrieval:answer",
-        "es:inventory:marked-vowels:é:form-sound:answer",
-        "es:inventory:marked-vowels:é:form-sound:choice-audio",
-        "es:inventory:marked-vowels:é:form-sound-retrieval:answer",
-        "es:inventory:marked-vowels:é:form-sound-retrieval:choice-audio",
-        "es:inventory:marked-vowels:é:input:answer",
-        "es:inventory:marked-vowels:é:input-retrieval:answer",
-        "es:inventory:marked-vowels:ü:form-sound:choice-audio",
-        "es:inventory:marked-vowels:ü:form-sound-retrieval:choice-audio"
-      ]
-    },
-    {
-      "id": "es-96f388e7e1975ee3",
-      "language": "es",
-      "text": "Esta es la letra i con tilde.",
+      "text": "río",
       "sources": [
         "es:inventory:marked-vowels:á:form-sound:choice-audio",
         "es:inventory:marked-vowels:á:form-sound-retrieval:choice-audio",
@@ -28558,9 +28601,9 @@
       ]
     },
     {
-      "id": "es-3ca1b24a7dfaeebf",
+      "id": "es-03208",
       "language": "es",
-      "text": "Esta es la letra o con tilde.",
+      "text": "canción",
       "sources": [
         "es:inventory:marked-vowels:é:form-sound:choice-audio",
         "es:inventory:marked-vowels:é:form-sound-retrieval:choice-audio",
@@ -28577,13 +28620,15 @@
         "es:inventory:marked-vowels:ó:form-sound-retrieval:answer",
         "es:inventory:marked-vowels:ó:form-sound-retrieval:choice-audio",
         "es:inventory:marked-vowels:ó:input:answer",
-        "es:inventory:marked-vowels:ó:input-retrieval:answer"
+        "es:inventory:marked-vowels:ó:input-retrieval:answer",
+        "es-architecture-stress:recognize-2:answer",
+        "es-architecture-stress:input-2:answer"
       ]
     },
     {
-      "id": "es-5f98de9873db0548",
+      "id": "es-0f5c4a9be94356f4",
       "language": "es",
-      "text": "Esta es la letra u con tilde.",
+      "text": "música",
       "sources": [
         "es:inventory:marked-vowels:í:form-sound:choice-audio",
         "es:inventory:marked-vowels:í:form-sound-retrieval:choice-audio",
@@ -28604,9 +28649,9 @@
       ]
     },
     {
-      "id": "es-1b7cbe98dccdfe98",
+      "id": "es-03209",
       "language": "es",
-      "text": "Esta es la letra u con diéresis.",
+      "text": "pingüino",
       "sources": [
         "es:inventory:marked-vowels:ó:form-sound:choice-audio",
         "es:inventory:marked-vowels:ó:form-sound-retrieval:choice-audio",
@@ -28623,7 +28668,10 @@
         "es:inventory:marked-vowels:ü:form-sound-retrieval:answer",
         "es:inventory:marked-vowels:ü:form-sound-retrieval:choice-audio",
         "es:inventory:marked-vowels:ü:input:answer",
-        "es:inventory:marked-vowels:ü:input-retrieval:answer"
+        "es:inventory:marked-vowels:ü:input-retrieval:answer",
+        "es-architecture-gue-gui:example",
+        "es-architecture-gue-gui:recognize:answer",
+        "es-architecture-gue-gui:input:answer"
       ]
     },
     {
@@ -28791,61 +28839,6 @@
         "es:word:gente:write-2:answer",
         "es:word:gente:heard-input:exercise-audio",
         "es:word:gente:heard-input:answer"
-      ]
-    },
-    {
-      "id": "es-03206",
-      "language": "es",
-      "text": "queso",
-      "sources": [
-        "es:word:perro:sound:choice-audio",
-        "es:word:perro:sound-2:choice-audio",
-        "es:word:gente:sound:choice-audio",
-        "es:word:gente:sound-2:choice-audio",
-        "es-literacy-word-4:example",
-        "es:word:queso:meaning:cue",
-        "es:word:queso:meaning-2:cue",
-        "es:word:queso:listen:exercise-audio",
-        "es:word:queso:listen:answer",
-        "es:word:queso:sound:answer",
-        "es:word:queso:sound:choice-audio",
-        "es:word:queso:sound-2:answer",
-        "es:word:queso:sound-2:choice-audio",
-        "es:word:queso:write:answer",
-        "es:word:queso:write-2:answer",
-        "es:word:queso:heard-input:exercise-audio",
-        "es:word:queso:heard-input:answer",
-        "es-architecture-hard-soft-c:example",
-        "es-architecture-hard-soft-c:recognize:answer",
-        "es-architecture-hard-soft-c:input:answer"
-      ]
-    },
-    {
-      "id": "es-03207",
-      "language": "es",
-      "text": "niño",
-      "sources": [
-        "es-architecture-enye:recognize-2:answer",
-        "es-architecture-enye:input-2:answer"
-      ]
-    },
-    {
-      "id": "es-03208",
-      "language": "es",
-      "text": "canción",
-      "sources": [
-        "es-architecture-stress:recognize-2:answer",
-        "es-architecture-stress:input-2:answer"
-      ]
-    },
-    {
-      "id": "es-03209",
-      "language": "es",
-      "text": "pingüino",
-      "sources": [
-        "es-architecture-gue-gui:example",
-        "es-architecture-gue-gui:recognize:answer",
-        "es-architecture-gue-gui:input:answer"
       ]
     },
     {
@@ -29227,6 +29220,22 @@
         "vi:inventory:vowels:ê:form-sound-retrieval:choice-audio",
         "vi:inventory:vowels:ê:input:answer",
         "vi:inventory:vowels:ê:input-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ậ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ậ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ế:identify:answer",
+        "vi:inventory:vowel-tone-layers:ế:identify-context:answer",
+        "vi:inventory:vowel-tone-layers:ế:sound-form:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ế:sound-form:answer",
+        "vi:inventory:vowel-tone-layers:ế:sound-form-retrieval:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ế:sound-form-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ế:form-sound:answer",
+        "vi:inventory:vowel-tone-layers:ế:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ế:input:answer",
+        "vi:inventory:vowel-tone-layers:ế:input-retrieval:answer",
         "vi:inventory:multigraphs:ch:form-sound:choice-audio",
         "vi:inventory:multigraphs:ch:form-sound-retrieval:choice-audio",
         "vi:inventory:multigraphs:gh:identify:answer",
@@ -29919,7 +29928,23 @@
         "vi:inventory:consonants:v:form-sound-retrieval:answer",
         "vi:inventory:consonants:v:form-sound-retrieval:choice-audio",
         "vi:inventory:consonants:v:input:answer",
-        "vi:inventory:consonants:v:input-retrieval:answer"
+        "vi:inventory:consonants:v:input-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ậ:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ậ:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ế:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ề:identify:answer",
+        "vi:inventory:vowel-tone-layers:ề:identify-context:answer",
+        "vi:inventory:vowel-tone-layers:ề:sound-form:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ề:sound-form:answer",
+        "vi:inventory:vowel-tone-layers:ề:sound-form-retrieval:exercise-audio",
+        "vi:inventory:vowel-tone-layers:ề:sound-form-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ề:form-sound:answer",
+        "vi:inventory:vowel-tone-layers:ề:form-sound:choice-audio",
+        "vi:inventory:vowel-tone-layers:ề:form-sound-retrieval:answer",
+        "vi:inventory:vowel-tone-layers:ề:form-sound-retrieval:choice-audio",
+        "vi:inventory:vowel-tone-layers:ề:input:answer",
+        "vi:inventory:vowel-tone-layers:ề:input-retrieval:answer"
       ]
     },
     {
@@ -29946,9 +29971,9 @@
       ]
     },
     {
-      "id": "vi-03220",
+      "id": "vi-bf4388909373d905",
       "language": "vi",
-      "text": "a",
+      "text": "ma",
       "sources": [
         "vi:inventory:tones:a:identify:answer",
         "vi:inventory:tones:a:identify-context:answer",
@@ -29972,9 +29997,9 @@
       ]
     },
     {
-      "id": "vi-03275",
+      "id": "vi-013525f4537be003",
       "language": "vi",
-      "text": "à",
+      "text": "mà",
       "sources": [
         "vi:inventory:tones:a:form-sound:choice-audio",
         "vi:inventory:tones:a:form-sound-retrieval:choice-audio",
@@ -29999,9 +30024,9 @@
       ]
     },
     {
-      "id": "vi-03276",
+      "id": "vi-562db790cf54c3ca",
       "language": "vi",
-      "text": "á",
+      "text": "má",
       "sources": [
         "vi:inventory:tones:a:form-sound:choice-audio",
         "vi:inventory:tones:a:form-sound-retrieval:choice-audio",
@@ -30026,9 +30051,9 @@
       ]
     },
     {
-      "id": "vi-03277",
+      "id": "vi-efabc78065ee6da9",
       "language": "vi",
-      "text": "ả",
+      "text": "mả",
       "sources": [
         "vi:inventory:tones:à:form-sound:choice-audio",
         "vi:inventory:tones:à:form-sound-retrieval:choice-audio",
@@ -30053,9 +30078,9 @@
       ]
     },
     {
-      "id": "vi-03278",
+      "id": "vi-3d498b849a572fa0",
       "language": "vi",
-      "text": "ã",
+      "text": "mã",
       "sources": [
         "vi:inventory:tones:á:form-sound:choice-audio",
         "vi:inventory:tones:á:form-sound-retrieval:choice-audio",
@@ -30080,9 +30105,9 @@
       ]
     },
     {
-      "id": "vi-03279",
+      "id": "vi-0bd71c8b911f0534",
       "language": "vi",
-      "text": "ạ",
+      "text": "mạ",
       "sources": [
         "vi:inventory:tones:ả:form-sound:choice-audio",
         "vi:inventory:tones:ả:form-sound-retrieval:choice-audio",
@@ -30107,9 +30132,9 @@
       ]
     },
     {
-      "id": "vi-fbd40de42a2f399d",
+      "id": "vi-8ef1a3273525851f",
       "language": "vi",
-      "text": "ắ",
+      "text": "bắt",
       "sources": [
         "vi:inventory:vowel-tone-layers:ắ:identify:answer",
         "vi:inventory:vowel-tone-layers:ắ:identify-context:answer",
@@ -30130,9 +30155,9 @@
       ]
     },
     {
-      "id": "vi-dd9c84922d7295b4",
+      "id": "vi-4e53391204730b3f",
       "language": "vi",
-      "text": "ằ",
+      "text": "bằng",
       "sources": [
         "vi:inventory:vowel-tone-layers:ắ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ắ:form-sound-retrieval:choice-audio",
@@ -30153,9 +30178,9 @@
       ]
     },
     {
-      "id": "vi-38da37f79f0da0a2",
+      "id": "vi-fc8f7b7d78040862",
       "language": "vi",
-      "text": "ẳ",
+      "text": "hẳn",
       "sources": [
         "vi:inventory:vowel-tone-layers:ắ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ắ:form-sound-retrieval:choice-audio",
@@ -30176,9 +30201,9 @@
       ]
     },
     {
-      "id": "vi-e3f8ee9fdb153097",
+      "id": "vi-1d7ebbc9d7c217c6",
       "language": "vi",
-      "text": "ẵ",
+      "text": "sẵn",
       "sources": [
         "vi:inventory:vowel-tone-layers:ằ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ằ:form-sound-retrieval:choice-audio",
@@ -30199,9 +30224,9 @@
       ]
     },
     {
-      "id": "vi-a09f1b83d1f56e77",
+      "id": "vi-b405d16ab5c8bb38",
       "language": "vi",
-      "text": "ặ",
+      "text": "mặt",
       "sources": [
         "vi:inventory:vowel-tone-layers:ẳ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ẳ:form-sound-retrieval:choice-audio",
@@ -30222,9 +30247,9 @@
       ]
     },
     {
-      "id": "vi-22411884420084aa",
+      "id": "vi-a1c674913545652c",
       "language": "vi",
-      "text": "ấ",
+      "text": "mất",
       "sources": [
         "vi:inventory:vowel-tone-layers:ẵ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ẵ:form-sound-retrieval:choice-audio",
@@ -30245,9 +30270,9 @@
       ]
     },
     {
-      "id": "vi-c57338f47cd46220",
+      "id": "vi-8962bcef43adaac8",
       "language": "vi",
-      "text": "ầ",
+      "text": "cần",
       "sources": [
         "vi:inventory:vowel-tone-layers:ặ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ặ:form-sound-retrieval:choice-audio",
@@ -30268,9 +30293,9 @@
       ]
     },
     {
-      "id": "vi-f81d50757df88ee3",
+      "id": "vi-b93863f1cfa0f080",
       "language": "vi",
-      "text": "ẩ",
+      "text": "bẩn",
       "sources": [
         "vi:inventory:vowel-tone-layers:ấ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ấ:form-sound-retrieval:choice-audio",
@@ -30291,32 +30316,9 @@
       ]
     },
     {
-      "id": "vi-b9d009a752b3beb2",
+      "id": "vi-28e13ae823e59c46",
       "language": "vi",
-      "text": "ẫ",
-      "sources": [
-        "vi:inventory:vowel-tone-layers:ầ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ầ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẩ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẩ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:identify:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:identify-context:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:sound-form:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:sound-form:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:sound-form-retrieval:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:sound-form-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:input:answer",
-        "vi:inventory:vowel-tone-layers:ẫ:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "vi-e71dc79aad3e9dd7",
-      "language": "vi",
-      "text": "ậ",
+      "text": "thật",
       "sources": [
         "vi:inventory:vowel-tone-layers:ẩ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ẩ:form-sound-retrieval:choice-audio",
@@ -30337,55 +30339,9 @@
       ]
     },
     {
-      "id": "vi-978179539827e338",
+      "id": "vi-f865aa250fbe1628",
       "language": "vi",
-      "text": "ế",
-      "sources": [
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ẫ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ậ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ậ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ế:identify:answer",
-        "vi:inventory:vowel-tone-layers:ế:identify-context:answer",
-        "vi:inventory:vowel-tone-layers:ế:sound-form:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ế:sound-form:answer",
-        "vi:inventory:vowel-tone-layers:ế:sound-form-retrieval:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ế:sound-form-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ế:form-sound:answer",
-        "vi:inventory:vowel-tone-layers:ế:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ế:input:answer",
-        "vi:inventory:vowel-tone-layers:ế:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "vi-dc5c299f3aca5808",
-      "language": "vi",
-      "text": "ề",
-      "sources": [
-        "vi:inventory:vowel-tone-layers:ậ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ậ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ế:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ề:identify:answer",
-        "vi:inventory:vowel-tone-layers:ề:identify-context:answer",
-        "vi:inventory:vowel-tone-layers:ề:sound-form:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ề:sound-form:answer",
-        "vi:inventory:vowel-tone-layers:ề:sound-form-retrieval:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ề:sound-form-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ề:form-sound:answer",
-        "vi:inventory:vowel-tone-layers:ề:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ề:form-sound-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ề:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ề:input:answer",
-        "vi:inventory:vowel-tone-layers:ề:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "vi-67f35ffe88908589",
-      "language": "vi",
-      "text": "ể",
+      "text": "kể",
       "sources": [
         "vi:inventory:vowel-tone-layers:ế:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ế:form-sound-retrieval:choice-audio",
@@ -30406,9 +30362,9 @@
       ]
     },
     {
-      "id": "vi-22665353ed16f14f",
+      "id": "vi-fc283cb28b2d7ab1",
       "language": "vi",
-      "text": "ễ",
+      "text": "dễ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ề:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ề:form-sound-retrieval:choice-audio",
@@ -30429,9 +30385,9 @@
       ]
     },
     {
-      "id": "vi-5053f6b507f7bbf3",
+      "id": "vi-d5abfa877ee78c11",
       "language": "vi",
-      "text": "ệ",
+      "text": "lệ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ể:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ể:form-sound-retrieval:choice-audio",
@@ -30452,9 +30408,9 @@
       ]
     },
     {
-      "id": "vi-dc77f0a84bb3c849",
+      "id": "vi-03315",
       "language": "vi",
-      "text": "ố",
+      "text": "phố",
       "sources": [
         "vi:inventory:vowel-tone-layers:ễ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ễ:form-sound-retrieval:choice-audio",
@@ -30471,13 +30427,29 @@
         "vi:inventory:vowel-tone-layers:ố:form-sound-retrieval:answer",
         "vi:inventory:vowel-tone-layers:ố:form-sound-retrieval:choice-audio",
         "vi:inventory:vowel-tone-layers:ố:input:answer",
-        "vi:inventory:vowel-tone-layers:ố:input-retrieval:answer"
+        "vi:inventory:vowel-tone-layers:ố:input-retrieval:answer",
+        "vi:inventory:multigraphs:ngh:form-sound:choice-audio",
+        "vi:inventory:multigraphs:ngh:form-sound-retrieval:choice-audio",
+        "vi:inventory:multigraphs:nh:form-sound:choice-audio",
+        "vi:inventory:multigraphs:nh:form-sound-retrieval:choice-audio",
+        "vi:inventory:multigraphs:ph:identify:answer",
+        "vi:inventory:multigraphs:ph:identify-context:answer",
+        "vi:inventory:multigraphs:ph:sound-form:exercise-audio",
+        "vi:inventory:multigraphs:ph:sound-form:answer",
+        "vi:inventory:multigraphs:ph:sound-form-retrieval:exercise-audio",
+        "vi:inventory:multigraphs:ph:sound-form-retrieval:answer",
+        "vi:inventory:multigraphs:ph:form-sound:answer",
+        "vi:inventory:multigraphs:ph:form-sound:choice-audio",
+        "vi:inventory:multigraphs:ph:form-sound-retrieval:answer",
+        "vi:inventory:multigraphs:ph:form-sound-retrieval:choice-audio",
+        "vi:inventory:multigraphs:ph:input:answer",
+        "vi:inventory:multigraphs:ph:input-retrieval:answer"
       ]
     },
     {
-      "id": "vi-603554bffc8f687d",
+      "id": "vi-c49addb800307ddf",
       "language": "vi",
-      "text": "ồ",
+      "text": "hồ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ệ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ệ:form-sound-retrieval:choice-audio",
@@ -30498,9 +30470,9 @@
       ]
     },
     {
-      "id": "vi-62e18e5562da923f",
+      "id": "vi-39e613bb07df7eae",
       "language": "vi",
-      "text": "ổ",
+      "text": "ổ bánh",
       "sources": [
         "vi:inventory:vowel-tone-layers:ố:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ố:form-sound-retrieval:choice-audio",
@@ -30521,9 +30493,9 @@
       ]
     },
     {
-      "id": "vi-eaa4eb9a80f2d2b4",
+      "id": "vi-0758bb77999e5262",
       "language": "vi",
-      "text": "ỗ",
+      "text": "chỗ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ồ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ồ:form-sound-retrieval:choice-audio",
@@ -30544,9 +30516,9 @@
       ]
     },
     {
-      "id": "vi-cda50f97d78a261d",
+      "id": "vi-585774b7af353161",
       "language": "vi",
-      "text": "ộ",
+      "text": "hộ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ổ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ổ:form-sound-retrieval:choice-audio",
@@ -30567,9 +30539,9 @@
       ]
     },
     {
-      "id": "vi-4619c8809a9c1277",
+      "id": "vi-dd32d232b4c54cb5",
       "language": "vi",
-      "text": "ớ",
+      "text": "nhớ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ỗ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ỗ:form-sound-retrieval:choice-audio",
@@ -30590,9 +30562,9 @@
       ]
     },
     {
-      "id": "vi-8ad4b248550632bd",
+      "id": "vi-fd5efa6a24ad4fcd",
       "language": "vi",
-      "text": "ờ",
+      "text": "chờ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ộ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ộ:form-sound-retrieval:choice-audio",
@@ -30613,9 +30585,9 @@
       ]
     },
     {
-      "id": "vi-b0634ab6839bb090",
+      "id": "vi-1f73b1d2ca584209",
       "language": "vi",
-      "text": "ở",
+      "text": "chỗ ở",
       "sources": [
         "vi:inventory:vowel-tone-layers:ớ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ớ:form-sound-retrieval:choice-audio",
@@ -30636,9 +30608,9 @@
       ]
     },
     {
-      "id": "vi-0cf2bdb6697f644b",
+      "id": "vi-3f03283a886e4398",
       "language": "vi",
-      "text": "ỡ",
+      "text": "mỡ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ờ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ờ:form-sound-retrieval:choice-audio",
@@ -30659,9 +30631,9 @@
       ]
     },
     {
-      "id": "vi-21fe21e33d1b5f7b",
+      "id": "vi-e1e622ac1b4022e7",
       "language": "vi",
-      "text": "ợ",
+      "text": "vợ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ở:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ở:form-sound-retrieval:choice-audio",
@@ -30682,9 +30654,9 @@
       ]
     },
     {
-      "id": "vi-4f6fda8337e03298",
+      "id": "vi-434aa6763d9d8912",
       "language": "vi",
-      "text": "ứ",
+      "text": "cứ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ỡ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ỡ:form-sound-retrieval:choice-audio",
@@ -30705,55 +30677,9 @@
       ]
     },
     {
-      "id": "vi-d30f192fca74a838",
+      "id": "vi-d03fd12d42072990",
       "language": "vi",
-      "text": "ừ",
-      "sources": [
-        "vi:inventory:vowel-tone-layers:ợ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ợ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ứ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ứ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ừ:identify:answer",
-        "vi:inventory:vowel-tone-layers:ừ:identify-context:answer",
-        "vi:inventory:vowel-tone-layers:ừ:sound-form:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ừ:sound-form:answer",
-        "vi:inventory:vowel-tone-layers:ừ:sound-form-retrieval:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ừ:sound-form-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound:answer",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ừ:input:answer",
-        "vi:inventory:vowel-tone-layers:ừ:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "vi-314521b2280ffa47",
-      "language": "vi",
-      "text": "ử",
-      "sources": [
-        "vi:inventory:vowel-tone-layers:ứ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ứ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ử:identify:answer",
-        "vi:inventory:vowel-tone-layers:ử:identify-context:answer",
-        "vi:inventory:vowel-tone-layers:ử:sound-form:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ử:sound-form:answer",
-        "vi:inventory:vowel-tone-layers:ử:sound-form-retrieval:exercise-audio",
-        "vi:inventory:vowel-tone-layers:ử:sound-form-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ử:form-sound:answer",
-        "vi:inventory:vowel-tone-layers:ử:form-sound:choice-audio",
-        "vi:inventory:vowel-tone-layers:ử:form-sound-retrieval:answer",
-        "vi:inventory:vowel-tone-layers:ử:form-sound-retrieval:choice-audio",
-        "vi:inventory:vowel-tone-layers:ử:input:answer",
-        "vi:inventory:vowel-tone-layers:ử:input-retrieval:answer"
-      ]
-    },
-    {
-      "id": "vi-f695374ece184b82",
-      "language": "vi",
-      "text": "ữ",
+      "text": "giữ",
       "sources": [
         "vi:inventory:vowel-tone-layers:ừ:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ừ:form-sound-retrieval:choice-audio",
@@ -30774,9 +30700,9 @@
       ]
     },
     {
-      "id": "vi-88e529e808ab58aa",
+      "id": "vi-8d95faa9a4e722ef",
       "language": "vi",
-      "text": "ự",
+      "text": "sự việc",
       "sources": [
         "vi:inventory:vowel-tone-layers:ử:form-sound:choice-audio",
         "vi:inventory:vowel-tone-layers:ử:form-sound-retrieval:choice-audio",
@@ -30920,29 +30846,6 @@
         "vi:word:nghỉ:write-2:answer",
         "vi:word:nghỉ:heard-input:exercise-audio",
         "vi:word:nghỉ:heard-input:answer"
-      ]
-    },
-    {
-      "id": "vi-03315",
-      "language": "vi",
-      "text": "phố",
-      "sources": [
-        "vi:inventory:multigraphs:ngh:form-sound:choice-audio",
-        "vi:inventory:multigraphs:ngh:form-sound-retrieval:choice-audio",
-        "vi:inventory:multigraphs:nh:form-sound:choice-audio",
-        "vi:inventory:multigraphs:nh:form-sound-retrieval:choice-audio",
-        "vi:inventory:multigraphs:ph:identify:answer",
-        "vi:inventory:multigraphs:ph:identify-context:answer",
-        "vi:inventory:multigraphs:ph:sound-form:exercise-audio",
-        "vi:inventory:multigraphs:ph:sound-form:answer",
-        "vi:inventory:multigraphs:ph:sound-form-retrieval:exercise-audio",
-        "vi:inventory:multigraphs:ph:sound-form-retrieval:answer",
-        "vi:inventory:multigraphs:ph:form-sound:answer",
-        "vi:inventory:multigraphs:ph:form-sound:choice-audio",
-        "vi:inventory:multigraphs:ph:form-sound-retrieval:answer",
-        "vi:inventory:multigraphs:ph:form-sound-retrieval:choice-audio",
-        "vi:inventory:multigraphs:ph:input:answer",
-        "vi:inventory:multigraphs:ph:input-retrieval:answer"
       ]
     },
     {
