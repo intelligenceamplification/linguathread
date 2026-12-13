@@ -221,3 +221,26 @@ test("audio homophony cannot erase the assessed accent in sí", () => {
  assert.ok(model.assess(affirmative, "sí"));
  assert.ok(!model.assess(affirmative, "si"));
 });
+
+test("Vietnamese tone audio teaches written glyphs inside real words and keeps grading forms intact", () => {
+ const { vi, es } = writingCourses;
+ assert.equal(vi.version, 7);
+ assert.equal(es.version, 6);
+ const targets = vi.units.filter(u => ["tones", "vowel-tone-layers"].includes(u.inventorySection));
+ const models = new Map();
+ for (const unit of targets) for (const e of unit.exercises) {
+  assert.ok(e.answerAudio?.includes(e.answer), e.id);
+  assert.notEqual(e.answer, e.answerAudio, e.id);
+  if (e.audio) assert.equal(e.audio, e.answerAudio);
+  if (e.choiceAudio) for (const option of e.choices) {
+   assert.ok(e.choiceAudio[option]?.includes(option), e.id);
+   assert.notEqual(e.choiceAudio[option], option, e.id);
+  }
+  models.set(e.answer, e.answerAudio);
+ }
+ assert.equal(models.size, 36);
+ assert.deepEqual(["a","à","á","ả","ã","ạ"].map(x => models.get(x)), ["ma","mà","má","mả","mã","mạ"]);
+ for (const unit of vi.units.filter(u => u.id.startsWith("vi-architecture-tone-") && u.id !== "vi-architecture-tone-shape")) {
+  assert.equal(unit.example, models.get(unit.forms[0]));
+ }
+});

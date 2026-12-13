@@ -6,6 +6,7 @@ import { addArchitecture } from "./architecture";
 import { addReading } from "./reading";
 import { addFamilyCurriculum } from "./families";
 import { writingInventories } from "./inventories";
+import { vietnameseToneWord } from "./vietnamese-tone-words";
 
 const sources = {
  cefr: { id: "cefr", title: "Council of Europe: CEFR Companion Volume", url: "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4" },
@@ -37,7 +38,7 @@ const words: Record<FoundationLanguage, Word[]> = {
 function makeCourse(language: FoundationLanguage): Course {
  const legacy = scriptCourses[language];
  const source = sources[language as keyof typeof sources] || sources.cefr;
- const c: Course = { language, version: (language === "es" || language === "vi") ? 6 : 5, title: legacy.convention, tracks: [], sources: [sources.cefr, ...(source.id === "cefr" ? [] : [source])], units: [], inventory: [], editorialStatus: "awaiting-language-review" };
+ const c: Course = { language, version: language === "vi" ? 7 : language === "es" ? 6 : 5, title: legacy.convention, tracks: [], sources: [sources.cefr, ...(source.id === "cefr" ? [] : [source])], units: [], inventory: [], editorialStatus: "awaiting-language-review" };
  const add = (id: string, title: string, track: string, stage: Stage, explanation: string, items: Exercise[], example = "", meaning = "", prerequisites?: string[], inventorySection?: string) => {
   const previous = c.units.filter(u => u.track === track).at(-1);
   const level: Unit["level"] = stage === "forms" || stage === "contrasts" || stage === "composition" ? "Foundation" : stage === "decoding" || stage === "words" ? "A1" : stage === "sentences" ? "A2" : "B1";
@@ -55,15 +56,16 @@ function makeCourse(language: FoundationLanguage): Course {
     const pool = group.items.filter(candidate => candidate.form !== item.form);
     const choices = [item.form, pool[(at + offset) % pool.length]?.form, pool[(at + offset + 1) % pool.length]?.form].filter(Boolean);
     const skill = `${language}:inventory:${group.id}:${item.form}`;
+    const toneModel = language === "vi" && (group.id === "tones" || group.id === "vowel-tone-layers");
     const explanation = `${item.form} is ${item.label}. Learn the written form, its reading or sound, and its role inside ${group.title.toLocaleLowerCase()}. Recognition, listening, and independent input remain separate evidence.`;
     published.items.push({ id: item.id || `${group.id}-${at + offset}`, form: item.form, label: item.label, reading: item.reading || item.label, skill, unitId });
     return [
      { id: `${skill}:identify`, skill, direction: "recognize", kind: "choice", prompt: `Choose ${item.label}.`, answer: item.form, choices, explanation, reading: item.reading || item.label },
      { id: `${skill}:identify-context`, skill, direction: "recognize", kind: "choice", prompt: `Find the form whose reading or role is ${item.reading || item.label}.`, answer: item.form, choices: [...choices].reverse(), explanation, reading: item.reading || item.label },
-     { id: `${skill}:sound-form`, skill, direction: "sound-form", kind: "choice", prompt: "Listen, then choose the written form.", audio: item.audio || item.form.replace(/^-/, ""), answer: item.form, choices, explanation, reading: item.reading || item.label },
-     { id: `${skill}:sound-form-retrieval`, skill, direction: "sound-form", kind: "input", prompt: "Listen again in a separate task, then enter the form.", audio: item.audio || item.form.replace(/^-/, ""), answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
-     { id: `${skill}:form-sound`, skill, direction: "form-sound", kind: "audio-choice", prompt: "Read the form, then choose its matching audio.", cue: item.form, answer: item.form, choices, choiceAudio: Object.fromEntries(group.items.map(candidate => [candidate.form, candidate.audio || candidate.form])), explanation, reading: item.reading || item.label },
-     { id: `${skill}:form-sound-retrieval`, skill, direction: "form-sound", kind: "audio-choice", prompt: "Retrieve the sound from the form, then confirm it among the audio choices.", cue: item.form, answer: item.form, choices: [...choices].reverse(), choiceAudio: Object.fromEntries(group.items.map(candidate => [candidate.form, candidate.audio || candidate.form])), explanation, reading: item.reading || item.label },
+     { id: `${skill}:sound-form`, skill, direction: "sound-form", kind: "choice", prompt: toneModel ? "Listen to the word, then choose the vowel and tone you heard." : "Listen, then choose the written form.", audio: item.audio || item.form.replace(/^-/, ""), answer: item.form, choices, explanation, reading: item.reading || item.label },
+     { id: `${skill}:sound-form-retrieval`, skill, direction: "sound-form", kind: "input", prompt: toneModel ? "Listen to the word, then type just the vowel and its tone mark." : "Listen again in a separate task, then enter the form.", audio: item.audio || item.form.replace(/^-/, ""), answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
+     { id: `${skill}:form-sound`, skill, direction: "form-sound", kind: "audio-choice", prompt: toneModel ? "Which word has this vowel and tone?" : "Read the form, then choose its matching audio.", cue: item.form, answer: item.form, choices, choiceAudio: Object.fromEntries(group.items.map(candidate => [candidate.form, candidate.audio || candidate.form])), explanation, reading: item.reading || item.label },
+     { id: `${skill}:form-sound-retrieval`, skill, direction: "form-sound", kind: "audio-choice", prompt: toneModel ? "Recall the vowel and tone, then find them in a word." : "Retrieve the sound from the form, then confirm it among the audio choices.", cue: item.form, answer: item.form, choices: [...choices].reverse(), choiceAudio: Object.fromEntries(group.items.map(candidate => [candidate.form, candidate.audio || candidate.form])), explanation, reading: item.reading || item.label },
      { id: `${skill}:input`, skill, direction: "input", kind: "input", prompt: `Enter ${item.label} exactly.`, answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
      { id: `${skill}:input-retrieval`, skill, direction: "input", kind: "input", prompt: `Reconstruct the form read ${item.reading || item.label}.`, answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
     ].map(exercise => ({ ...exercise, ...((language === "es" || language === "vi") && item.audio ? { answerAudio: item.audio } : {}) })) as Exercise[];
@@ -81,7 +83,7 @@ function makeCourse(language: FoundationLanguage): Course {
    { id: `${skill}:input`, skill, direction: "input", kind: "input", prompt: lesson.prompt, answer: lesson.answer, explanation: lesson.explanation },
    { id: `${skill}:input-retrieval`, skill, direction: "input", kind: "input", prompt: `${lesson.prompt} Reconstruct it again without the model.`, answer: lesson.answer, explanation: lesson.explanation },
   ];
-  const answerAudio = (language === "es" || language === "vi") ? scriptAudioText(lesson) : lesson.answer;
+  const answerAudio = (language === "vi" ? vietnameseToneWord(lesson.answer) : undefined) || ((language === "es" || language === "vi") ? scriptAudioText(lesson) : lesson.answer);
   add(lesson.id, lesson.title, "architecture", "contrasts", lesson.explanation, exercises.map(exercise => answerAudio !== lesson.answer ? { ...exercise, answerAudio } : exercise), lesson.example, lesson.meaning);
  }
  c.tracks.push({ id: language === "zh" ? "hanzi" : language === "ja" ? "words-kanji" : "words", title: language === "zh" ? "Hanzi and words" : language === "ja" ? "Words and kanji" : "Read and reconstruct words", description: "Connect written words with sound, meaning and independent input." });
