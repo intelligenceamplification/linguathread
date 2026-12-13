@@ -5,7 +5,7 @@ import { requiresNativeApprovedAudio, vocabularySentenceModel } from "../audio-p
 import { AnswerField } from "../answer-field";
 import { languageInfo, type FoundationLanguage } from "../multilingual-foundation";
 import type { ScriptTaskMode } from "../script-literacy";
-import { writingAnswerLanguage, writingGuideRows, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
+import { writingAnswerLanguage, writingGuideRows, assess, combine, edgeKey, edgeState, emptyProgress, migrateLegacy, parseProgress, recordAttempt, supportVisible, vietnameseTapAnswer, type WritingInputMethod, type Course, type Exercise, type InventoryItem, type Progress, type Unit } from "./model";
 import "./writing-system.css";
 import type { LessonDefinition } from "../curriculum";
 import { courseMaterial, relatedVocabulary } from "./course-links";
@@ -47,7 +47,7 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
  const [parts, setParts] = useState<number[]>([]);
  const [result, setResult] = useState<"idle" | "correct" | "retry">("idle");
  const [helped, setHelped] = useState(false);
- const [method, setMethod] = useState<"keyboard" | "dictation">("keyboard");
+ const [method, setMethod] = useState<WritingInputMethod>(language === "vi" ? "tap" : "keyboard");
  const [error, setError] = useState("");
  const [offline, setOffline] = useState(false);
  const [loading, setLoading] = useState(false);
@@ -115,7 +115,7 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
  }
  // Called only by event handlers or completed asynchronous unit loading, never during render.
  // eslint-disable-next-line react-hooks/purity
- function resetTask() { setAnswer(""); setParts([]); setResult("idle"); setHelped(false); setMethod("keyboard"); setHeard(false); setHeardChoices([]); setAudioError(false); started.current = Date.now(); }
+ function resetTask() { setAnswer(""); setParts([]); setResult("idle"); setHelped(false); setMethod(language === "vi" ? "tap" : "keyboard"); setHeard(false); setHeardChoices([]); setAudioError(false); started.current = Date.now(); }
  async function open(id: string, check = false, review = false) {
   if (!index) return; const request = ++token.current; setLoading(true); setError("");
   try {
@@ -146,9 +146,9 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
   // Capture actual response latency inside the submit event, not the render-time review clock.
   // eslint-disable-next-line react-hooks/purity
   const now = Date.now();
-  const next = recordAttempt(currentProgress.current, exercise, correct, helped, now, now - started.current, method);
+  const next = recordAttempt(currentProgress.current, exercise, correct, helped, now, now - started.current, exercise.kind === "input" ? method : "keyboard");
   save({ ...next, session: reviewOnly ? next.session : { unit: unit.id, index: step, helped: helped || !correct, correct, answer: value } });
-  onEvidence?.(exercise.skill, method === "dictation" && exercise.kind === "input" ? "device-dictation" : modeMap[exercise.direction], correct, helped);
+  onEvidence?.(exercise.skill, exercise.kind === "input" && method === "tap" ? "component-assembly" : method === "dictation" && exercise.kind === "input" ? "device-dictation" : modeMap[exercise.direction], correct, helped);
   if (!correct) setHelped(true);
  }
  function next() {
@@ -163,6 +163,10 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
  }
  function leaveUnit() { token.current++; setUnit(undefined); setClock(Date.now()); setLoading(false); }
  const choices = exercise?.choices ? order([...new Set(exercise.choices)], exercise.id) : [];
+ const tapAnswer = language === "vi" && exercise?.kind === "input" && unit ? vietnameseTapAnswer(exercise, unit.exercises) : undefined;
+ const tapChoices = tapAnswer?.kind === "choice" && exercise ? order(tapAnswer.options, exercise.id + ":tap") : [];
+ const tapTiles = tapAnswer?.kind === "tiles" && exercise ? order(tapAnswer.options.map((text, id) => ({ text, id })), exercise.id + ":tiles") : [];
+ const tapValue = tapAnswer?.kind === "tiles" ? parts.map(id => tapAnswer.options[id]).join("") : "";
  const bank = exercise?.components ? order(exercise.components.map((text, id) => ({ text, id })), exercise.id) : [];
  const visibleUnits = index?.units.filter(u => !activeTrack || u.track === activeTrack) || [];
  const nextUnit = visibleUnits.find(u => !progress.completed.includes(u.id) && u.prerequisites.every(id => progress.completed.includes(id)));
@@ -213,12 +217,20 @@ export default function WritingSystemView({ language, onClose, onEvidence, langu
      <button className="primary-action" onClick={start}>Begin practice →</button>
     </div>
    </> : step >= unit.exercises.length ? <div className="writing-complete"><h2>Lesson practised.</h2><p>Your progress is saved. Further independent practice, separated over time, strengthens these pathways.</p><button className="primary-action" onClick={leaveUnit}>See your updated path →</button></div> : exercise && <>
-    <p className="writing-prompt">{exercise.prompt}</p>
+    <p className="writing-prompt">{method === "tap" && tapAnswer ? exercise.prompt.replace(/^Use your Vietnamese keyboard to /u, "").replace(/\b(?:type just|type|enter just|enter|write|reconstruct)\b/giu, tapAnswer.kind === "choice" ? "choose" : "build").replace(/^\p{Ll}/u, ch => ch.toUpperCase()) : exercise.prompt}</p>
     {exercise.cue && <div className="writing-cue"><p lang={language} dir={dir}>{exercise.cue}</p>{exercise.kind !== "audio-choice" && <ListenButton text={exercise.cue} language={language} onUse={() => setHelped(true)}/>}</div>}
     {exercise.audio && <div className="writing-audio"><ListenButton text={exercise.audio} language={language} onComplete={(reviewed) => { noteAudioQuality(reviewed); setHeard(true); setAudioError(false); }} onError={() => setAudioError(true)}/>{!heard && !audioError && <p>Listen to the complete prompt before answering.</p>}{audioError && <p role="status">Audio did not play, so this attempt will not be scored. Try again or return to the path.</p>}</div>}
     {(exercise.kind === "choice" || exercise.kind === "audio-choice") && <div className="writing-choices">{choices.map((choice, i) => <div key={choice}>{exercise.kind === "audio-choice" && <ListenButton text={exercise.choiceAudio?.[choice] || choice} language={language} onComplete={(reviewed) => { noteAudioQuality(reviewed); setHeardChoices((current) => [...new Set([...current, choice])]); }} onError={() => setAudioError(true)}/>}<button className="quiet-action" disabled={result === "correct" || Boolean(exercise.audio && !heard) || (exercise.kind === "audio-choice" && !heardChoices.includes(choice))} onClick={() => check(choice)} lang={answerLanguage} dir={answerDir}>{exercise.kind === "audio-choice" ? `Choose audio ${i + 1}` : choice}</button></div>)}</div>}
     {exercise.kind === "compose" && <><output className="writing-assembly" lang={language} dir={dir}>{combine(parts.map(i => exercise.components![i]), exercise.composition) || "…"}</output><div className="writing-bank">{bank.map(({text, id}) => <button className="quiet-action" key={id} disabled={parts.includes(id) || result === "correct"} onClick={() => { setParts([...parts, id]); setResult("idle"); }}>{/^\p{M}/u.test(text) ? `◌${text}` : text}</button>)}</div><button className="text-action" onClick={() => { setParts([]); setResult("idle"); }}>Clear</button><button className="primary-action" disabled={!parts.length || result === "correct"} onClick={() => check(combine(parts.map(i => exercise.components![i]), exercise.composition))}>Check composition</button></>}
-    {exercise.kind === "input" && <><label className="writing-input">Your answer<AnswerField label="Your answer" placeholder="Write your answer" value={answer} lang={language} dir={dir} maxLength={2000} disabled={result === "correct"} onChange={value => { setAnswer(value); setResult("idle"); }} onEnter={() => { if (answer.trim()) check(answer); }}/></label><fieldset className="writing-method"><legend>Input method</legend><label><input type="radio" checked={method === "keyboard"} onChange={() => setMethod("keyboard")}/>Keyboard</label><label><input type="radio" checked={method === "dictation"} onChange={() => setMethod("dictation")}/>My device’s dictation</label></fieldset>{method === "dictation" && <p className="writing-note">Use your device’s dictation, then inspect the resulting text. This records dictation-assisted input separately from spelling through the keyboard.</p>}<button className="primary-action" disabled={!answer.trim() || result === "correct" || Boolean(exercise.audio && !heard)} onClick={() => check(answer)}>Check answer</button></>}
+    {exercise.kind === "input" && <>
+     {tapAnswer && method === "tap" ? tapAnswer.kind === "choice" ?
+      <div className="writing-choices" role="group" aria-label="Answer choices">{tapChoices.map(choice => <div key={choice}><button className="quiet-action" lang={answerLanguage} dir={answerDir} disabled={result === "correct" || Boolean(exercise.audio && !heard)} onClick={() => check(choice)}>{choice}</button></div>)}</div> :
+      <><output className="writing-assembly" lang={answerLanguage} aria-label="Your assembled answer">{tapValue.trim() || "…"}</output><div className="writing-bank" role="group" aria-label="Answer tiles">{tapTiles.map(({ text, id }) => <button className="quiet-action" key={id} lang={answerLanguage} disabled={parts.includes(id) || result === "correct" || Boolean(exercise.audio && !heard)} onClick={() => { setParts([...parts, id]); setResult("idle"); }}>{text.trim() || "Space"}</button>)}</div><button type="button" className="text-action" disabled={!parts.length || result === "correct"} onClick={() => { setParts(parts.slice(0, -1)); setResult("idle"); }}>Undo</button><button className="primary-action" disabled={!tapValue.trim() || result === "correct" || Boolean(exercise.audio && !heard)} onClick={() => check(tapValue)}>Check answer</button></>
+      : <><label className="writing-input">Your answer<AnswerField label="Your answer" placeholder="Write your answer" value={answer} lang={answerLanguage} dir={answerDir} maxLength={2000} disabled={result === "correct"} onChange={value => { setAnswer(value); setResult("idle"); }} onEnter={() => { if (answer.trim()) check(answer); }}/></label><button className="primary-action" disabled={!answer.trim() || result === "correct" || Boolean(exercise.audio && !heard)} onClick={() => check(answer)}>Check answer</button></>}
+     {tapAnswer ? result !== "correct" && <button type="button" className="text-action writing-input-switch" onClick={() => { setMethod(method === "tap" ? "keyboard" : "tap"); setAnswer(""); setParts([]); setResult("idle"); }}>{method === "tap" ? "Type instead" : "Use tappable choices"}</button> :
+      <fieldset className="writing-method"><legend>Input method</legend><label><input type="radio" checked={method === "keyboard"} onChange={() => setMethod("keyboard")}/>Keyboard</label><label><input type="radio" checked={method === "dictation"} onChange={() => setMethod("dictation")}/>My device’s dictation</label></fieldset>}
+     {method === "dictation" && <p className="writing-note">Use your device’s dictation, then inspect the resulting text. This records dictation-assisted input separately.</p>}
+    </>}
     <p role="status" className="writing-feedback">{result === "correct" ? "Correct. Your evidence is recorded." : result === "retry" ? "Check the exact form, its marks and order. Try again, or open the explanation." : ""}</p>
     {result === "correct" ? <button className="primary-action" onClick={next}>Continue →</button> : <details onToggle={e => { if (e.currentTarget.open) { setHelped(true); if (unit) save({ ...currentProgress.current, session: { unit: unit.id, index: step, helped: true } }); } }}><summary>Show explanation and model</summary><p>{exercise.explanation}</p><p className="writing-answer-model" lang={answerLanguage} dir={answerDir}>{exercise.answer}</p>{exercise.direction !== "meaning" && <>{exercise.answerAudio && exercise.answerAudio !== exercise.answer && <p className="writing-note">Audio model · <span lang={language}>{exercise.answerAudio}</span></p>}<ListenButton text={exercise.answerAudio || exercise.answer} language={answerLanguage} contextText={answerLanguage === language ? unit?.example : undefined} vocabulary={Boolean(vocabularySentenceModel(exercise.answerAudio || exercise.answer, answerLanguage)) || (exercise.kind !== "audio-choice" && !exercise.answerAudio)}/></>}</details>}
    </>}

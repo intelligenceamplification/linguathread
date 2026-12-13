@@ -267,3 +267,26 @@ test("Spanish sound inventory uses real example words while retaining letter ans
  assert.equal(examples.get("h"), "hola");
  assert.equal(examples.get("ü"), "pingüino");
 });
+
+test("Vietnamese keyboard-free input offers authored contrasts or reconstructible tiles", () => {
+ const vi = writingCourses.vi;
+ for (const unit of vi.units) for (const e of unit.exercises.filter(e => e.kind === "input")) {
+  const tap = model.vietnameseTapAnswer(e, unit.exercises);
+  if (tap.kind === "choice") {
+   assert.ok(tap.options.includes(e.answer), e.id);
+   assert.ok(tap.options.some(choice => !model.assess(e, choice)), e.id);
+  } else {
+   assert.ok(tap.options.length > 1, e.id);
+   assert.ok(tap.options.join("").startsWith(e.answer), e.id);
+  }
+ }
+ const unit = vi.units.find(u => u.id === "vi-literacy-inventory-vowel-tone-layers-0");
+ const e = unit.exercises.find(x => x.kind === "input" && x.answer === "ắ");
+ const tap = model.vietnameseTapAnswer(e, unit.exercises);
+ assert.equal(tap.kind, "choice");
+ assert.ok(tap.options.includes("ắ") && tap.options.includes("ằ"));
+ assert.ok(!model.assess(e, "a") && !model.assess(e, "ă"));
+ const p = model.recordAttempt(model.emptyProgress(), e, true, false, 12345678, 250, "tap");
+ assert.equal(p.edges[model.edgeKey(e)], undefined);
+ assert.equal(p.edges[model.edgeKey(e) + ":tap"].inputMethod, "tap");
+});

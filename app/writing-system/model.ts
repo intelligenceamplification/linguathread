@@ -44,10 +44,11 @@ export type Course = {
  sources: { id: string; title: string; url: string }[];
  units: Unit[]; inventory: InventorySection[]; editorialStatus: "awaiting-language-review" | "reviewed";
 };
+export type WritingInputMethod = "keyboard" | "dictation" | "tap";
 export type Edge = {
  attempts: number; independent: number; supported: number; failures: number;
  days: string[]; examples: string[]; seenExamples?: string[]; transfers: number; last: number; due: number; interval: number;
- lastCorrect: boolean; latencyMs: number; inputMethod?: "keyboard" | "dictation";
+ lastCorrect: boolean; latencyMs: number; inputMethod?: WritingInputMethod;
 };
 export type Progress = {
  schema: 1; edges: Record<string, Edge>; introduced: string[]; completed: string[];
@@ -82,9 +83,22 @@ export function assess(exercise: Exercise, answer: string) {
  const normalize = (text: string) => text.normalize("NFC").trim().replace(/[‘’]/g, "'");
  return [exercise.answer, ...(exercise.accepted || [])].some(v => normalize(v) === normalize(answer));
 }
-export function recordAttempt(progress: Progress, exercise: Exercise, correct: boolean, helped: boolean, now: number, latencyMs: number, inputMethod: "keyboard" | "dictation" = "keyboard"): Progress {
- // Dictation provides useful resulting-text evidence, but does not prove keyboard spelling.
- const key = inputMethod === "dictation" && exercise.kind === "input" ? `${edgeKey(exercise)}:dictation` : edgeKey(exercise);
+/** Prefer the same authored contrasts as the recognition exercise. If a
+ * sentence or free response has no contrasts, offer tappable reconstruction. */
+export function vietnameseTapAnswer(exercise: Exercise, siblings: readonly Exercise[]) {
+ const answer = exercise.answer.normalize("NFC");
+ const authored = siblings.filter(item => item.skill === exercise.skill && item.direction !== "meaning" && item.kind === "choice" && item.answer.normalize("NFC").replace(/^-/u, "") === answer.replace(/^-/u, "")).flatMap(item => item.choices || []);
+ const options = [...new Set([answer, ...authored.map(item => item.normalize("NFC"))])].filter(item => item === answer || !assess(exercise, item));
+ if (options.length > 1) return { kind: "choice" as const, options };
+ const words = answer.match(/\S+(?:[ \t]+|$)|\s+/gu) || [];
+ const tokens = (words.length > 1 ? words : [...answer]).filter(Boolean);
+ const spare = tokens.length === 1 ? ["a", "e", "i", "n"].find(letter => letter !== answer) : undefined;
+ return { kind: "tiles" as const, options: spare ? [...tokens, spare] : tokens };
+}
+
+export function recordAttempt(progress: Progress, exercise: Exercise, correct: boolean, helped: boolean, now: number, latencyMs: number, inputMethod: WritingInputMethod = "keyboard"): Progress {
+ // Assisted text entry and tap reconstruction are useful evidence, but neither proves keyboard spelling.
+ const key = inputMethod !== "keyboard" && exercise.kind === "input" ? `${edgeKey(exercise)}:${inputMethod}` : edgeKey(exercise);
  const prior = progress.edges[key];
  const firstEncounter = !prior || Boolean(prior.seenExamples && !prior.seenExamples.includes(exercise.id));
  const independent = (prior?.independent || 0) + Number(correct && !helped);
