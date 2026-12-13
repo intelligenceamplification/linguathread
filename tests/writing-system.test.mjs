@@ -36,11 +36,11 @@ test("Vietnamese vowel guide shows four distinct form-example pairs without chan
 test("writing audio names or contextual words do not replace assessed written forms", () => {
  const spanish = writingCourses.es.units.flatMap(u => u.exercises);
  const letter = spanish.find(e => e.id === "es:inventory:letters:d:input");
- assert.equal(letter.answerAudio, "de");
+ assert.equal(letter.answerAudio, "dedo");
  assert.ok(model.assess(letter, "d"));
  assert.ok(!model.assess(letter, "de"));
  const marked = spanish.find(e => e.id === "es:inventory:marked-vowels:ü:input");
- assert.equal(marked.answerAudio, "Esta es la letra u con diéresis.");
+ assert.equal(marked.answerAudio, "pingüino");
  assert.ok(!model.assess(marked, "u"));
  const vietnamese = writingCourses.vi.units.flatMap(u => u.exercises);
  const crossed = vietnamese.find(e => e.id === "vi:inventory:consonants:đ:input");
@@ -225,7 +225,7 @@ test("audio homophony cannot erase the assessed accent in sí", () => {
 test("Vietnamese tone audio teaches written glyphs inside real words and keeps grading forms intact", () => {
  const { vi, es } = writingCourses;
  assert.equal(vi.version, 7);
- assert.equal(es.version, 6);
+ assert.equal(es.version, 7);
  const targets = vi.units.filter(u => ["tones", "vowel-tone-layers"].includes(u.inventorySection));
  const models = new Map();
  for (const unit of targets) for (const e of unit.exercises) {
@@ -243,4 +243,27 @@ test("Vietnamese tone audio teaches written glyphs inside real words and keeps g
  for (const unit of vi.units.filter(u => u.id.startsWith("vi-architecture-tone-") && u.id !== "vi-architecture-tone-shape")) {
   assert.equal(unit.example, models.get(unit.forms[0]));
  }
+});
+
+
+test("Spanish sound inventory uses real example words while retaining letter answers", () => {
+ const targets = writingCourses.es.units.filter(u => ["letters", "marked-vowels"].includes(u.inventorySection));
+ const examples = new Map();
+ for (const unit of targets) for (const exercise of unit.exercises) {
+  assert.ok(exercise.answerAudio?.includes(exercise.answer), exercise.id);
+  assert.notEqual(exercise.answerAudio, exercise.answer, exercise.id);
+  if (exercise.audio) assert.equal(exercise.audio, exercise.answerAudio);
+  if (exercise.choiceAudio) for (const ch of exercise.choices) {
+   assert.ok(exercise.choiceAudio[ch]?.includes(ch), exercise.id);
+   if (ch !== exercise.answer) {
+    assert.ok(!exercise.choiceAudio[ch]?.includes(exercise.answer), exercise.id);
+    assert.ok(!exercise.answerAudio?.includes(ch), exercise.id);
+   }
+  }
+  examples.set(exercise.answer, exercise.answerAudio);
+ }
+ assert.equal(examples.size, 33);
+ assert.equal(new Set(examples.values()).size, examples.size);
+ assert.equal(examples.get("h"), "hola");
+ assert.equal(examples.get("ü"), "pingüino");
 });

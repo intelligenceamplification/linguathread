@@ -13,3 +13,18 @@ export function spanishLetterAudio(form: string) {
   // teaching cue, which is shown as the audio model rather than extra speech.
   return !name ? form : key === "d" ? name : `Esta es la letra ${name}.`;
 }
+
+// Sound practice plays a word, not the alphabet name. A letter name remains
+// available to explicit alphabet-name teaching outside these drills.
+const spanishWordExamples: Readonly<Record<string, string>> = {
+ a: "pan", b: "barco", c: "casa", d: "dedo", e: "mesa", f: "flor",
+ g: "gato", h: "hola", i: "isla", j: "jamón", k: "kilo", l: "luna",
+ m: "mano", n: "nube", ñ: "niño", o: "ojo", p: "papel", q: "queso",
+ r: "rosa", s: "sol", t: "taza", u: "uva", v: "vaso", w: "wifi",
+ x: "taxi", y: "yo", z: "zapato",
+ á: "pájaro", é: "café", í: "río", ó: "canción", ú: "música", ü: "pingüino",
+};
+
+export function spanishLetterWord(form: string) {
+ return spanishWordExamples[form.normalize("NFC").toLocaleLowerCase("es")];
+}

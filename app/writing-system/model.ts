@@ -21,7 +21,7 @@ export function writingGuideRows(exercises: readonly Exercise[], language: Found
   const form = exercise.answer.normalize("NFC").trim();
   const reading = (exercise.reading || exercise.explanation).normalize("NFC").trim();
   const prefix = form + " · ";
-  const example = language === "vi" && exercise.reading && reading.startsWith(prefix) ? reading.slice(prefix.length) : "";
+  const example = (language === "vi" || language === "es") && exercise.reading && reading.startsWith(prefix) ? reading.slice(prefix.length) : "";
   const aid = example || (reading === form ? "" : reading);
   const key = JSON.stringify([form, aid]);
   if (seen.has(key)) return [];
