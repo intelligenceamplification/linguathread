@@ -1118,7 +1118,19 @@ function ProfileLanguage({ index, role, language, detail }: { index: string; rol
 
 function StackLine({ role, language, value, contextText, vocabulary = false, alternatives }: { role: string; language: string; value: string; contextText?: string; vocabulary?: boolean; alternatives?: string[] }) {
   const audioLanguage = speechLanguage(language);
-  if (alternatives && audioLanguage) return <div className="stack-line"><span>{role}<small>{language}</small></span><div className="stack-audio-alternatives">{alternatives.map(form => <div key={form}><strong lang={audioLanguage}>{form}</strong><ListenButton text={form} language={audioLanguage} vocabulary approvedOnly compact labelText={form} /></div>)}</div></div>;
+  const [selectedAlternative, setSelectedAlternative] = useState("");
+  const selectedForm = alternatives?.includes(selectedAlternative) ? selectedAlternative : alternatives?.[0];
+  if (alternatives && audioLanguage && selectedForm) return (
+    <div className="stack-line">
+      <span>{role}<small>{language}</small></span>
+      <div className="stack-audio-alternatives">
+        <div className="stack-phrase-picker" role="group" aria-label="Vietnamese phrase to hear">
+          {alternatives.map((form, i) => <span key={form}>{i > 0 && <span className="stack-phrase-divider" aria-hidden="true">/</span>}<button type="button" lang={audioLanguage} aria-pressed={form === selectedForm} onClick={() => setSelectedAlternative(form)}>{form}</button></span>)}
+        </div>
+        <ListenButton key={selectedForm} text={selectedForm} language={audioLanguage} vocabulary approvedOnly compact labelText={selectedForm} />
+      </div>
+    </div>
+  );
   return <div className="stack-line"><span>{role}<small>{language}</small></span><div><strong>{value}</strong>{audioLanguage && <ListenButton text={value} language={audioLanguage} contextText={contextText} vocabulary={vocabulary} compact />}</div></div>;
 }
 

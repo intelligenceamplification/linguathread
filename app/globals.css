@@ -882,5 +882,9 @@ button { color: inherit; }
 }
 .focus-content.review-exercise h1.exercise-title { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
 
-.stack-audio-alternatives { display: grid; gap: 0.35rem; }
-.stack-audio-alternatives > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
+.stack-line > .stack-audio-alternatives { display: flex; align-items: center; flex-wrap: wrap; gap: 0 0.7rem; }
+.stack-phrase-picker { display: inline-flex; align-items: center; flex-wrap: wrap; }
+.stack-phrase-picker > span { display: inline-flex; align-items: center; }
+.stack-phrase-picker button { min-height: 44px; padding: 0 0.16rem; color: var(--muted); font: 400 1.18rem var(--serif); white-space: nowrap; }
+.stack-phrase-picker button[aria-pressed="true"] { color: var(--text-accent-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+.stack-phrase-divider { padding: 0 0.28rem; color: var(--muted); }
