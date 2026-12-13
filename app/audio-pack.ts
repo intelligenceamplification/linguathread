@@ -206,8 +206,13 @@ export function vocabularyContextFocus(text: string, language: FoundationLanguag
   return foundationVocabularyContext(text, language)?.focus ?? text;
 }
 
+const foundationVocabularyExact: Partial<Record<FoundationLanguage, Record<string, string>>> = {
+  en: { "I am": "2de3aabf51c7d289210677d77c4ccf181e070e489ce7fde7cc994cf682e0ef40" },
+  vi: { "mình là": "c7a3783f6b6633835ec8c06720acea58022304573cc338e6f4aa2e3f3cc29d0d", "tôi là": "42b82d77593f259e24639bdd50bd3eed2caebcd2477a6a58d315a15d96a0ccb1" },
+};
+
 export function vocabularyNeedsReviewedAudio(text: string, language: FoundationLanguage) {
-  return Boolean(foundationVocabularyContext(text, language)) ||
+  return Boolean(foundationVocabularyContext(text, language) || foundationVocabularyExact[language]?.[normalizeAudioText(text)]) ||
     (language === "vi" && normalizeAudioText(text).toLowerCase() === "mình là / tôi là");
 }
 
@@ -237,6 +242,11 @@ export function approvedAudioFor(text: string, language: FoundationLanguage, con
   // Context is explicit lesson material, never an arbitrary substring match.
   const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
   const choose = (pack: ApprovedAudioPack | null) => {
+    const exactOptions = foundationVocabularyExact[language];
+    const exactKey = normalizeAudioText(text);
+    const reviewedHash = (vocabulary || language === "en") && exactOptions && Object.hasOwn(exactOptions, exactKey) ? exactOptions[exactKey] : undefined;
+    if (reviewedHash) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
+      Boolean(clip.reviewedAt) && clip.sha256 === reviewedHash) } : null, text, language);
     const requiredSentence = sentenceModel ?? (foundationModel?.preferSentence ? foundationModel : undefined);
     if (requiredSentence) return selectClip(pack ? { ...pack, clips: pack.clips.filter(clip =>
       Boolean(clip.reviewedAt) && clip.sha256 === requiredSentence.sha256) } : null, requiredSentence.text, language);

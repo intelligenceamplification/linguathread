@@ -725,7 +725,7 @@ function Lesson({ profile, onEditLanguages }: { profile: LanguageProfile; onEdit
             <ListenButton text={currentWord.word} language="es" contextText={lesson.sentence.target} vocabulary />
             <div className="language-stack compact-stack">
               <StackLine role="Meaning anchor" language="English" value={currentWord.english} contextText={lesson.sentence.anchor} vocabulary />
-              {bridgeEnabled && <StackLine role="Supporting bridge" language="Vietnamese" value={currentWord.vietnamese} contextText={lesson.sentence.bridge} vocabulary />}
+              {bridgeEnabled && <StackLine role="Supporting bridge" language="Vietnamese" value={currentWord.vietnamese} contextText={lesson.sentence.bridge} vocabulary alternatives={lesson.id === "es-u1-l1-identity-origin" && currentWord.word === "soy" ? ["mình là", "tôi là"] : undefined} />}
             </div>
             <button className="selected-stack-ribbon" onClick={onEditLanguages}><span>Your selected stack</span>{selectedLearningLanguages.join(" · ")}</button>
             <p className="stack-session-note">{stackSession.explanation}</p>
@@ -1116,8 +1116,9 @@ function ProfileLanguage({ index, role, language, detail }: { index: string; rol
   return <div className="profile-language"><span>{index}</span><div><small>{role}{detail && <em> · {detail}</em>}</small><strong>{language}</strong></div></div>;
 }
 
-function StackLine({ role, language, value, contextText, vocabulary = false }: { role: string; language: string; value: string; contextText?: string; vocabulary?: boolean }) {
+function StackLine({ role, language, value, contextText, vocabulary = false, alternatives }: { role: string; language: string; value: string; contextText?: string; vocabulary?: boolean; alternatives?: string[] }) {
   const audioLanguage = speechLanguage(language);
+  if (alternatives && audioLanguage) return <div className="stack-line"><span>{role}<small>{language}</small></span><div className="stack-audio-alternatives">{alternatives.map(form => <div key={form}><strong lang={audioLanguage}>{form}</strong><ListenButton text={form} language={audioLanguage} vocabulary approvedOnly compact labelText={form} /></div>)}</div></div>;
   return <div className="stack-line"><span>{role}<small>{language}</small></span><div><strong>{value}</strong>{audioLanguage && <ListenButton text={value} language={audioLanguage} contextText={contextText} vocabulary={vocabulary} compact />}</div></div>;
 }
 

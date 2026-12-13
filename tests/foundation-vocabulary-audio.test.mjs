@@ -36,14 +36,21 @@ test("first-lesson contextual cues select identical reviewed hashes on web and n
     assert.equal(await approvedAudioFor("mình là / tôi là", "vi", undefined, true), null);
     assert.equal((await approvedAudioFor("I", "en"))?.text, "I", "the vocabulary fix does not affect non-vocabulary audio");
     assert.equal(await approvedAudioFor("you", "en"), null, "isolated listening must not use contextual audio");
-    assert.ok(await approvedAudioFor("mình là / tôi là", "vi"), "legacy asset was not removed");
+    assert.equal(await approvedAudioFor("mình là / tôi là", "vi"), null, "the old spoken-slash file is blocked");
+    const card3 = [["I am", "en", "2de3aabf51c7d289210677d77c4ccf181e070e489ce7fde7cc994cf682e0ef40"], ["mình là", "vi", "c7a3783f6b6633835ec8c06720acea58022304573cc338e6f4aa2e3f3cc29d0d"], ["tôi là", "vi", "42b82d77593f259e24639bdd50bd3eed2caebcd2477a6a58d315a15d96a0ccb1"]];
+    for (const [cue, language, hash] of card3) {
+      const clip = await approvedAudioFor(cue, language, undefined, true);
+      assert.equal(clip?.sha256, hash);
+      assert.equal(createHash("sha256").update(read("../public" + clip.url)).digest("hex"), hash);
+    }
     globalThis.window = { __LINGUATHREAD_NATIVE_AUDIO_PACK__: { ...native, clips: [...seed.clips, ...native.clips] } };
     for (const [index, [cue, language, sentence, highlight]] of contexts.entries()) {
       const clip = await approvedAudioFor(cue, language, undefined, true);
       assertModel(clip, cue, language, sentence, highlight);
       assert.equal(clip.sha256, browser[index]);
     }
-    for (const [cue, language] of [["I am", "en"], ["yo", "es"], ["tú", "es"], ["soy", "es"]]) {
+    for (const [cue, language, hash] of card3) assert.equal((await approvedAudioFor(cue, language, undefined, true))?.sha256, hash);
+    for (const [cue, language] of [ ["yo", "es"], ["tú", "es"], ["soy", "es"]]) {
       assert.equal((await approvedAudioFor(cue, language, undefined, true))?.text, cue);
       assert.ok((await approvedAudioFor(cue, language, undefined, true))?.reviewedAt);
     }

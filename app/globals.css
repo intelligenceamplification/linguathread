@@ -881,3 +881,6 @@ button { color: inherit; }
  .topline:not(.setup-topline) > .header-actions .quiet-action[aria-current="page"] { border-bottom-color: var(--ink); color: var(--ink); }
 }
 .focus-content.review-exercise h1.exercise-title { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; overflow-wrap: anywhere; }
+
+.stack-audio-alternatives { display: grid; gap: 0.35rem; }
+.stack-audio-alternatives > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem; }
