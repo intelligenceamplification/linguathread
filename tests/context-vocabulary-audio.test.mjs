@@ -35,7 +35,11 @@ test("all fifteen explicitly mapped contextual replacements select the same revi
     assert.equal(vocabularySentenceModel("café", "vi"), undefined);
     const testAudio = await approvedAudioFor("Leía cuando sonó el teléfono.", "es");
     assert.equal(testAudio?.text, "Leía cuando sonó el teléfono.");
-    assert.equal(await approvedAudioFor("café", "es"), null);
+    // A reviewed exact Writing model is separate from the pinned vocabulary sentence.
+    const writingCafe = await approvedAudioFor("café", "es", undefined, false, true);
+    assert.equal(writingCafe?.text, "café");
+    assert.ok(writingCafe.reviewedAt);
+    assert.notEqual(writingCafe.sha256, webClips.get("café").sha256);
   } finally {
     globalThis.window = oldWindow; globalThis.fetch = oldFetch;
   }

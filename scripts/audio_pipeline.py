@@ -181,6 +181,22 @@ def accepted_local_policies(root=ROOT):
                     same[0]["approvedClipSha256"] += hashes
                 else:
                     policies.append(dict(base, **entry))
+    # Exact user-reviewed remote masters only. This never changes the seed,
+    # accepts a new backend by default, or confers approval on a future render.
+    supplement = root / "audio/approved-remote-masters.json"
+    if supplement.exists():
+        seen = set()
+        required = {"language", "voice", "backend", "recipeSha256", "normalTempo", "referenceSha256", "approvedClipSha256"}
+        for entry in read(supplement):
+            hashes = entry.get("approvedClipSha256", [])
+            if (set(entry) != required or entry["language"] not in {"es", "vi"}
+                    or entry["voice"] not in {"male", "female"} or not entry["backend"]
+                    or not 0.75 <= entry["normalTempo"] <= 1
+                    or not hashes or len(hashes) != len(set(hashes)) or set(hashes) & seen
+                    or not all(re.fullmatch(r"[0-9a-f]{64}", h) for h in [*hashes, entry["recipeSha256"], entry["referenceSha256"]])):
+                raise ValueError("Invalid exact reviewed remote audio policy.")
+            seen.update(hashes)
+            policies.append(entry)
     return policies
 
 

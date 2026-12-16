@@ -1,0 +1,197 @@
+[
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "gemini/gemini-3.8-flash-tts",
+    "normalTempo": 1,
+    "recipeSha256": "20bfccaa2b705c856069d7fa58c4996d247eb44556de4231359a5e89841598f6",
+    "referenceSha256": "94419b183b39d8650c2c1538e498edf01adb5a63787e8cd0b1de576d3814bffb",
+    "approvedClipSha256": [
+      "ae6d55289d20f49c0dbac9faf90331d376c3760131253ed9d897e16b600008af",
+      "80870ec1b0b0856b67bc9bffe2ac9f5f978515c8254bc965b68c370ab40c9c2e",
+      "945bdf12c81a07eb4bcfa6db3b797afe8634d13ac42e7dd48dfc72a743562f57",
+      "4a17c2f27a8552a4c2a54e797d146264c196e3da090bb3ead025fbf3ce2763c6"
+    ]
+  },
+  {
+    "language": "es",
+    "voice": "female",
+    "backend": "Kokoro-82M-es",
+    "normalTempo": 0.9,
+    "recipeSha256": "cf3c137e8f9b2e4ba6ba0eae2cea6e6ec60c4bc7f467705181b3f13cf49af9ea",
+    "referenceSha256": "1198702f955fd82f64fa6a096743a0d19d19a0deb20105d4e4af2958a1b07bdd",
+    "approvedClipSha256": [
+      "44f45c0fef60899de2d81b68d7c7ae30cd841d93c75ba980a939bdd8aa0df6d0",
+      "bef46f3e33c466bbb99ba7055c3d3dabef9e7b254210f20743c05b1e2e338115",
+      "80920b87964ea2eb4048eb25f8eaf252272ebe7d0178700d8d8f05278f40dcec"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "male",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 0.85,
+    "recipeSha256": "e839d9b3a1c52915c9224238b650149a05d420896a2e319efd0f1ba2250aa452",
+    "referenceSha256": "1a7cfe57282049e8015b5aaa6515cd1a4c8792b843530129f1697d8694feab13",
+    "approvedClipSha256": [
+      "857a2187492e5109e840ca5f158b2275d20690ad41f57a7fac24d8522086fb8b",
+      "891ee15f7c23a71dbadde5d1867700e3d7646f686b991ddd214d6ebaadc2b9f0"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 0.85,
+    "recipeSha256": "395f9af365760e94e5c5074b910d6fefffc67d2ac4488497be3cd5fa355ac684",
+    "referenceSha256": "fd92f78ca4d4b505e6fec5a008e46e5f236f7e2efd6b4ec5d342092260716b15",
+    "approvedClipSha256": [
+      "4c193e197008b11cf00f11215906d6f15abd24483fa06b8a8738126ce7fdc9d5"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "male",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 0.85,
+    "recipeSha256": "8d3e5c580c686dcf7dfecf38a4a1792eaf872428172b81c4468156098eacebbc",
+    "referenceSha256": "fc6781e6d0041e0499b65def63b2bb5da90319d9a764c714b50de6d3209c40cc",
+    "approvedClipSha256": [
+      "831c36585e77e289d34aba0994b1650abe54e3922a5e711f0ebd9fdbf8fc33bb"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 0.85,
+    "recipeSha256": "6fec066036821d76dc935262eb393241e2aebef53dda64eee1c5ced609a8d84e",
+    "referenceSha256": "fd92f78ca4d4b505e6fec5a008e46e5f236f7e2efd6b4ec5d342092260716b15",
+    "approvedClipSha256": [
+      "0f33aebb13b8dc380ebe27e7148d682be3a8d933e9247ff42e60b58df4ba9400",
+      "1067632adc070cdffe732b159aded3fc3e02a9d10ef7b7c48178bc941c9f20e7",
+      "04acbf13020154041fe18d5148a6fcc0f36bbdf321bcdfa1411e2a1184481df9",
+      "b701a8a2f3bd5e3dc01c1ac32f980ec244c309c89dee647868b66f49a2ffd6df",
+      "ec02f3ccc48553175d73b5f2cdff586cd7e9c8ee1b2bb5f3d2dc20a3934ed49f",
+      "f6dc5ea299c3b28e0c42f320c4968fbc5e72668fc8e6c8936caeec96e9545d18",
+      "c42ab0ffbbb1d492188823638f8120e8aaabe8d34ce7d8dedd265da1c08a5fd4",
+      "72776c1c7876fbd19221e65a6df000648f3bbc00f9f7b499a9b1bb368ec2e618",
+      "a5b1e4a1dcfe51ceb38d5b99b51b5b3a9ae496f8c13a66de3a50e19688a7293f"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 1,
+    "recipeSha256": "dda4bb04b5357d5c92c10bdb5217b255a18b08f6b9ccc19c5ace248b731d36b4",
+    "referenceSha256": "0e3119d663c50e04855ebbe23b558e31759d3f9cd45c66abbaebfc79dad8984a",
+    "approvedClipSha256": [
+      "4184df9309ff61fcb63cde123fd06e4514ac25678e8258037ee57d21459ebbbd",
+      "91c1201057765ce338df4b978069f06f2195a9c877a8d8ebaeb04bb9c3d33873",
+      "2144d1a44e6666cfe3802c22cd143c003bc4f26cd3331757734a3251c904591a",
+      "ad24484a818de556e75a1463fc18f54533f841fc6c6d63cf702b52e158453acf",
+      "ece64fc22dbffdc296f9203ae0f8bd7b19dee98d75cf810dd8df394ec532800f"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 1,
+    "recipeSha256": "22dce777c9275112ef24f0865fdc89c7f68a4ea08f2cd1f88d208c74724af822",
+    "referenceSha256": "0e3119d663c50e04855ebbe23b558e31759d3f9cd45c66abbaebfc79dad8984a",
+    "approvedClipSha256": [
+      "a28e751f2af586bf7eb6045cbe9c25fcb4215014a04d297a43de66059f5bbc52",
+      "b971789fd603db53d1efeae2a2dc72066377d7042a3716b2122942a7ff0da9b5",
+      "585ec8435018a732ea58e9fe04070833261f2453097f86dad912701eed0f73d3",
+      "51b71f233d6d27dbd5b88023e71bbc4c376cce85b98f01ecaa58c727b2d427d4",
+      "c330b4f9da38c74f67f746bd2ee0c094ac9ebe8b3d02f6635f18a774f3a321e6",
+      "934b35a7b7bd0bad918de0623a58846991424c89ffe46aaa3740ded4ca600f1f",
+      "7192c41b3ffef3f0e3b33ab44bc8960e66b6bcdfcdd1db7b4b10780b077e568d"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "male",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 0.85,
+    "recipeSha256": "f29db8f82508c15317d6810e15026a9c9b516913394bae1dcdd91c115427d0f6",
+    "referenceSha256": "1a7cfe57282049e8015b5aaa6515cd1a4c8792b843530129f1697d8694feab13",
+    "approvedClipSha256": [
+      "01b9ffab6d0f0944f8f6816b951eb15218c7f77aef5113fa837549772cab5d67",
+      "6fd739c07c025733f2018c763982b378f1840f275337dfb6258155b730d353a5",
+      "a420b7e1a69685bf5dd7ccf6131aa1ce1436e41456b80ab4f6135b8575f0fe37",
+      "ec8a927f67025115c27866c44ae9d9020b433b517e2a964fed0a8acdfdfe973c"
+    ]
+  },
+  {
+    "language": "es",
+    "voice": "female",
+    "backend": "Kokoro-82M-es",
+    "normalTempo": 0.9,
+    "recipeSha256": "0b1df211fbd83c918e2b6fd9fb084e55b38e568214ed7c2c38f358a737dfcfd4",
+    "referenceSha256": "1198702f955fd82f64fa6a096743a0d19d19a0deb20105d4e4af2958a1b07bdd",
+    "approvedClipSha256": [
+      "6a195a0cb31ae21cdc47a98c3c21c3f0c1090f4d0a1cf9b04077c188695f7df4",
+      "a3f24c393b58e326482aba4c5c4fa700ce16198dd1c19d36605a88acb3610e06",
+      "b440cb662f91db3ddf5fade376158ae250dee396a6bc51814f5beee17170b20c",
+      "07b230f032d58d11f7efa947771ac5fe2748f9481990b9fbde1400e725484646",
+      "4f2614807e136586f9f8eb45ef59115d4edc2ee0000587679ffb8718f4c203ae",
+      "f468f9c09e25530f8cca616ccc382e834ce1c8872fe0932eb6b118a1d8f0a643",
+      "bb42955deadea24c2b60bb9f14698503cf8c55b663024ccdaa54f0a44e2b9a21",
+      "366e51bf55363409be7fa46ef0fa82725df9d1eb2f3c305a95d0c987385a5821",
+      "dd04ad2bd06de035ea3766e4bd1b3f0d2eefec75fa62b15fc5880a0cca38fa75"
+    ]
+  },
+  {
+    "language": "es",
+    "voice": "female",
+    "backend": "Kokoro-82M-es",
+    "normalTempo": 0.82,
+    "recipeSha256": "1f0db446e61d98e2cfc42873519ab5ae606cd96c7a24939c42b9c30126380436",
+    "referenceSha256": "1198702f955fd82f64fa6a096743a0d19d19a0deb20105d4e4af2958a1b07bdd",
+    "approvedClipSha256": [
+      "9a7c73392edcc32b7250a048a75752311292e6745e193b20b4e80c9e219203bd"
+    ]
+  },
+  {
+    "language": "es",
+    "voice": "female",
+    "backend": "gemini/gemini-3.8-flash-tts",
+    "normalTempo": 1,
+    "recipeSha256": "b72d7e7a16c184e918293626d456ee5bb75da3325bcc2671710b795522201e12",
+    "referenceSha256": "2a38151f93f875eed9e6d4528b6344a8c871665936e48e1ca09e9d77fa0d62ba",
+    "approvedClipSha256": [
+      "15ce3a3057ea04ffd06639706b0036f63e0b5fcc60d6d37a6f78169a7d2743f9",
+      "89da7d7b3f7f464497a6e1bb72c736106727fb8be4d9827ce5c35e5f671e7bf0"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "gemini/gemini-3.8-flash-tts",
+    "normalTempo": 1,
+    "recipeSha256": "32a2b2c52ca0b8c807384523c37f6bec5f03baa982d5efb7cb57e9868657ae43",
+    "referenceSha256": "94419b183b39d8650c2c1538e498edf01adb5a63787e8cd0b1de576d3814bffb",
+    "approvedClipSha256": [
+      "4ef71fb0935868627bcfa733f83989859619632f95087bc30412550029435637",
+      "a6d70c278d1d45b8c2a04cf258f6f8a043c0d270e6a68dc710c514222268dc5f"
+    ]
+  },
+  {
+    "language": "vi",
+    "voice": "female",
+    "backend": "VieNeu-TTS-v3-Turbo",
+    "normalTempo": 1,
+    "recipeSha256": "1e3367154fa89d71a104a1c4c1a58128824a2af05535e56072f7a7df10fef643",
+    "referenceSha256": "0e3119d663c50e04855ebbe23b558e31759d3f9cd45c66abbaebfc79dad8984a",
+    "approvedClipSha256": [
+      "ff71277b89e0579dbdd81fb5204c3b2bb550fae3fa0f44ac636641652cbf9b57",
+      "366e4cd1116b3fc0db27c53c95d4f7a78257d57cf6a4912bf9ea80c8d3874229",
+      "15634e14e2d7996c7e101e6016fd7b4a140f3724f0d0cec957d4304240122820",
+      "2542e2d1837b96f5df529b228d317db52f0e05bcbd0c23e095c7053d81b2ddbf",
+      "3d8c82c3a8b5a513043345187acee751f0abe76108033612987b2b2330b0e355"
+    ]
+  }
+]
