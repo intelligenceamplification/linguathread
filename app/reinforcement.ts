@@ -1,9 +1,9 @@
 import type { LessonDefinition } from "./curriculum";
-import { edgeEvidenceKey, evidenceForObjective, isEvidenceRetired, recordEvidence, type LearnerModel, type RetrievalEdge, type ReviewItem, type SkillEvidence } from "./learning-engine";
+import { edgeEvidenceKey, evidenceForObjective, isEvidenceRetired, listeningBuildEdge, recordEvidence, type LearnerModel, type RetrievalEdge, type ReviewItem, type SkillEvidence } from "./learning-engine";
 
 export type Flashcard = {
   id: string; objectiveId: string; lesson: LessonDefinition; language: string; promptLanguage: string;
-  kind: "Expression" | "Vocabulary" | "Pattern"; prompt: string; answer: string;
+  thoughtKey?: string; kind: "Expression" | "Vocabulary" | "Pattern"; prompt: string; answer: string;
   stack: { language: string; text: string }[];
   explanation?: string; evidence?: SkillEvidence; edge: RetrievalEdge; reason: "Strengthen" | "Due" | "Explore recall";
 };
@@ -32,6 +32,7 @@ export function flashcardCatalog(course: LessonDefinition[], model: LearnerModel
         if (kind === "Pattern" && !patternTurn) continue;
         if (kind === "Expression" && patternTurn) continue;
         cards.push({ id, objectiveId: id, lesson, language, promptLanguage: "English", kind, prompt, answer, explanation, edge, evidence,
+          thoughtKey: kind === "Vocabulary" ? JSON.stringify([prompt, spanish, vietnamese]) : lesson.sentence.anchor,
           stack: ([{ language: "Spanish", text: spanish }, { language: "Vietnamese", text: vietnamese }] as Flashcard["stack"]).filter(row => active.has(row.language)),
           reason: failed(evidence) || history.some(failed) ? "Strengthen" : evidence ? "Due" : "Explore recall" });
       }
@@ -88,7 +89,7 @@ export function listeningReviewQueue(course: LessonDefinition[], model: LearnerM
     if (!completedIds.includes(lesson.id) && !history.length) continue;
     for (const language of ["Spanish", "Vietnamese"] as const) {
       if (!languages.includes(language)) continue;
-      const edge: RetrievalEdge = { fromLanguage: language, toLanguage: "English", fromModality: "audio", toModality: "meaning", retrievalType: "recognition" };
+      const edge = listeningBuildEdge(language);
       const existing = model.evidence[edgeEvidenceKey(objective(lesson), edge)];
       if (existing && (isEvidenceRetired(existing) || Date.parse(existing.nextReviewAt) > now.getTime())) continue;
       const last = existing ? Date.parse(existing.lastPracticedAt) : Math.max(0, ...history.filter(e => e.edge?.fromModality !== "audio" || e.language === language).map(e => Date.parse(e.lastPracticedAt)));
@@ -109,7 +110,9 @@ export function listeningReviewQueue(course: LessonDefinition[], model: LearnerM
       items.push({ lesson, evidence, reason: failed(evidence) ? "Needs strengthening" : "Due for recall" });
     }
   }
-  return items.sort((a, b) => Number(failed(b.evidence)) - Number(failed(a.evidence)) || a.evidence.nextReviewAt.localeCompare(b.evidence.nextReviewAt)).slice(0, 12);
+  return items.sort((a, b) => Number(failed(b.evidence)) - Number(failed(a.evidence))
+    || a.evidence.nextReviewAt.localeCompare(b.evidence.nextReviewAt)
+    || a.evidence.lastPracticedAt.localeCompare(b.evidence.lastPracticedAt));
 }
 
 export function planFlashcards(queue: Flashcard[], limit: number) {
@@ -119,4 +122,23 @@ export function planFlashcards(queue: Flashcard[], limit: number) {
     if (seen.has(key)) return false;
     seen.add(key); return true;
   }).slice(0, limit);
+}
+
+
+/** Standalone Review mixes lessons first; the daily two-card set is unchanged. */
+export function planMixedFlashcards(queue: Flashcard[], limit: number) {
+  const selected: Flashcard[] = [];
+  const answers = new Set<string>(), thoughts = new Set<string>(), lessons = new Set<string>();
+  const textKey = (text: string) => text.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+  for (const newLessonOnly of [true, false]) {
+    for (const card of queue) {
+      if (selected.length >= limit) return selected;
+      const lessonId = objective(card.lesson);
+      const answer = `${card.language}:${textKey(card.answer)}`;
+      const thought = textKey(card.thoughtKey ?? card.prompt);
+      if (answers.has(answer) || thoughts.has(thought) || (newLessonOnly && lessons.has(lessonId))) continue;
+      selected.push(card); answers.add(answer); thoughts.add(thought); lessons.add(lessonId);
+    }
+  }
+  return selected;
 }

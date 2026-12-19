@@ -290,8 +290,22 @@ export function reviewEnglishMeaning(task: ReviewTask, checked: boolean): string
   return task.meaningAnchor;
 }
 
+export function listeningBuildEdge(language: LearningLanguage): RetrievalEdge {
+  return { fromLanguage: language, toLanguage: language, fromModality: "audio", toModality: "written", retrievalType: "reconstruction" };
+}
+
+/** The tiles check reconstruction, not free production or the English meaning. */
+export function checkedReviewTask(task: ReviewTask, textFallback: boolean): ReviewTask {
+  if (task.edge.fromModality === "audio" && !textFallback) {
+    return { ...task, language: task.edge.fromLanguage, edge: listeningBuildEdge(task.edge.fromLanguage) };
+  }
+  const toEnglish = textFallback && task.edge.fromModality === "audio" && task.edge.toLanguage === task.edge.fromLanguage && task.id === "focus";
+  return { ...task, edge: { ...task.edge, ...(textFallback ? { fromModality: "written" as const } : {}),
+    ...(toEnglish ? { toLanguage: "English" as const, toModality: "meaning" as const } : {}), retrievalType: "reconstruction" } };
+}
+
 /** Focused review is specific to an attempted skill; daily reinforcement shares these records. */
-export function reviewQueue(course: LessonDefinition[], model: LearnerModel, activeLanguages: string[], now = new Date()): ReviewItem[] {
+export function reviewQueue(course: LessonDefinition[], model: LearnerModel, activeLanguages: string[], now = new Date(), allCandidates = false): ReviewItem[] {
   const active = new Set(activeLanguages.map(language => language.toLocaleLowerCase()));
   const items = course.flatMap(lesson => evidenceForObjective(model, lesson.objectiveId || lesson.id).flatMap(evidence => {
     const edge = evidence.edge;
@@ -309,9 +323,17 @@ export function reviewQueue(course: LessonDefinition[], model: LearnerModel, act
     if (!weak && !(Date.parse(evidence.nextReviewAt) <= now.getTime())) return [];
     return [{ lesson, evidence, reason: weak ? "Needs strengthening" as const : "Due for recall" as const }];
   })).sort((a, b) => Number(b.reason === "Needs strengthening") - Number(a.reason === "Needs strengthening")
-    || a.evidence.score - b.evidence.score || a.evidence.nextReviewAt.localeCompare(b.evidence.nextReviewAt));
+    || a.evidence.score - b.evidence.score || a.evidence.nextReviewAt.localeCompare(b.evidence.nextReviewAt)
+    || a.evidence.lastPracticedAt.localeCompare(b.evidence.lastPracticedAt));
+  if (allCandidates) return items;
   const seen = new Set<string>();
   return items.filter(item => { const id = item.lesson.objectiveId || item.lesson.id; if (seen.has(id)) return false; seen.add(id); return true; }).slice(0, 12);
+}
+
+function languageSentenceForReview(lesson: LessonDefinition, language: LearningLanguage) {
+  if (language === "Vietnamese") return lesson.sentence.bridge;
+  if (language === "English") return lesson.sentence.anchor;
+  return lesson.sentence.target;
 }
 
 /** Use authored answers only; never invent translations or conflate evidence edges. */
@@ -322,7 +344,10 @@ export function reviewTasks(item: ReviewItem, activeLanguages: string[]): Review
   const authored = lesson.reviewExercises?.find(exercise => exercise.language === language && edgeEvidenceKey("", exercise.edge) === edgeEvidenceKey("", edge));
   if (authored) return [{ id: authored.id, prompt: authored.prompt, answer: authored.answer, accepted: authored.accepted, hint: authored.hint, language, edge }];
   let focus: ReviewTask;
-  if (edge.retrievalType === "transfer") {
+  if (edge.fromModality === "audio" && edge.toModality === "written" && edge.fromLanguage === edge.toLanguage) {
+    const phrase = languageSentenceForReview(lesson, edge.fromLanguage);
+    focus = { id: "focus", prompt: phrase, answer: lesson.sentence.anchor, accepted: [lesson.sentence.anchor], language, edge, meaningAnchor: lesson.sentence.anchor };
+  } else if (edge.retrievalType === "transfer") {
     const answer = edge.toLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target;
     focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer, accepted: [answer], language, edge, meaningAnchor: ["Spanish", "Vietnamese"].includes(edge.toLanguage) ? lesson.sentence.anchor : undefined };
   } else if (edge.retrievalType === "reconstruction") {
