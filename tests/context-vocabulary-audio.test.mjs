@@ -190,3 +190,13 @@ test("English uses reviewed native or web audio, never unreviewed clips or devic
     assert.ok((await approvedAudioFor(reviewed.text, "en"))?.reviewedAt);
   } finally { globalThis.window = original; globalThis.fetch = originalFetch; }
 });
+
+test("authored cue can highlight the same consecutive words across a comma, not a sentence boundary", () => {
+  assert.deepEqual(audioContextParts("Estoy de acuerdo, pero también depende.", "estoy de acuerdo pero"), [
+    { text: "Estoy de acuerdo, pero", highlight: true },
+    { text: " también depende.", highlight: false },
+  ]);
+  assert.equal(audioContextParts("Estoy de acuerdo. Pero también depende.", "estoy de acuerdo pero").some(part => part.highlight), false);
+  assert.equal(audioContextParts("Estoy de acuerdo, aunque también depende.", "estoy de acuerdo pero").some(part => part.highlight), false);
+  assert.equal(audioContextParts("Tôi đồng ý, nhưng điều đó cũng còn tùy.", "tôi đồng ý nhưng", false).some(part => part.highlight), false);
+});

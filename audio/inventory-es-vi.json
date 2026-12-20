@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T15:06:50.180Z",
+  "generatedAt": "2026-12-20T22:59:31.724Z",
   "sourceLessonCount": 288,
   "publishedRevision": 8,
   "publishedCurriculumSha256": "290f5e5ab347933752cf3f88d0c8041e405803685077905a7709b6a1ecf9d506",
@@ -23,9 +23,9 @@
     "app/lesson-tools.ts": "4aff051d9636091847d22e776bc26916a46a14f969e01c199d66eee3b305b758",
     "app/instructional-audio-models.ts": "600ac9661bf127319e91d6f73868014bffba3ec67c37851ed4fbca81a4cb9f30",
     "app/page.tsx": "5daccc9fbfcf838baa994d7f8f33ec6fc5705140e64d2b7752ac79a837579ab6",
-    "app/review-section.tsx": "57f67be19ab07aeef52b05fb41fb724fc6d66349789a897ef4ec93c5cfb4547b",
+    "app/review-section.tsx": "484bdeb892ab30029302052bcf66af2c04d16c28b7a83efea6962773c32e8676",
     "app/flashcard-round.tsx": "2506964bf36ae244a7cda92f0420ba419780872be89e2e5448838928dd1f0f36",
-    "app/reinforcement.ts": "01825615b5b022f9bf2deccf59dd2a4efb0e0684ccb40b63998c0e9b1735f9d6",
+    "app/reinforcement.ts": "1634eb7061b48f977b4b0f39796afd223d3fe8b12b91a38162d2ff1e90cf810e",
     "app/daily-lesson.tsx": "1fe7509ef7d9e8ecce6056b4bbfc2be63a40d90d9c20bc7d072befa4d8b329ec",
     "app/sentence-anatomy.tsx": "1995a4f61e9dbdde1cc404c036c7665428fc5ba1f3197bb7be7b08bed87c58ac",
     "app/universal-xray.tsx": "9616da8d9624d9e46ea3462ec009371a6dba474d28946d145bbef06d0fcbbefd",

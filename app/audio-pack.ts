@@ -97,12 +97,15 @@ export function normalizeAudioText(text: string) {
 
 // A sampled batch supports an explicitly labelled sentence model only when it
 // actually contains the requested phrase, not an unrelated lesson sentence.
-export function audioContextParts(text: string, phrase: string) {
+export function audioContextParts(text: string, phrase: string, allowCuePunctuation = true) {
   const context = normalizeAudioText(text);
   const wanted = normalizeAudioText(phrase);
   if (!wanted || !/[\p{L}\p{N}]/u.test(wanted)) return [];
+  // Daily vocabulary cues may omit internal punctuation in their own lesson sentence.
+  // Preserve word boundaries and every word; sentence-ending punctuation is not optional.
   const escaped = wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const matches = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
+  const pattern = allowCuePunctuation ? escaped.replace(/(?<=[\p{L}\p{M}\p{N}'”’"]) (?=[\p{L}\p{M}\p{N}])/gu, "[,;:]? ") : escaped;
+  const matches = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${pattern}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
   const parts: { text: string; highlight: boolean }[] = [];
   let offset = 0;
   for (const match of context.matchAll(matches)) {
@@ -115,7 +118,7 @@ export function audioContextParts(text: string, phrase: string) {
 }
 
 function containsWholePhrase(text: string, phrase: string) {
-  return audioContextParts(text, phrase).some(part => part.highlight);
+  return audioContextParts(text, phrase, false).some(part => part.highlight);
 }
 
 const approvedSpanishVocabularyContexts: Readonly<Record<string, { text: string; sha256: string }>> = {
@@ -240,7 +243,10 @@ export function approvedAudioFor(text: string, language: FoundationLanguage, con
   const foundationModel = vocabulary ? foundationVocabularyContext(text, language) : undefined;
   const reviewedOnly = vocabulary && vocabularyNeedsReviewedAudio(text, language);
   // Context is explicit lesson material, never an arbitrary substring match.
-  const allowSampledContext = Boolean(contextText && containsWholePhrase(contextText, text));
+  const allowSampledContext = Boolean(contextText && (
+    containsWholePhrase(contextText, text) ||
+    (vocabulary && !requireReviewed && audioContextParts(contextText, text).some(part => part.highlight))
+  ));
   const choose = (source: ApprovedAudioPack | null) => {
     const pack = requireReviewed && source ? { ...source, clips: source.clips.filter(clip => Boolean(clip.reviewedAt)) } : source;
     const exactOptions = foundationVocabularyExact[language];
