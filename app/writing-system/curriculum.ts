@@ -73,7 +73,7 @@ function makeCourse(language: FoundationLanguage): Course {
      { id: `${skill}:form-sound-retrieval`, skill, direction: "form-sound", kind: "audio-choice", prompt: toneModel ? "Recall the vowel and tone, then find them in a word." : spanishWordModel ? "Recall its example word, then find it among the recordings." : "Retrieve the sound from the form, then confirm it among the audio choices.", cue: item.form, answer: item.form, choices: [...choices].reverse(), choiceAudio: Object.fromEntries(group.items.map(candidate => [candidate.form, candidate.audio || candidate.form])), explanation, reading: item.reading || item.label },
      { id: `${skill}:input`, skill, direction: "input", kind: "input", prompt: `Enter ${item.label} exactly.`, answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
      { id: `${skill}:input-retrieval`, skill, direction: "input", kind: "input", prompt: `Reconstruct the form read ${item.reading || item.label}.`, answer: item.form.replace(/^-/, ""), accepted: item.form.startsWith("-") ? [item.form] : undefined, explanation, reading: item.reading || item.label },
-    ].map(exercise => ({ ...exercise, ...((language === "es" || language === "vi") && item.audio ? { answerAudio: item.audio } : {}) })) as Exercise[];
+    ].map(exercise => ({ ...exercise, ...((language === "en" || language === "es" || language === "vi") && item.audio ? { answerAudio: item.audio } : {}) })) as Exercise[];
    });
    add(`inventory-${group.id}-${at}`, `${group.title} · ${slice.map(item => item.form).join("  ")}`, group.track, "forms", group.description, exercises, "", "", undefined, group.id);
   }

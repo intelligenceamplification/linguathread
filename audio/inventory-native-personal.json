@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:59:31.724Z",
+  "generatedAt": "2026-12-23T01:02:15.787Z",
   "sourceLessonCount": 288,
   "publishedRevision": 8,
   "publishedCurriculumSha256": "290f5e5ab347933752cf3f88d0c8041e405803685077905a7709b6a1ecf9d506",
@@ -7,9 +7,9 @@
     "app/curriculum.ts": "cf4a8efb9899ee26acbec8b1a780c8f3487b2592922a8fb956a8e05da76e37dd",
     "app/interactive-sentence.ts": "c831dd63f9a32702065937ccc7e9765db7e718c45d9854b8b0abc7f967858fe6",
     "app/answer-assessment.ts": "728f9aa4948cab93657136f6259fe5e0b008affa2b72df357a6e1e1c59de33fb",
-    "app/lesson-audio-corrections.ts": "d9ad6701f67a1a57ba9bc015fb5f8a95f97f1a5c4449958e9823379e5ecae3a2",
+    "app/lesson-audio-corrections.ts": "b5a661a29e14de791f87a5ca7d910b16def30e458aade16cda67f4fa5dc0a0b6",
     "app/writing-system/model.ts": "fe32f21033f844983546dbf1bc634c5a6867967dd6e32d544fccc6c7e4270534",
-    "app/writing-system/curriculum.ts": "b8c2870e463ee09a71752f08eae031ac138298e2d91918ba659d89277a630af8",
+    "app/writing-system/curriculum.ts": "915aa1f47d105a2437f7bbbbcb6690c89e0261d52388a3722cce29d7f92f928c",
     "app/script-course-engine.ts": "63056842d9a7d2c9394af4a775742910069198bb0018ce7f5ba19a178c6d6332",
     "app/script-courses.ts": "6b430d00bba9223af284613ddb108b84bb2ed5bd0966aa559a3666fd158b04a5",
     "app/script-literacy.ts": "233b5bb2e7e576daa235720a9893c3e6af93485edefa82b2fc039f0a1dd07fc4",
@@ -17,10 +17,10 @@
     "app/writing-system/vietnamese-tone-words.ts": "0b69917353e1b450ef39b8924e2af128ad205374f5aca3b58f156acd598c8780",
     "app/writing-system/reading.ts": "30bc51680112dd2fab2754db861eeaccc8c6932b5fd8609cae01f3588e58d58c",
     "app/writing-system/families.ts": "268e60ba13ebe14713447617c55648d31377c3be2de23cd6acc8cf274279cb7d",
-    "app/writing-system/inventories.ts": "dac4b62fcf13e82724d8f73a8f68eea4f5beee45b56bc56534ab95315a2a7e0c",
+    "app/writing-system/inventories.ts": "b24b1df69c6cd9f65e833d1534672d5e9806a3e000227542142174b4e54bb431",
     "app/writing-system/audio-models.ts": "236d9b2c45c5e22f4b5d9ce58822003c676537b508671e57d3e748e5c8766bf4",
     "app/multilingual-foundation.ts": "2cbb15e00bae675ba3ebf24e31aa0c4d7fbc393f058836fe28a6bbe519fdaf1e",
-    "app/lesson-tools.ts": "4aff051d9636091847d22e776bc26916a46a14f969e01c199d66eee3b305b758",
+    "app/lesson-tools.ts": "5e0fdff06363f67bd762aaf227696b03fda24be977a47f286c9e092f6b19f139",
     "app/instructional-audio-models.ts": "600ac9661bf127319e91d6f73868014bffba3ec67c37851ed4fbca81a4cb9f30",
     "app/page.tsx": "5daccc9fbfcf838baa994d7f8f33ec6fc5705140e64d2b7752ac79a837579ab6",
     "app/review-section.tsx": "484bdeb892ab30029302052bcf66af2c04d16c28b7a83efea6962773c32e8676",
@@ -432,7 +432,8 @@
       "language": "es",
       "text": "seis meses",
       "sources": [
-        "a2-u17-1-a-growing-ability-lesson:vocabulary"
+        "a2-u17-1-a-growing-ability-lesson:vocabulary",
+        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -440,7 +441,8 @@
       "language": "vi",
       "text": "được sáu tháng",
       "sources": [
-        "a2-u17-1-a-growing-ability-lesson:vocabulary"
+        "a2-u17-1-a-growing-ability-lesson:vocabulary",
+        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -465,22 +467,6 @@
       "text": "tiếng Tây Ban Nha",
       "sources": [
         "a2-u17-1-a-growing-ability-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00740",
-      "language": "vi",
-      "text": "Tôi đã được sáu tháng",
-      "sources": [
-        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00739",
-      "language": "es",
-      "text": "Llevo seis meses",
-      "sources": [
-        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -527,6 +513,7 @@
       "text": "la idea",
       "sources": [
         "a2-u17-2-knowing-how-lesson:vocabulary",
+        "a2-u17-2-knowing-how-lesson:daily-phrase",
         "b2-u43-1-holding-the-floor-lesson:vocabulary"
       ]
     },
@@ -535,7 +522,8 @@
       "language": "vi",
       "text": "ý tưởng",
       "sources": [
-        "a2-u17-2-knowing-how-lesson:vocabulary"
+        "a2-u17-2-knowing-how-lesson:vocabulary",
+        "a2-u17-2-knowing-how-lesson:daily-phrase"
       ]
     },
     {
@@ -552,22 +540,6 @@
       "text": "rõ ràng",
       "sources": [
         "a2-u17-2-knowing-how-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00750",
-      "language": "vi",
-      "text": "Bây giờ tôi đã biết giải thích",
-      "sources": [
-        "a2-u17-2-knowing-how-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00749",
-      "language": "es",
-      "text": "Ya sé explicar",
-      "sources": [
-        "a2-u17-2-knowing-how-lesson:daily-phrase"
       ]
     },
     {
@@ -632,22 +604,6 @@
       "text": "lỗi của mình",
       "sources": [
         "a2-u17-3-learning-through-error-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00761",
-      "language": "vi",
-      "text": "Tôi học được nhiều khi",
-      "sources": [
-        "a2-u17-3-learning-through-error-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00760",
-      "language": "es",
-      "text": "Aprendí mucho al",
-      "sources": [
-        "a2-u17-3-learning-through-error-lesson:daily-phrase"
       ]
     },
     {
@@ -741,22 +697,6 @@
       ]
     },
     {
-      "id": "vi-00773",
-      "language": "vi",
-      "text": "Tôi luyện tập mỗi ngày để",
-      "sources": [
-        "a2-u17-4-a-learning-intention-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00772",
-      "language": "es",
-      "text": "Practico cada día para que",
-      "sources": [
-        "a2-u17-4-a-learning-intention-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00774",
       "language": "es",
       "text": "Siento haberte hablado de esa manera.",
@@ -834,22 +774,6 @@
       "sources": [
         "a2-u18-1-acknowledging-harm-lesson:vocabulary",
         "a2-u18-4-restoring-connection-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00785",
-      "language": "vi",
-      "text": "Tôi xin lỗi vì đã nói với bạn",
-      "sources": [
-        "a2-u18-1-acknowledging-harm-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00784",
-      "language": "es",
-      "text": "Siento haberte hablado",
-      "sources": [
-        "a2-u18-1-acknowledging-harm-lesson:daily-phrase"
       ]
     },
     {
@@ -939,22 +863,6 @@
       ]
     },
     {
-      "id": "vi-00797",
-      "language": "vi",
-      "text": "Tôi không muốn khiến bạn cảm thấy",
-      "sources": [
-        "a2-u18-2-clarifying-intention-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00796",
-      "language": "es",
-      "text": "No quería hacerte sentir",
-      "sources": [
-        "a2-u18-2-clarifying-intention-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00798",
       "language": "es",
       "text": "Necesito que me escuches antes de responder.",
@@ -1040,22 +948,6 @@
       "text": "trả lời",
       "sources": [
         "a2-u18-3-making-space-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00809",
-      "language": "vi",
-      "text": "Tôi cần bạn lắng nghe",
-      "sources": [
-        "a2-u18-3-making-space-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00808",
-      "language": "es",
-      "text": "Necesito que me escuches",
-      "sources": [
-        "a2-u18-3-making-space-lesson:daily-phrase"
       ]
     },
     {
@@ -1151,22 +1043,6 @@
       "sources": [
         "a2-u18-4-restoring-connection-lesson:vocabulary"
       ]
-    },
-    {
-      "id": "vi-00821",
-      "language": "vi",
-      "text": "Chúng ta có thể thử",
-      "sources": [
-        "a2-u18-4-restoring-connection-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00820",
-      "language": "es",
-      "text": "Podemos intentarlo",
-      "sources": [
-        "a2-u18-4-restoring-connection-lesson:daily-phrase"
-      ]
     }
   ],
   "scope": {
@@ -1190,6 +1066,6 @@
     "includeWritingFoundations": false,
     "unitCount": 2
   },
-  "fullInventorySha256": "59e959748c0fbf78aeb98bd8829d1708ff1201b77bf1b822b7272687375ec62c",
+  "fullInventorySha256": "da14ac82877fe8bba937e7d7991a988fd892d462ba912ec805eade4eb4b87b12",
   "scopePolicySha256": "0b857c26fef58e112a7d1cc2e7d7d4e64692d4d9c9e70170f3bed0b6ad2d6acf"
 }

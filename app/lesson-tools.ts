@@ -236,9 +236,31 @@ function authoredXRayEntry(lesson: LessonForTools, language: string, form: strin
   return units?.[normalizeVietnamese(form)] ?? (language === "Vietnamese" ? undefined : units?.[normalizeSpanish(form)]);
 }
 
-function phraseFor(lesson: LessonForTools, language: TranslationLanguage) {
-  const words = lesson.vocabulary.slice(0, 2).map((word) => languageValue(word, language));
-  return words.join(" ");
+// Select one aligned, authored unit for the whole language stack. Never
+// concatenate unrelated vocabulary entries into an invented translation.
+function dailyPhrase(lesson: LessonForTools): { values: Record<string, string>; scope: "phrase" | "sentence" } {
+  const languages = ["English", "Spanish", "Vietnamese"] as const;
+  const tokens = (value: string) => xrayWordMatches(value.normalize("NFC").toLocaleLowerCase()).map(match => match[0]);
+  const inSentence = (value: string, language: TranslationLanguage) => {
+    if (!value.trim() || /[\/／;]/.test(value)) return false;
+    const cue = tokens(value);
+    const sentence = tokens(languageSentence(lesson, language));
+    return cue.length > 0 && sentence.some((_, start) => cue.every((word, i) => sentence[start + i] === word));
+  };
+  const aligned = (values: Record<string, string>) => languages.every(language => inSentence(values[language], language));
+  const joined = Object.fromEntries(languages.map(language => [language, lesson.vocabulary.slice(0, 2).map(word => languageValue(word, language)).join(" ")]));
+  if (lesson.id !== "b1-u26-3-another-perspective-lesson" && aligned(joined) && languages.every(language => {
+    const sentence = languageSentence(lesson, language).normalize("NFC").toLocaleLowerCase();
+    const cue = joined[language].normalize("NFC").toLocaleLowerCase();
+    // A simple internal comma or colon can separate consecutive authored words,
+    // but do not join across sentence boundaries or change punctuation semantics.
+    return sentence.includes(cue) || sentence.replace(/[,;:] (?=[\p{L}\p{N}])/gu, " ").includes(cue);
+  })) return { values: joined, scope: "phrase" };
+  for (const item of lesson.vocabulary) {
+    const values = Object.fromEntries(languages.map(language => [language, languageValue(item, language)]));
+    if (aligned(values) && languages.filter(language => tokens(values[language]).length > 1).length >= 2) return { values, scope: "phrase" };
+  }
+  return { values: Object.fromEntries(languages.map(language => [language, languageSentence(lesson, language)])), scope: "sentence" };
 }
 
 export const xrayWordMatches = (value: string) => Array.from(value.matchAll(/[\p{L}\p{N}]+(?:[’'][\p{L}\p{N}]+)*/gu));
@@ -693,9 +715,10 @@ export function createReverseRecallExercises(lesson: LessonForTools, includeViet
 }
 
 function exercise(lesson: LessonForTools, id: string, phase: TranslationExercise["phase"], scope: TranslationScope, from: TranslationLanguage, to: TranslationLanguage, note: string): TranslationExercise {
-  const source = scope === "word" ? languageValue(lesson.vocabulary[0], from) : scope === "phrase" ? phraseFor(lesson, from) : languageSentence(lesson, from);
-  const answer = scope === "word" ? languageValue(lesson.vocabulary[0], to) : scope === "phrase" ? phraseFor(lesson, to) : languageSentence(lesson, to);
-  return { id, lessonId: lesson.id, phase, scope, from, to, prompt: source, answer, accepted: [answer], note };
+  const variation = scope === "phrase" ? dailyPhrase(lesson) : undefined;
+  const source = scope === "word" ? languageValue(lesson.vocabulary[0], from) : variation?.values[from] ?? languageSentence(lesson, from);
+  const answer = scope === "word" ? languageValue(lesson.vocabulary[0], to) : variation?.values[to] ?? languageSentence(lesson, to);
+  return { id, lessonId: lesson.id, phase, scope: variation?.scope ?? scope, from, to, prompt: source, answer, accepted: [answer], note: variation?.scope === "sentence" ? "Recover the same authored thought in a different direction." : note };
 }
 
 export function createDailyLessonPlan(course: LessonForTools[], current: LessonForTools, dueIds: string[], completedIds: string[], day = new Date().getDate()): DailyLessonPlan {

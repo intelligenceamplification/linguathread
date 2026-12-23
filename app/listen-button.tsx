@@ -30,7 +30,7 @@ const noServerSpeechSupport = () => false;
 const nativeAudioVersion = () => (window as Window & { __LINGUATHREAD_NATIVE_AUDIO_VERSION__?: number }).__LINGUATHREAD_NATIVE_AUDIO_VERSION__ ?? 0;
 
 export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false, labelText, reviewedOnly = false, studySpeed, onStudySpeedChange }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean; labelText?: string; reviewedOnly?: boolean; studySpeed?: "normal" | "slow"; onStudySpeedChange?: (speed: "normal" | "slow") => void }) {
- const text = requiresNativeApprovedAudio(language) ? instructionalAudioText(requestedText, language) : requestedText;
+ const text = requiresNativeApprovedAudio(language) && !reviewedOnly ? instructionalAudioText(requestedText, language) : requestedText;
  const sentenceModel = vocabulary ? vocabularySentenceModel(requestedText, language) : undefined;
  const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${reviewedOnly}\u0000${sentenceModel || contextText || ""}`;
  const [contextModel, setContextModel] = useState<{ key: string; text: string } | null>(null);

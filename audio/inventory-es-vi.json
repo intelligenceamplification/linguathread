@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:59:31.724Z",
+  "generatedAt": "2026-12-23T01:02:15.787Z",
   "sourceLessonCount": 288,
   "publishedRevision": 8,
   "publishedCurriculumSha256": "290f5e5ab347933752cf3f88d0c8041e405803685077905a7709b6a1ecf9d506",
@@ -7,9 +7,9 @@
     "app/curriculum.ts": "cf4a8efb9899ee26acbec8b1a780c8f3487b2592922a8fb956a8e05da76e37dd",
     "app/interactive-sentence.ts": "c831dd63f9a32702065937ccc7e9765db7e718c45d9854b8b0abc7f967858fe6",
     "app/answer-assessment.ts": "728f9aa4948cab93657136f6259fe5e0b008affa2b72df357a6e1e1c59de33fb",
-    "app/lesson-audio-corrections.ts": "d9ad6701f67a1a57ba9bc015fb5f8a95f97f1a5c4449958e9823379e5ecae3a2",
+    "app/lesson-audio-corrections.ts": "b5a661a29e14de791f87a5ca7d910b16def30e458aade16cda67f4fa5dc0a0b6",
     "app/writing-system/model.ts": "fe32f21033f844983546dbf1bc634c5a6867967dd6e32d544fccc6c7e4270534",
-    "app/writing-system/curriculum.ts": "b8c2870e463ee09a71752f08eae031ac138298e2d91918ba659d89277a630af8",
+    "app/writing-system/curriculum.ts": "915aa1f47d105a2437f7bbbbcb6690c89e0261d52388a3722cce29d7f92f928c",
     "app/script-course-engine.ts": "63056842d9a7d2c9394af4a775742910069198bb0018ce7f5ba19a178c6d6332",
     "app/script-courses.ts": "6b430d00bba9223af284613ddb108b84bb2ed5bd0966aa559a3666fd158b04a5",
     "app/script-literacy.ts": "233b5bb2e7e576daa235720a9893c3e6af93485edefa82b2fc039f0a1dd07fc4",
@@ -17,10 +17,10 @@
     "app/writing-system/vietnamese-tone-words.ts": "0b69917353e1b450ef39b8924e2af128ad205374f5aca3b58f156acd598c8780",
     "app/writing-system/reading.ts": "30bc51680112dd2fab2754db861eeaccc8c6932b5fd8609cae01f3588e58d58c",
     "app/writing-system/families.ts": "268e60ba13ebe14713447617c55648d31377c3be2de23cd6acc8cf274279cb7d",
-    "app/writing-system/inventories.ts": "dac4b62fcf13e82724d8f73a8f68eea4f5beee45b56bc56534ab95315a2a7e0c",
+    "app/writing-system/inventories.ts": "b24b1df69c6cd9f65e833d1534672d5e9806a3e000227542142174b4e54bb431",
     "app/writing-system/audio-models.ts": "236d9b2c45c5e22f4b5d9ce58822003c676537b508671e57d3e748e5c8766bf4",
     "app/multilingual-foundation.ts": "2cbb15e00bae675ba3ebf24e31aa0c4d7fbc393f058836fe28a6bbe519fdaf1e",
-    "app/lesson-tools.ts": "4aff051d9636091847d22e776bc26916a46a14f969e01c199d66eee3b305b758",
+    "app/lesson-tools.ts": "5e0fdff06363f67bd762aaf227696b03fda24be977a47f286c9e092f6b19f139",
     "app/instructional-audio-models.ts": "600ac9661bf127319e91d6f73868014bffba3ec67c37851ed4fbca81a4cb9f30",
     "app/page.tsx": "5daccc9fbfcf838baa994d7f8f33ec6fc5705140e64d2b7752ac79a837579ab6",
     "app/review-section.tsx": "484bdeb892ab30029302052bcf66af2c04d16c28b7a83efea6962773c32e8676",
@@ -339,7 +339,8 @@
       "text": "Mình đến từ Indiana.",
       "sources": [
         "es-u1-l1-identity-origin:sentence",
-        "es-u1-l1-identity-origin:bridge-mastery"
+        "es-u1-l1-identity-origin:bridge-mastery",
+        "es-u1-l1-identity-origin:daily-phrase"
       ]
     },
     {
@@ -504,27 +505,12 @@
       ]
     },
     {
-      "id": "vi-00014",
-      "language": "vi",
-      "text": "mình / tôi bạn",
-      "sources": [
-        "es-u1-l1-identity-origin:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00013",
-      "language": "es",
-      "text": "yo tú",
-      "sources": [
-        "es-u1-l1-identity-origin:daily-phrase"
-      ]
-    },
-    {
       "id": "vi-00016",
       "language": "vi",
       "text": "Mình tên là Desmond. Rất vui được gặp bạn.",
       "sources": [
-        "es-u1-l2-names:sentence"
+        "es-u1-l2-names:sentence",
+        "es-u1-l2-names:daily-phrase"
       ]
     },
     {
@@ -618,22 +604,6 @@
       "text": "hân hạnh",
       "sources": [
         "es-u1-l2-names:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00029",
-      "language": "vi",
-      "text": "mình / tôi gọi",
-      "sources": [
-        "es-u1-l2-names:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00028",
-      "language": "es",
-      "text": "me llamo",
-      "sources": [
-        "es-u1-l2-names:daily-phrase"
       ]
     },
     {
@@ -774,7 +744,8 @@
       "language": "es",
       "text": "por favor",
       "sources": [
-        "es-u1-l3-needs:vocabulary"
+        "es-u1-l3-needs:vocabulary",
+        "es-u1-l3-needs:daily-phrase"
       ]
     },
     {
@@ -782,7 +753,8 @@
       "language": "vi",
       "text": "làm ơn",
       "sources": [
-        "es-u1-l3-needs:vocabulary"
+        "es-u1-l3-needs:vocabulary",
+        "es-u1-l3-needs:daily-phrase"
       ]
     },
     {
@@ -802,22 +774,6 @@
       ]
     },
     {
-      "id": "vi-00043",
-      "language": "vi",
-      "text": "tôi muốn nước",
-      "sources": [
-        "es-u1-l3-needs:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00042",
-      "language": "es",
-      "text": "quiero agua",
-      "sources": [
-        "es-u1-l3-needs:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00044",
       "language": "es",
       "text": "Estoy aquí. ¿Dónde está el baño?",
@@ -831,7 +787,8 @@
       "language": "vi",
       "text": "Tôi ở đây. Nhà vệ sinh ở đâu?",
       "sources": [
-        "es-u1-l4-location:sentence"
+        "es-u1-l4-location:sentence",
+        "es-u1-l4-location:daily-phrase"
       ]
     },
     {
@@ -944,22 +901,6 @@
       ]
     },
     {
-      "id": "vi-00060",
-      "language": "vi",
-      "text": "tôi đang / tôi ở ở đây",
-      "sources": [
-        "es-u1-l4-location:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00059",
-      "language": "es",
-      "text": "estoy aquí",
-      "sources": [
-        "es-u1-l4-location:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00061",
       "language": "es",
       "text": "Hoy trabajo. Después descanso en casa.",
@@ -1049,7 +990,9 @@
       "text": "descanso",
       "sources": [
         "es-u2-l1-routines:vocabulary",
-        "a1-u12-l2-day:vocabulary"
+        "es-u2-l1-routines:daily-phrase",
+        "a1-u12-l2-day:vocabulary",
+        "a1-u12-l2-day:daily-phrase"
       ]
     },
     {
@@ -1058,7 +1001,9 @@
       "text": "tôi nghỉ ngơi",
       "sources": [
         "es-u2-l1-routines:vocabulary",
-        "a1-u12-l2-day:vocabulary"
+        "es-u2-l1-routines:daily-phrase",
+        "a1-u12-l2-day:vocabulary",
+        "a1-u12-l2-day:daily-phrase"
       ]
     },
     {
@@ -1161,22 +1106,6 @@
         "vi:word:nhà:write-2:answer",
         "vi:word:nhà:heard-input:exercise-audio",
         "vi:word:nhà:heard-input:answer"
-      ]
-    },
-    {
-      "id": "vi-00077",
-      "language": "vi",
-      "text": "hôm nay tôi làm việc",
-      "sources": [
-        "es-u2-l1-routines:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00076",
-      "language": "es",
-      "text": "hoy trabajo",
-      "sources": [
-        "es-u2-l1-routines:daily-phrase"
       ]
     },
     {
@@ -1437,6 +1366,7 @@
         "a1-u7-l4-boundaries:vocabulary",
         "a1-u7-l4-boundaries:daily-phrase",
         "a1-u8-l3-care:vocabulary",
+        "a1-u8-l3-care:daily-phrase",
         "a1-u11-l4-ability:vocabulary"
       ]
     },
@@ -1449,23 +1379,8 @@
         "a1-u7-l4-boundaries:vocabulary",
         "a1-u7-l4-boundaries:daily-phrase",
         "a1-u8-l3-care:vocabulary",
+        "a1-u8-l3-care:daily-phrase",
         "a1-u11-l4-ability:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00109",
-      "language": "vi",
-      "text": "tôi cảm thấy bình tĩnh",
-      "sources": [
-        "es-u2-l3-feelings:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00108",
-      "language": "es",
-      "text": "me siento tranquilo",
-      "sources": [
-        "es-u2-l3-feelings:daily-phrase"
       ]
     },
     {
@@ -1482,7 +1397,8 @@
       "language": "vi",
       "text": "Bạn thế nào? Mình rất vui được gặp bạn.",
       "sources": [
-        "es-u2-l4-connection:sentence"
+        "es-u2-l4-connection:sentence",
+        "es-u2-l4-connection:daily-phrase"
       ]
     },
     {
@@ -1598,22 +1514,6 @@
       ]
     },
     {
-      "id": "vi-00126",
-      "language": "vi",
-      "text": "thế nào bạn đang / bạn thế nào",
-      "sources": [
-        "es-u2-l4-connection:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00125",
-      "language": "es",
-      "text": "cómo estás",
-      "sources": [
-        "es-u2-l4-connection:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00127",
       "language": "es",
       "text": "Mi familia vive cerca.",
@@ -1630,7 +1530,8 @@
       "text": "Gia đình tôi sống gần đây.",
       "sources": [
         "es-u3-l1-family:sentence",
-        "es-u3-l1-family:bridge-mastery"
+        "es-u3-l1-family:bridge-mastery",
+        "es-u3-l1-family:daily-phrase"
       ]
     },
     {
@@ -1701,22 +1602,6 @@
       ]
     },
     {
-      "id": "vi-00138",
-      "language": "vi",
-      "text": "của tôi gia đình",
-      "sources": [
-        "es-u3-l1-family:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00137",
-      "language": "es",
-      "text": "mi familia",
-      "sources": [
-        "es-u3-l1-family:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00139",
       "language": "es",
       "text": "Es una persona muy amable.",
@@ -1733,7 +1618,8 @@
       "text": "Đó là một người rất tử tế.",
       "sources": [
         "es-u3-l2-description:sentence",
-        "es-u3-l2-description:bridge-mastery"
+        "es-u3-l2-description:bridge-mastery",
+        "es-u3-l2-description:daily-phrase"
       ]
     },
     {
@@ -1825,22 +1711,6 @@
       ]
     },
     {
-      "id": "vi-00150",
-      "language": "vi",
-      "text": "tử tế kiên nhẫn",
-      "sources": [
-        "es-u3-l2-description:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00149",
-      "language": "es",
-      "text": "amable paciente",
-      "sources": [
-        "es-u3-l2-description:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00151",
       "language": "es",
       "text": "Hay una mesa junto a la ventana.",
@@ -1857,7 +1727,8 @@
       "text": "Có một cái bàn bên cạnh cửa sổ.",
       "sources": [
         "es-u3-l3-home:sentence",
-        "es-u3-l3-home:bridge-mastery"
+        "es-u3-l3-home:bridge-mastery",
+        "es-u3-l3-home:daily-phrase"
       ]
     },
     {
@@ -1945,22 +1816,6 @@
       ]
     },
     {
-      "id": "vi-00162",
-      "language": "vi",
-      "text": "có bàn",
-      "sources": [
-        "es-u3-l3-home:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00161",
-      "language": "es",
-      "text": "hay mesa",
-      "sources": [
-        "es-u3-l3-home:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00163",
       "language": "es",
       "text": "Bienvenido a casa. Pasa y siéntate.",
@@ -2031,22 +1886,6 @@
       ]
     },
     {
-      "id": "vi-00172",
-      "language": "vi",
-      "text": "mời vào nhà",
-      "sources": [
-        "es-u3-l4-people-review:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00171",
-      "language": "es",
-      "text": "pasa casa",
-      "sources": [
-        "es-u3-l4-people-review:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00173",
       "language": "es",
       "text": "Me gusta la comida sencilla.",
@@ -2063,7 +1902,8 @@
       "text": "Tôi thích đồ ăn đơn giản.",
       "sources": [
         "es-u4-l1-food:sentence",
-        "es-u4-l1-food:bridge-mastery"
+        "es-u4-l1-food:bridge-mastery",
+        "es-u4-l1-food:daily-phrase"
       ]
     },
     {
@@ -2131,22 +1971,6 @@
       "text": "rau",
       "sources": [
         "es-u4-l1-food:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00184",
-      "language": "vi",
-      "text": "thích đồ ăn",
-      "sources": [
-        "es-u4-l1-food:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00183",
-      "language": "es",
-      "text": "gusta comida",
-      "sources": [
-        "es-u4-l1-food:daily-phrase"
       ]
     },
     {
@@ -2310,7 +2134,23 @@
       "language": "es",
       "text": "dos",
       "sources": [
-        "es-u4-l3-shopping:vocabulary"
+        "es-u4-l3-shopping:vocabulary",
+        "es:inventory:numerals:0:form-sound:choice-audio",
+        "es:inventory:numerals:0:form-sound-retrieval:choice-audio",
+        "es:inventory:numerals:1:form-sound:choice-audio",
+        "es:inventory:numerals:1:form-sound-retrieval:choice-audio",
+        "es:inventory:numerals:2:identify:answer",
+        "es:inventory:numerals:2:identify-context:answer",
+        "es:inventory:numerals:2:sound-form:exercise-audio",
+        "es:inventory:numerals:2:sound-form:answer",
+        "es:inventory:numerals:2:sound-form-retrieval:exercise-audio",
+        "es:inventory:numerals:2:sound-form-retrieval:answer",
+        "es:inventory:numerals:2:form-sound:answer",
+        "es:inventory:numerals:2:form-sound:choice-audio",
+        "es:inventory:numerals:2:form-sound-retrieval:answer",
+        "es:inventory:numerals:2:form-sound-retrieval:choice-audio",
+        "es:inventory:numerals:2:input:answer",
+        "es:inventory:numerals:2:input-retrieval:answer"
       ]
     },
     {
@@ -2338,22 +2178,6 @@
       ]
     },
     {
-      "id": "vi-00206",
-      "language": "vi",
-      "text": "bao nhiêu giá",
-      "sources": [
-        "es-u4-l3-shopping:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00205",
-      "language": "es",
-      "text": "cuánto cuesta",
-      "sources": [
-        "es-u4-l3-shopping:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00207",
       "language": "es",
       "text": "Voy a pagar con tarjeta.",
@@ -2370,7 +2194,8 @@
       "text": "Tôi sẽ trả bằng thẻ.",
       "sources": [
         "es-u4-l4-exchange:sentence",
-        "es-u4-l4-exchange:bridge-mastery"
+        "es-u4-l4-exchange:bridge-mastery",
+        "es-u4-l4-exchange:daily-phrase"
       ]
     },
     {
@@ -2440,22 +2265,6 @@
       ]
     },
     {
-      "id": "vi-00218",
-      "language": "vi",
-      "text": "trả tiền thẻ",
-      "sources": [
-        "es-u4-l4-exchange:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00217",
-      "language": "es",
-      "text": "pagar tarjeta",
-      "sources": [
-        "es-u4-l4-exchange:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00219",
       "language": "es",
       "text": "Son las ocho y media.",
@@ -2472,7 +2281,8 @@
       "text": "Bây giờ là tám giờ rưỡi.",
       "sources": [
         "es-u5-l1-time:sentence",
-        "es-u5-l1-time:bridge-mastery"
+        "es-u5-l1-time:bridge-mastery",
+        "es-u5-l1-time:daily-phrase"
       ]
     },
     {
@@ -2545,22 +2355,6 @@
       ]
     },
     {
-      "id": "vi-00230",
-      "language": "vi",
-      "text": "giờ rưỡi",
-      "sources": [
-        "es-u5-l1-time:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00229",
-      "language": "es",
-      "text": "hora media",
-      "sources": [
-        "es-u5-l1-time:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00231",
       "language": "es",
       "text": "A veces camino por la mañana.",
@@ -2604,7 +2398,8 @@
       "language": "es",
       "text": "a veces",
       "sources": [
-        "es-u5-l2-frequency:vocabulary"
+        "es-u5-l2-frequency:vocabulary",
+        "es-u5-l2-frequency:daily-phrase"
       ]
     },
     {
@@ -2612,7 +2407,8 @@
       "language": "vi",
       "text": "đôi khi",
       "sources": [
-        "es-u5-l2-frequency:vocabulary"
+        "es-u5-l2-frequency:vocabulary",
+        "es-u5-l2-frequency:daily-phrase"
       ]
     },
     {
@@ -2647,22 +2443,6 @@
         "es-u5-l2-frequency:vocabulary",
         "b2-u41-3-regret-and-learning-lesson:vocabulary",
         "b2-u42-4-mediating-complexity-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00242",
-      "language": "vi",
-      "text": "luôn luôn đôi khi",
-      "sources": [
-        "es-u5-l2-frequency:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00241",
-      "language": "es",
-      "text": "siempre a veces",
-      "sources": [
-        "es-u5-l2-frequency:daily-phrase"
       ]
     },
     {
@@ -2744,22 +2524,6 @@
       "sources": [
         "es-u5-l3-plans:vocabulary",
         "a1-u7-l1-opinions:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00253",
-      "language": "vi",
-      "text": "tôi sẽ thăm",
-      "sources": [
-        "es-u5-l3-plans:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00252",
-      "language": "es",
-      "text": "voy visitar",
-      "sources": [
-        "es-u5-l3-plans:daily-phrase"
       ]
     },
     {
@@ -2849,22 +2613,6 @@
       ]
     },
     {
-      "id": "vi-00265",
-      "language": "vi",
-      "text": "bạn có thể đến",
-      "sources": [
-        "es-u5-l4-availability:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00264",
-      "language": "es",
-      "text": "puedes venir",
-      "sources": [
-        "es-u5-l4-availability:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00266",
       "language": "es",
       "text": "Sigue derecho y gira a la izquierda.",
@@ -2881,7 +2629,8 @@
       "text": "Đi thẳng rồi rẽ trái.",
       "sources": [
         "es-u6-l1-directions:sentence",
-        "es-u6-l1-directions:bridge-mastery"
+        "es-u6-l1-directions:bridge-mastery",
+        "es-u6-l1-directions:daily-phrase"
       ]
     },
     {
@@ -2951,22 +2700,6 @@
       ]
     },
     {
-      "id": "vi-00277",
-      "language": "vi",
-      "text": "thẳng trái",
-      "sources": [
-        "es-u6-l1-directions:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00276",
-      "language": "es",
-      "text": "derecho izquierda",
-      "sources": [
-        "es-u6-l1-directions:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00278",
       "language": "es",
       "text": "¿Este autobús lleva al centro?",
@@ -2983,7 +2716,8 @@
       "text": "Xe buýt này có đi đến trung tâm không?",
       "sources": [
         "es-u6-l2-transport:sentence",
-        "es-u6-l2-transport:bridge-mastery"
+        "es-u6-l2-transport:bridge-mastery",
+        "es-u6-l2-transport:daily-phrase"
       ]
     },
     {
@@ -3053,22 +2787,6 @@
       ]
     },
     {
-      "id": "vi-00289",
-      "language": "vi",
-      "text": "xe buýt nhà ga",
-      "sources": [
-        "es-u6-l2-transport:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00288",
-      "language": "es",
-      "text": "autobús estación",
-      "sources": [
-        "es-u6-l2-transport:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00290",
       "language": "es",
       "text": "¿Puede hablar más despacio?",
@@ -3085,7 +2803,8 @@
       "text": "Bạn có thể nói chậm hơn không?",
       "sources": [
         "es-u6-l3-help:sentence",
-        "es-u6-l3-help:bridge-mastery"
+        "es-u6-l3-help:bridge-mastery",
+        "es-u6-l3-help:daily-phrase"
       ]
     },
     {
@@ -3156,22 +2875,6 @@
       "text": "chậm",
       "sources": [
         "es-u6-l3-help:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00301",
-      "language": "vi",
-      "text": "giúp vấn đề",
-      "sources": [
-        "es-u6-l3-help:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00300",
-      "language": "es",
-      "text": "ayudar problema",
-      "sources": [
-        "es-u6-l3-help:daily-phrase"
       ]
     },
     {
@@ -3266,22 +2969,6 @@
       ]
     },
     {
-      "id": "vi-00313",
-      "language": "vi",
-      "text": "tôi học mỗi",
-      "sources": [
-        "es-u6-l4-reflection:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00312",
-      "language": "es",
-      "text": "aprendo cada",
-      "sources": [
-        "es-u6-l4-reflection:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00314",
       "language": "es",
       "text": "Creo que el tiempo juntos es importante.",
@@ -3350,22 +3037,6 @@
       "text": "cùng nhau",
       "sources": [
         "a1-u7-l1-opinions:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00323",
-      "language": "vi",
-      "text": "tôi nghĩ quan trọng",
-      "sources": [
-        "a1-u7-l1-opinions:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00322",
-      "language": "es",
-      "text": "creo importante",
-      "sources": [
-        "a1-u7-l1-opinions:daily-phrase"
       ]
     },
     {
@@ -3535,22 +3206,6 @@
       ]
     },
     {
-      "id": "vi-00343",
-      "language": "vi",
-      "text": "đối với tôi sự trung thực",
-      "sources": [
-        "a1-u7-l3-values:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00342",
-      "language": "es",
-      "text": "para mí honestidad",
-      "sources": [
-        "a1-u7-l3-values:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00344",
       "language": "es",
       "text": "Necesito un momento para pensar.",
@@ -3619,22 +3274,6 @@
       ]
     },
     {
-      "id": "vi-00353",
-      "language": "vi",
-      "text": "tôi cần một lúc",
-      "sources": [
-        "a1-u7-l4-boundaries:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00352",
-      "language": "es",
-      "text": "necesito momento",
-      "sources": [
-        "a1-u7-l4-boundaries:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00354",
       "language": "es",
       "text": "Me duele la cabeza.",
@@ -3651,7 +3290,8 @@
       "text": "Tôi bị đau đầu.",
       "sources": [
         "a1-u8-l1-body:sentence",
-        "a1-u8-l1-body:bridge-mastery"
+        "a1-u8-l1-body:bridge-mastery",
+        "a1-u8-l1-body:daily-phrase"
       ]
     },
     {
@@ -3670,7 +3310,8 @@
       "sources": [
         "a1-u8-l1-body:vocabulary",
         "a1-u8-l1-body:daily-phrase",
-        "a2-u16-3-reporting-progress-lesson:vocabulary"
+        "a2-u16-3-reporting-progress-lesson:vocabulary",
+        "a2-u16-3-reporting-progress-lesson:daily-phrase"
       ]
     },
     {
@@ -3738,22 +3379,6 @@
       ]
     },
     {
-      "id": "vi-00365",
-      "language": "vi",
-      "text": "đầu đau",
-      "sources": [
-        "a1-u8-l1-body:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00364",
-      "language": "es",
-      "text": "cabeza duele",
-      "sources": [
-        "a1-u8-l1-body:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00366",
       "language": "es",
       "text": "Tengo fiebre desde ayer.",
@@ -3812,7 +3437,8 @@
       "language": "es",
       "text": "desde ayer",
       "sources": [
-        "a1-u8-l2-symptoms:vocabulary"
+        "a1-u8-l2-symptoms:vocabulary",
+        "a1-u8-l2-symptoms:daily-phrase"
       ]
     },
     {
@@ -3820,7 +3446,8 @@
       "language": "vi",
       "text": "từ hôm qua",
       "sources": [
-        "a1-u8-l2-symptoms:vocabulary"
+        "a1-u8-l2-symptoms:vocabulary",
+        "a1-u8-l2-symptoms:daily-phrase"
       ]
     },
     {
@@ -3837,22 +3464,6 @@
       "text": "tôi bị",
       "sources": [
         "a1-u8-l2-symptoms:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00377",
-      "language": "vi",
-      "text": "sốt ho",
-      "sources": [
-        "a1-u8-l2-symptoms:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00376",
-      "language": "es",
-      "text": "fiebre tos",
-      "sources": [
-        "a1-u8-l2-symptoms:daily-phrase"
       ]
     },
     {
@@ -3926,22 +3537,6 @@
       ]
     },
     {
-      "id": "vi-00387",
-      "language": "vi",
-      "text": "bác sĩ nhà thuốc",
-      "sources": [
-        "a1-u8-l3-care:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00386",
-      "language": "es",
-      "text": "médico farmacia",
-      "sources": [
-        "a1-u8-l3-care:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00388",
       "language": "es",
       "text": "Debo descansar y beber agua.",
@@ -3969,6 +3564,7 @@
         "a1-u8-l4-wellbeing:vocabulary",
         "a1-u8-l4-wellbeing:daily-phrase",
         "a2-u19-4-balanced-advice-lesson:vocabulary",
+        "a2-u19-4-balanced-advice-lesson:daily-phrase",
         "a2-u24-3-relational-clarity-lesson:vocabulary"
       ]
     },
@@ -3980,6 +3576,7 @@
         "a1-u8-l4-wellbeing:vocabulary",
         "a1-u8-l4-wellbeing:daily-phrase",
         "a2-u19-4-balanced-advice-lesson:vocabulary",
+        "a2-u19-4-balanced-advice-lesson:daily-phrase",
         "a2-u24-3-relational-clarity-lesson:vocabulary"
       ]
     },
@@ -4004,7 +3601,8 @@
       "language": "es",
       "text": "debo",
       "sources": [
-        "a1-u8-l4-wellbeing:vocabulary"
+        "a1-u8-l4-wellbeing:vocabulary",
+        "a1-u8-l4-wellbeing:daily-phrase"
       ]
     },
     {
@@ -4012,22 +3610,7 @@
       "language": "vi",
       "text": "tôi nên",
       "sources": [
-        "a1-u8-l4-wellbeing:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00397",
-      "language": "vi",
-      "text": "nghỉ ngơi ngủ",
-      "sources": [
-        "a1-u8-l4-wellbeing:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00396",
-      "language": "es",
-      "text": "descansar dormir",
-      "sources": [
+        "a1-u8-l4-wellbeing:vocabulary",
         "a1-u8-l4-wellbeing:daily-phrase"
       ]
     },
@@ -4116,22 +3699,6 @@
       ]
     },
     {
-      "id": "vi-00407",
-      "language": "vi",
-      "text": "trời lạnh trời mưa",
-      "sources": [
-        "a1-u9-l1-weather:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00406",
-      "language": "es",
-      "text": "hace frío llueve",
-      "sources": [
-        "a1-u9-l1-weather:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00408",
       "language": "es",
       "text": "Llevo una chaqueta porque hace frío.",
@@ -4148,7 +3715,8 @@
       "text": "Tôi mặc áo khoác vì trời lạnh.",
       "sources": [
         "a1-u9-l2-clothing:sentence",
-        "a1-u9-l2-clothing:bridge-mastery"
+        "a1-u9-l2-clothing:bridge-mastery",
+        "a1-u9-l2-clothing:daily-phrase"
       ]
     },
     {
@@ -4218,22 +3786,6 @@
       ]
     },
     {
-      "id": "vi-00419",
-      "language": "vi",
-      "text": "áo khoác giày",
-      "sources": [
-        "a1-u9-l2-clothing:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00418",
-      "language": "es",
-      "text": "chaqueta zapatos",
-      "sources": [
-        "a1-u9-l2-clothing:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00420",
       "language": "es",
       "text": "Prefiero la primavera porque hace fresco.",
@@ -4250,7 +3802,8 @@
       "text": "Tôi thích mùa xuân hơn vì trời mát.",
       "sources": [
         "a1-u9-l3-seasons:sentence",
-        "a1-u9-l3-seasons:bridge-mastery"
+        "a1-u9-l3-seasons:bridge-mastery",
+        "a1-u9-l3-seasons:daily-phrase"
       ]
     },
     {
@@ -4320,22 +3873,6 @@
       ]
     },
     {
-      "id": "vi-00431",
-      "language": "vi",
-      "text": "mùa xuân mùa hè",
-      "sources": [
-        "a1-u9-l3-seasons:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00430",
-      "language": "es",
-      "text": "primavera verano",
-      "sources": [
-        "a1-u9-l3-seasons:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00432",
       "language": "es",
       "text": "Voy a llevar un paraguas.",
@@ -4378,7 +3915,8 @@
       "language": "es",
       "text": "llevar",
       "sources": [
-        "a1-u9-l4-preparation:vocabulary"
+        "a1-u9-l4-preparation:vocabulary",
+        "a1-u9-l4-preparation:daily-phrase"
       ]
     },
     {
@@ -4387,6 +3925,7 @@
       "text": "mang theo",
       "sources": [
         "a1-u9-l4-preparation:vocabulary",
+        "a1-u9-l4-preparation:daily-phrase",
         "b1-u35-2-relaying-instructions-lesson:vocabulary"
       ]
     },
@@ -4420,22 +3959,6 @@
       "text": "mưa",
       "sources": [
         "a1-u9-l4-preparation:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00443",
-      "language": "vi",
-      "text": "ô mang theo",
-      "sources": [
-        "a1-u9-l4-preparation:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00442",
-      "language": "es",
-      "text": "paraguas llevar",
-      "sources": [
-        "a1-u9-l4-preparation:daily-phrase"
       ]
     },
     {
@@ -4508,22 +4031,6 @@
       ]
     },
     {
-      "id": "vi-00453",
-      "language": "vi",
-      "text": "tôi làm việc văn phòng",
-      "sources": [
-        "a1-u10-l1-work:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00452",
-      "language": "es",
-      "text": "trabajo oficina",
-      "sources": [
-        "a1-u10-l1-work:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00454",
       "language": "es",
       "text": "Ahora estoy escribiendo un correo.",
@@ -4540,7 +4047,8 @@
       "text": "Bây giờ tôi đang viết email.",
       "sources": [
         "a1-u10-l2-tasks:sentence",
-        "a1-u10-l2-tasks:bridge-mastery"
+        "a1-u10-l2-tasks:bridge-mastery",
+        "a1-u10-l2-tasks:daily-phrase"
       ]
     },
     {
@@ -4592,22 +4100,6 @@
       "sources": [
         "a1-u10-l2-tasks:vocabulary",
         "b1-u27-3-considering-alternatives-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00463",
-      "language": "vi",
-      "text": "đang viết email",
-      "sources": [
-        "a1-u10-l2-tasks:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00462",
-      "language": "es",
-      "text": "escribiendo correo",
-      "sources": [
-        "a1-u10-l2-tasks:daily-phrase"
       ]
     },
     {
@@ -4679,22 +4171,6 @@
       ]
     },
     {
-      "id": "vi-00472",
-      "language": "vi",
-      "text": "tôi học học",
-      "sources": [
-        "a1-u10-l3-study:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00471",
-      "language": "es",
-      "text": "estudio aprender",
-      "sources": [
-        "a1-u10-l3-study:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00473",
       "language": "es",
       "text": "¿Puede explicarlo con un ejemplo?",
@@ -4711,7 +4187,8 @@
       "text": "Bạn có thể giải thích bằng một ví dụ không?",
       "sources": [
         "a1-u10-l4-clarification:sentence",
-        "a1-u10-l4-clarification:bridge-mastery"
+        "a1-u10-l4-clarification:bridge-mastery",
+        "a1-u10-l4-clarification:daily-phrase"
       ]
     },
     {
@@ -4764,22 +4241,6 @@
       "text": "ví dụ",
       "sources": [
         "a1-u10-l4-clarification:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00482",
-      "language": "vi",
-      "text": "lặp lại giải thích",
-      "sources": [
-        "a1-u10-l4-clarification:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00481",
-      "language": "es",
-      "text": "repetir explicar",
-      "sources": [
-        "a1-u10-l4-clarification:daily-phrase"
       ]
     },
     {
@@ -4939,22 +4400,6 @@
       ]
     },
     {
-      "id": "vi-00502",
-      "language": "vi",
-      "text": "tôi đã đi chợ",
-      "sources": [
-        "a1-u11-l2-activity:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00501",
-      "language": "es",
-      "text": "fui mercado",
-      "sources": [
-        "a1-u11-l2-activity:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00503",
       "language": "es",
       "text": "Tengo que terminar antes de salir.",
@@ -5046,24 +4491,6 @@
       ]
     },
     {
-      "id": "vi-00514",
-      "language": "vi",
-      "text": "tôi phải hoàn thành",
-      "sources": [
-        "a1-u11-l3-obligation:daily-phrase",
-        "a2-u16-1-current-responsibility-lesson:vocabulary",
-        "a2-u16-1-current-responsibility-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00513",
-      "language": "es",
-      "text": "tengo que terminar",
-      "sources": [
-        "a1-u11-l3-obligation:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00515",
       "language": "es",
       "text": "Puedo entender, pero necesito más práctica.",
@@ -5150,22 +4577,6 @@
       ]
     },
     {
-      "id": "vi-00524",
-      "language": "vi",
-      "text": "tôi có thể vẫn",
-      "sources": [
-        "a1-u11-l4-ability:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00523",
-      "language": "es",
-      "text": "puedo todavía",
-      "sources": [
-        "a1-u11-l4-ability:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00525",
       "language": "es",
       "text": "Vivo en Indiana y me gusta aprender idiomas.",
@@ -5201,7 +4612,8 @@
       "sources": [
         "a1-u12-l1-introduction:vocabulary",
         "a1-u12-l1-introduction:daily-phrase",
-        "a2-u13-l1-childhood:vocabulary"
+        "a2-u13-l1-childhood:vocabulary",
+        "a2-u13-l1-childhood:daily-phrase"
       ]
     },
     {
@@ -5210,22 +4622,6 @@
       "text": "tôi thích",
       "sources": [
         "a1-u12-l1-introduction:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00531",
-      "language": "vi",
-      "text": "tôi sống tôi làm việc",
-      "sources": [
-        "a1-u12-l1-introduction:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00530",
-      "language": "es",
-      "text": "vivo trabajo",
-      "sources": [
-        "a1-u12-l1-introduction:daily-phrase"
       ]
     },
     {
@@ -5275,22 +4671,6 @@
       ]
     },
     {
-      "id": "vi-00538",
-      "language": "vi",
-      "text": "đầu tiên sau đó",
-      "sources": [
-        "a1-u12-l2-day:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00537",
-      "language": "es",
-      "text": "primero luego",
-      "sources": [
-        "a1-u12-l2-day:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00539",
       "language": "es",
       "text": "¿Quieres tomar un café mañana?",
@@ -5307,7 +4687,8 @@
       "text": "Ngày mai bạn có muốn uống cà phê không?",
       "sources": [
         "a1-u12-l3-social:sentence",
-        "a1-u12-l3-social:bridge-mastery"
+        "a1-u12-l3-social:bridge-mastery",
+        "a1-u12-l3-social:daily-phrase"
       ]
     },
     {
@@ -5361,22 +4742,6 @@
       ]
     },
     {
-      "id": "vi-00548",
-      "language": "vi",
-      "text": "bạn có muốn uống",
-      "sources": [
-        "a1-u12-l3-social:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00547",
-      "language": "es",
-      "text": "quieres tomar",
-      "sources": [
-        "a1-u12-l3-social:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00549",
       "language": "es",
       "text": "Ahora puedo expresarme con más confianza.",
@@ -5393,7 +4758,8 @@
       "text": "Bây giờ tôi có thể diễn đạt tự tin hơn.",
       "sources": [
         "a1-u12-l4-reflection:sentence",
-        "a1-u12-l4-reflection:bridge-mastery"
+        "a1-u12-l4-reflection:bridge-mastery",
+        "a1-u12-l4-reflection:daily-phrase"
       ]
     },
     {
@@ -5436,22 +4802,6 @@
       "text": "sự tự tin",
       "sources": [
         "a1-u12-l4-reflection:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00557",
-      "language": "vi",
-      "text": "bây giờ trước đây",
-      "sources": [
-        "a1-u12-l4-reflection:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00556",
-      "language": "es",
-      "text": "ahora antes",
-      "sources": [
-        "a1-u12-l4-reflection:daily-phrase"
       ]
     },
     {
@@ -5535,7 +4885,8 @@
       "language": "es",
       "text": "vivía",
       "sources": [
-        "a2-u13-l1-childhood:vocabulary"
+        "a2-u13-l1-childhood:vocabulary",
+        "a2-u13-l1-childhood:daily-phrase"
       ]
     },
     {
@@ -5552,22 +4903,6 @@
       "text": "nhỏ",
       "sources": [
         "a2-u13-l1-childhood:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00568",
-      "language": "vi",
-      "text": "khi tôi còn",
-      "sources": [
-        "a2-u13-l1-childhood:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00567",
-      "language": "es",
-      "text": "cuando era",
-      "sources": [
-        "a2-u13-l1-childhood:daily-phrase"
       ]
     },
     {
@@ -5654,22 +4989,6 @@
       "text": "tuổi",
       "sources": [
         "a2-u13-l2-change:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00580",
-      "language": "vi",
-      "text": "tôi chuyển thành phố",
-      "sources": [
-        "a2-u13-l2-change:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00579",
-      "language": "es",
-      "text": "mudé ciudad",
-      "sources": [
-        "a2-u13-l2-change:daily-phrase"
       ]
     },
     {
@@ -5761,22 +5080,6 @@
       ]
     },
     {
-      "id": "vi-00592",
-      "language": "vi",
-      "text": "lần đầu tiên tôi đi du lịch",
-      "sources": [
-        "a2-u13-l3-first-time:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00591",
-      "language": "es",
-      "text": "primera vez viajé",
-      "sources": [
-        "a2-u13-l3-first-time:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00593",
       "language": "es",
       "text": "Antes viajaba poco, pero ahora viajo más.",
@@ -5793,7 +5096,8 @@
       "text": "Trước đây tôi ít đi du lịch, nhưng bây giờ tôi đi nhiều hơn.",
       "sources": [
         "a2-u13-l4-continuity:sentence",
-        "a2-u13-l4-continuity:bridge-mastery"
+        "a2-u13-l4-continuity:bridge-mastery",
+        "a2-u13-l4-continuity:daily-phrase"
       ]
     },
     {
@@ -5826,22 +5130,6 @@
       "text": "tôi vẫn",
       "sources": [
         "a2-u13-l4-continuity:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00600",
-      "language": "vi",
-      "text": "trước đây bây giờ",
-      "sources": [
-        "a2-u13-l4-continuity:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00599",
-      "language": "es",
-      "text": "antes ahora",
-      "sources": [
-        "a2-u13-l4-continuity:daily-phrase"
       ]
     },
     {
@@ -5920,22 +5208,6 @@
       "text": "cùng gia đình",
       "sources": [
         "a2-u14-1-childhood-evenings-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00611",
-      "language": "vi",
-      "text": "Hồi nhỏ tôi luôn",
-      "sources": [
-        "a2-u14-1-childhood-evenings-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00610",
-      "language": "es",
-      "text": "De niño siempre",
-      "sources": [
-        "a2-u14-1-childhood-evenings-lesson:daily-phrase"
       ]
     },
     {
@@ -6024,22 +5296,6 @@
       "text": "giờ làm",
       "sources": [
         "a2-u14-2-what-was-normal-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00623",
-      "language": "vi",
-      "text": "Trước đây tôi thường đi bộ",
-      "sources": [
-        "a2-u14-2-what-was-normal-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00622",
-      "language": "es",
-      "text": "Solía caminar",
-      "sources": [
-        "a2-u14-2-what-was-normal-lesson:daily-phrase"
       ]
     },
     {
@@ -6170,7 +5426,8 @@
       "language": "es",
       "text": "trabajaba de noche",
       "sources": [
-        "a2-u14-4-past-routine-reflection-lesson:vocabulary"
+        "a2-u14-4-past-routine-reflection-lesson:vocabulary",
+        "a2-u14-4-past-routine-reflection-lesson:daily-phrase"
       ]
     },
     {
@@ -6178,7 +5435,8 @@
       "language": "vi",
       "text": "tôi làm việc ban đêm",
       "sources": [
-        "a2-u14-4-past-routine-reflection-lesson:vocabulary"
+        "a2-u14-4-past-routine-reflection-lesson:vocabulary",
+        "a2-u14-4-past-routine-reflection-lesson:daily-phrase"
       ]
     },
     {
@@ -6211,22 +5469,6 @@
       "text": "tôi thích ban ngày hơn",
       "sources": [
         "a2-u14-4-past-routine-reflection-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00645",
-      "language": "vi",
-      "text": "Trước đây tôi làm việc ban đêm",
-      "sources": [
-        "a2-u14-4-past-routine-reflection-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00644",
-      "language": "es",
-      "text": "Antes trabajaba de noche",
-      "sources": [
-        "a2-u14-4-past-routine-reflection-lesson:daily-phrase"
       ]
     },
     {
@@ -6358,7 +5600,8 @@
       "language": "es",
       "text": "el tren",
       "sources": [
-        "a2-u15-2-a-missed-connection-lesson:vocabulary"
+        "a2-u15-2-a-missed-connection-lesson:vocabulary",
+        "a2-u15-2-a-missed-connection-lesson:daily-phrase"
       ]
     },
     {
@@ -6366,7 +5609,8 @@
       "language": "vi",
       "text": "chuyến tàu",
       "sources": [
-        "a2-u15-2-a-missed-connection-lesson:vocabulary"
+        "a2-u15-2-a-missed-connection-lesson:vocabulary",
+        "a2-u15-2-a-missed-connection-lesson:daily-phrase"
       ]
     },
     {
@@ -6399,22 +5643,6 @@
       "text": "đến muộn",
       "sources": [
         "a2-u15-2-a-missed-connection-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00666",
-      "language": "vi",
-      "text": "Tôi lỡ chuyến tàu",
-      "sources": [
-        "a2-u15-2-a-missed-connection-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00665",
-      "language": "es",
-      "text": "Perdí el tren",
-      "sources": [
-        "a2-u15-2-a-missed-connection-lesson:daily-phrase"
       ]
     },
     {
@@ -6627,6 +5855,15 @@
       ]
     },
     {
+      "id": "vi-00514",
+      "language": "vi",
+      "text": "tôi phải hoàn thành",
+      "sources": [
+        "a2-u16-1-current-responsibility-lesson:vocabulary",
+        "a2-u16-1-current-responsibility-lesson:daily-phrase"
+      ]
+    },
+    {
       "id": "es-00691",
       "language": "es",
       "text": "este",
@@ -6665,22 +5902,6 @@
       "text": "Hôm nay",
       "sources": [
         "a2-u16-1-current-responsibility-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00697",
-      "language": "vi",
-      "text": "tôi phải hoàn thành này",
-      "sources": [
-        "a2-u16-1-current-responsibility-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00696",
-      "language": "es",
-      "text": "Tengo que terminar este",
-      "sources": [
-        "a2-u16-1-current-responsibility-lesson:daily-phrase"
       ]
     },
     {
@@ -6749,22 +5970,6 @@
       "id": "vi-00705",
       "language": "vi",
       "text": "Chiều nay",
-      "sources": [
-        "a2-u16-2-asking-a-colleague-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "es-00706",
-      "language": "es",
-      "text": "question courtesy",
-      "sources": [
-        "a2-u16-2-asking-a-colleague-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00707",
-      "language": "vi",
-      "text": "được không",
       "sources": [
         "a2-u16-2-asking-a-colleague-lesson:vocabulary"
       ]
@@ -6844,7 +6049,8 @@
       "language": "es",
       "text": "la primera",
       "sources": [
-        "a2-u16-3-reporting-progress-lesson:vocabulary"
+        "a2-u16-3-reporting-progress-lesson:vocabulary",
+        "a2-u16-3-reporting-progress-lesson:daily-phrase"
       ]
     },
     {
@@ -6861,22 +6067,6 @@
       "text": "phần",
       "sources": [
         "a2-u16-3-reporting-progress-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00720",
-      "language": "vi",
-      "text": "rồi Chúng tôi đã hoàn thành",
-      "sources": [
-        "a2-u16-3-reporting-progress-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00719",
-      "language": "es",
-      "text": "Ya hemos completado",
-      "sources": [
-        "a2-u16-3-reporting-progress-lesson:daily-phrase"
       ]
     },
     {
@@ -6996,7 +6186,8 @@
       "language": "es",
       "text": "seis meses",
       "sources": [
-        "a2-u17-1-a-growing-ability-lesson:vocabulary"
+        "a2-u17-1-a-growing-ability-lesson:vocabulary",
+        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -7004,7 +6195,8 @@
       "language": "vi",
       "text": "được sáu tháng",
       "sources": [
-        "a2-u17-1-a-growing-ability-lesson:vocabulary"
+        "a2-u17-1-a-growing-ability-lesson:vocabulary",
+        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -7029,22 +6221,6 @@
       "text": "tiếng Tây Ban Nha",
       "sources": [
         "a2-u17-1-a-growing-ability-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00740",
-      "language": "vi",
-      "text": "Tôi đã được sáu tháng",
-      "sources": [
-        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00739",
-      "language": "es",
-      "text": "Llevo seis meses",
-      "sources": [
-        "a2-u17-1-a-growing-ability-lesson:daily-phrase"
       ]
     },
     {
@@ -7091,6 +6267,7 @@
       "text": "la idea",
       "sources": [
         "a2-u17-2-knowing-how-lesson:vocabulary",
+        "a2-u17-2-knowing-how-lesson:daily-phrase",
         "b2-u43-1-holding-the-floor-lesson:vocabulary"
       ]
     },
@@ -7099,7 +6276,8 @@
       "language": "vi",
       "text": "ý tưởng",
       "sources": [
-        "a2-u17-2-knowing-how-lesson:vocabulary"
+        "a2-u17-2-knowing-how-lesson:vocabulary",
+        "a2-u17-2-knowing-how-lesson:daily-phrase"
       ]
     },
     {
@@ -7116,22 +6294,6 @@
       "text": "rõ ràng",
       "sources": [
         "a2-u17-2-knowing-how-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00750",
-      "language": "vi",
-      "text": "Bây giờ tôi đã biết giải thích",
-      "sources": [
-        "a2-u17-2-knowing-how-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00749",
-      "language": "es",
-      "text": "Ya sé explicar",
-      "sources": [
-        "a2-u17-2-knowing-how-lesson:daily-phrase"
       ]
     },
     {
@@ -7196,22 +6358,6 @@
       "text": "lỗi của mình",
       "sources": [
         "a2-u17-3-learning-through-error-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00761",
-      "language": "vi",
-      "text": "Tôi học được nhiều khi",
-      "sources": [
-        "a2-u17-3-learning-through-error-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00760",
-      "language": "es",
-      "text": "Aprendí mucho al",
-      "sources": [
-        "a2-u17-3-learning-through-error-lesson:daily-phrase"
       ]
     },
     {
@@ -7305,22 +6451,6 @@
       ]
     },
     {
-      "id": "vi-00773",
-      "language": "vi",
-      "text": "Tôi luyện tập mỗi ngày để",
-      "sources": [
-        "a2-u17-4-a-learning-intention-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00772",
-      "language": "es",
-      "text": "Practico cada día para que",
-      "sources": [
-        "a2-u17-4-a-learning-intention-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00774",
       "language": "es",
       "text": "Siento haberte hablado de esa manera.",
@@ -7398,22 +6528,6 @@
       "sources": [
         "a2-u18-1-acknowledging-harm-lesson:vocabulary",
         "a2-u18-4-restoring-connection-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00785",
-      "language": "vi",
-      "text": "Tôi xin lỗi vì đã nói với bạn",
-      "sources": [
-        "a2-u18-1-acknowledging-harm-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00784",
-      "language": "es",
-      "text": "Siento haberte hablado",
-      "sources": [
-        "a2-u18-1-acknowledging-harm-lesson:daily-phrase"
       ]
     },
     {
@@ -7503,22 +6617,6 @@
       ]
     },
     {
-      "id": "vi-00797",
-      "language": "vi",
-      "text": "Tôi không muốn khiến bạn cảm thấy",
-      "sources": [
-        "a2-u18-2-clarifying-intention-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00796",
-      "language": "es",
-      "text": "No quería hacerte sentir",
-      "sources": [
-        "a2-u18-2-clarifying-intention-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00798",
       "language": "es",
       "text": "Necesito que me escuches antes de responder.",
@@ -7604,22 +6702,6 @@
       "text": "trả lời",
       "sources": [
         "a2-u18-3-making-space-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00809",
-      "language": "vi",
-      "text": "Tôi cần bạn lắng nghe",
-      "sources": [
-        "a2-u18-3-making-space-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00808",
-      "language": "es",
-      "text": "Necesito que me escuches",
-      "sources": [
-        "a2-u18-3-making-space-lesson:daily-phrase"
       ]
     },
     {
@@ -7717,22 +6799,6 @@
       ]
     },
     {
-      "id": "vi-00821",
-      "language": "vi",
-      "text": "Chúng ta có thể thử",
-      "sources": [
-        "a2-u18-4-restoring-connection-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00820",
-      "language": "es",
-      "text": "Podemos intentarlo",
-      "sources": [
-        "a2-u18-4-restoring-connection-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00822",
       "language": "es",
       "text": "¿Debería pedir otra opinión?",
@@ -7792,38 +6858,6 @@
       "text": "thêm ý kiến",
       "sources": [
         "a2-u19-1-seeking-advice-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "es-00829",
-      "language": "es",
-      "text": "question frame",
-      "sources": [
-        "a2-u19-1-seeking-advice-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00830",
-      "language": "vi",
-      "text": "không",
-      "sources": [
-        "a2-u19-1-seeking-advice-lesson:vocabulary",
-        "vi:inventory:numerals:0:identify:answer",
-        "vi:inventory:numerals:0:identify-context:answer",
-        "vi:inventory:numerals:0:sound-form:exercise-audio",
-        "vi:inventory:numerals:0:sound-form:answer",
-        "vi:inventory:numerals:0:sound-form-retrieval:exercise-audio",
-        "vi:inventory:numerals:0:sound-form-retrieval:answer",
-        "vi:inventory:numerals:0:form-sound:answer",
-        "vi:inventory:numerals:0:form-sound:choice-audio",
-        "vi:inventory:numerals:0:form-sound-retrieval:answer",
-        "vi:inventory:numerals:0:form-sound-retrieval:choice-audio",
-        "vi:inventory:numerals:0:input:answer",
-        "vi:inventory:numerals:0:input-retrieval:answer",
-        "vi:inventory:numerals:8:form-sound:choice-audio",
-        "vi:inventory:numerals:8:form-sound-retrieval:choice-audio",
-        "vi:inventory:numerals:9:form-sound:choice-audio",
-        "vi:inventory:numerals:9:form-sound-retrieval:choice-audio"
       ]
     },
     {
@@ -8113,22 +7147,6 @@
       ]
     },
     {
-      "id": "vi-00865",
-      "language": "vi",
-      "text": "Nên nghỉ ngơi",
-      "sources": [
-        "a2-u19-4-balanced-advice-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00864",
-      "language": "es",
-      "text": "Conviene descansar",
-      "sources": [
-        "a2-u19-4-balanced-advice-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00866",
       "language": "es",
       "text": "Este barrio es más tranquilo que el lugar donde vivía antes.",
@@ -8273,7 +7291,8 @@
       "language": "es",
       "text": "dos días",
       "sources": [
-        "a2-u20-2-reporting-a-problem-lesson:vocabulary"
+        "a2-u20-2-reporting-a-problem-lesson:vocabulary",
+        "a2-u20-2-reporting-a-problem-lesson:daily-phrase"
       ]
     },
     {
@@ -8281,7 +7300,8 @@
       "language": "vi",
       "text": "hai ngày",
       "sources": [
-        "a2-u20-2-reporting-a-problem-lesson:vocabulary"
+        "a2-u20-2-reporting-a-problem-lesson:vocabulary",
+        "a2-u20-2-reporting-a-problem-lesson:daily-phrase"
       ]
     },
     {
@@ -8314,22 +7334,6 @@
       "text": "nước nóng",
       "sources": [
         "a2-u20-2-reporting-a-problem-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00889",
-      "language": "vi",
-      "text": "Chúng tôi đã hai ngày",
-      "sources": [
-        "a2-u20-2-reporting-a-problem-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00888",
-      "language": "es",
-      "text": "Llevamos dos días",
-      "sources": [
-        "a2-u20-2-reporting-a-problem-lesson:daily-phrase"
       ]
     },
     {
@@ -8443,7 +7447,8 @@
       "text": "Tôi đã tham gia hội dân cư được một năm.",
       "sources": [
         "a2-u20-4-community-participation-lesson:sentence",
-        "a2-u20-4-community-participation-lesson:bridge-mastery"
+        "a2-u20-4-community-participation-lesson:bridge-mastery",
+        "a2-u20-4-community-participation-lesson:daily-phrase"
       ]
     },
     {
@@ -8495,22 +7500,6 @@
       ]
     },
     {
-      "id": "vi-00910",
-      "language": "vi",
-      "text": "Tôi đã được một năm",
-      "sources": [
-        "a2-u20-4-community-participation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00909",
-      "language": "es",
-      "text": "Llevo un año",
-      "sources": [
-        "a2-u20-4-community-participation-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-00911",
       "language": "es",
       "text": "Te recomiendo que veas esta película.",
@@ -8553,7 +7542,8 @@
       "language": "es",
       "text": "que veas",
       "sources": [
-        "a2-u21-1-a-recommendation-lesson:vocabulary"
+        "a2-u21-1-a-recommendation-lesson:vocabulary",
+        "a2-u21-1-a-recommendation-lesson:daily-phrase"
       ]
     },
     {
@@ -8561,7 +7551,8 @@
       "language": "vi",
       "text": "nên xem",
       "sources": [
-        "a2-u21-1-a-recommendation-lesson:vocabulary"
+        "a2-u21-1-a-recommendation-lesson:vocabulary",
+        "a2-u21-1-a-recommendation-lesson:daily-phrase"
       ]
     },
     {
@@ -8586,22 +7577,6 @@
       "text": "bộ phim",
       "sources": [
         "a2-u21-1-a-recommendation-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-00921",
-      "language": "vi",
-      "text": "Tôi khuyên bạn nên xem",
-      "sources": [
-        "a2-u21-1-a-recommendation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-00920",
-      "language": "es",
-      "text": "Te recomiendo que veas",
-      "sources": [
-        "a2-u21-1-a-recommendation-lesson:daily-phrase"
       ]
     },
     {
@@ -9822,7 +8797,8 @@
       "language": "es",
       "text": "la idea puede funcionar",
       "sources": [
-        "a2-u24-2-opinion-and-reason-lesson:vocabulary"
+        "a2-u24-2-opinion-and-reason-lesson:vocabulary",
+        "a2-u24-2-opinion-and-reason-lesson:daily-phrase"
       ]
     },
     {
@@ -9830,7 +8806,8 @@
       "language": "vi",
       "text": "ý tưởng có thể hiệu quả",
       "sources": [
-        "a2-u24-2-opinion-and-reason-lesson:vocabulary"
+        "a2-u24-2-opinion-and-reason-lesson:vocabulary",
+        "a2-u24-2-opinion-and-reason-lesson:daily-phrase"
       ]
     },
     {
@@ -9863,22 +8840,6 @@
       "text": "một vài điểm",
       "sources": [
         "a2-u24-2-opinion-and-reason-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01070",
-      "language": "vi",
-      "text": "Tôi nghĩ ý tưởng có thể hiệu quả",
-      "sources": [
-        "a2-u24-2-opinion-and-reason-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01069",
-      "language": "es",
-      "text": "Creo que la idea puede funcionar",
-      "sources": [
-        "a2-u24-2-opinion-and-reason-lesson:daily-phrase"
       ]
     },
     {
@@ -10218,22 +9179,6 @@
       ]
     },
     {
-      "id": "vi-01111",
-      "language": "vi",
-      "text": "Trong khi chúng tôi đang đi bộ ở trung tâm",
-      "sources": [
-        "b1-u25-2-background-and-interruption-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01110",
-      "language": "es",
-      "text": "Mientras caminábamos por el centro",
-      "sources": [
-        "b1-u25-2-background-and-interruption-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01112",
       "language": "es",
       "text": "No reconocí el lugar porque habían construido varios edificios nuevos.",
@@ -10446,7 +9391,8 @@
       "language": "es",
       "text": "el transporte público debería mejorar",
       "sources": [
-        "b1-u26-1-a-supported-view-lesson:vocabulary"
+        "b1-u26-1-a-supported-view-lesson:vocabulary",
+        "b1-u26-1-a-supported-view-lesson:daily-phrase"
       ]
     },
     {
@@ -10454,7 +9400,8 @@
       "language": "vi",
       "text": "giao thông công cộng nên được cải thiện",
       "sources": [
-        "b1-u26-1-a-supported-view-lesson:vocabulary"
+        "b1-u26-1-a-supported-view-lesson:vocabulary",
+        "b1-u26-1-a-supported-view-lesson:daily-phrase"
       ]
     },
     {
@@ -10471,22 +9418,6 @@
       "text": "nhiều người phụ thuộc vào nó",
       "sources": [
         "b1-u26-1-a-supported-view-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01141",
-      "language": "vi",
-      "text": "Tôi nghĩ giao thông công cộng nên được cải thiện",
-      "sources": [
-        "b1-u26-1-a-supported-view-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01140",
-      "language": "es",
-      "text": "Creo que el transporte público debería mejorar",
-      "sources": [
-        "b1-u26-1-a-supported-view-lesson:daily-phrase"
       ]
     },
     {
@@ -10573,22 +9504,6 @@
       ]
     },
     {
-      "id": "vi-01152",
-      "language": "vi",
-      "text": "tôi đồng ý Nhìn chung",
-      "sources": [
-        "b1-u26-2-adding-qualification-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01151",
-      "language": "es",
-      "text": "Estoy de acuerdo en general",
-      "sources": [
-        "b1-u26-2-adding-qualification-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01153",
       "language": "es",
       "text": "Por un lado, la medida reduce costos; por otro, puede crear nuevas dificultades.",
@@ -10672,22 +9587,6 @@
       "text": "nó có thể tạo ra những khó khăn mới",
       "sources": [
         "b1-u26-3-another-perspective-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01164",
-      "language": "vi",
-      "text": "Một mặt biện pháp này giảm chi phí",
-      "sources": [
-        "b1-u26-3-another-perspective-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01163",
-      "language": "es",
-      "text": "Por un lado la medida reduce costos",
-      "sources": [
-        "b1-u26-3-another-perspective-lesson:daily-phrase"
       ]
     },
     {
@@ -10877,22 +9776,6 @@
       "text": "sớm hơn dự kiến",
       "sources": [
         "b1-u27-1-a-likely-outcome-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01188",
-      "language": "vi",
-      "text": "Nếu tiếp tục như vậy có lẽ",
-      "sources": [
-        "b1-u27-1-a-likely-outcome-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01187",
-      "language": "es",
-      "text": "Si seguimos así es probable que",
-      "sources": [
-        "b1-u27-1-a-likely-outcome-lesson:daily-phrase"
       ]
     },
     {
@@ -11452,22 +10335,6 @@
       ]
     },
     {
-      "id": "vi-01255",
-      "language": "vi",
-      "text": "Tôi sẽ rất cảm kích nếu bạn báo cho tôi",
-      "sources": [
-        "b1-u28-3-making-a-request-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01254",
-      "language": "es",
-      "text": "Te agradecería que me avisaras",
-      "sources": [
-        "b1-u28-3-making-a-request-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01256",
       "language": "es",
       "text": "Aunque pensamos distinto, podemos escucharnos y buscar un punto en común.",
@@ -11902,7 +10769,8 @@
       "language": "es",
       "text": "cada equipo",
       "sources": [
-        "b1-u29-4-clarifying-responsibility-lesson:vocabulary"
+        "b1-u29-4-clarifying-responsibility-lesson:vocabulary",
+        "b1-u29-4-clarifying-responsibility-lesson:daily-phrase"
       ]
     },
     {
@@ -11910,7 +10778,8 @@
       "language": "vi",
       "text": "Mỗi nhóm",
       "sources": [
-        "b1-u29-4-clarifying-responsibility-lesson:vocabulary"
+        "b1-u29-4-clarifying-responsibility-lesson:vocabulary",
+        "b1-u29-4-clarifying-responsibility-lesson:daily-phrase"
       ]
     },
     {
@@ -11943,22 +10812,6 @@
       "text": "những quyết định quan trọng",
       "sources": [
         "b1-u29-4-clarifying-responsibility-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01313",
-      "language": "vi",
-      "text": "được yêu cầu Mỗi nhóm",
-      "sources": [
-        "b1-u29-4-clarifying-responsibility-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01312",
-      "language": "es",
-      "text": "Se espera que cada equipo",
-      "sources": [
-        "b1-u29-4-clarifying-responsibility-lesson:daily-phrase"
       ]
     },
     {
@@ -13690,22 +12543,6 @@
       ]
     },
     {
-      "id": "vi-01517",
-      "language": "vi",
-      "text": "được ba tháng Tôi đã dậy sớm hơn",
-      "sources": [
-        "b1-u34-2-changing-a-habit-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01516",
-      "language": "es",
-      "text": "Llevo tres meses levantándome antes",
-      "sources": [
-        "b1-u34-2-changing-a-habit-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01518",
       "language": "es",
       "text": "Decidí estudiar de nuevo porque quería abrirme nuevas posibilidades.",
@@ -14790,22 +13627,6 @@
       ]
     },
     {
-      "id": "vi-01646",
-      "language": "vi",
-      "text": "Điều ban đầu có vẻ là thất bại",
-      "sources": [
-        "b2-u37-1-reframing-the-beginning-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01645",
-      "language": "es",
-      "text": "Lo que al principio parecía un fracaso",
-      "sources": [
-        "b2-u37-1-reframing-the-beginning-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01647",
       "language": "es",
       "text": "Para cuando nos avisaron, ya llevábamos horas intentando resolver el problema.",
@@ -14844,17 +13665,17 @@
       ]
     },
     {
-      "id": "es-01651",
+      "id": "es-9d78f7d2bfda57b3",
       "language": "es",
-      "text": "ya llevábamos horas",
+      "text": "ya llevábamos horas intentando resolver el problema",
       "sources": [
         "b2-u37-2-controlling-chronology-lesson:vocabulary"
       ]
     },
     {
-      "id": "vi-01652",
+      "id": "vi-10520fee98c3eaed",
       "language": "vi",
-      "text": "chúng tôi đã suốt nhiều giờ",
+      "text": "chúng tôi đã cố giải quyết vấn đề suốt nhiều giờ",
       "sources": [
         "b2-u37-2-controlling-chronology-lesson:vocabulary"
       ]
@@ -14884,17 +13705,17 @@
       ]
     },
     {
-      "id": "vi-01657",
+      "id": "vi-04ff07ae90440fff",
       "language": "vi",
-      "text": "Đến khi họ báo cho chúng tôi chúng tôi đã suốt nhiều giờ",
+      "text": "Đến khi họ báo cho chúng tôi chúng tôi đã cố giải quyết vấn đề suốt nhiều giờ",
       "sources": [
         "b2-u37-2-controlling-chronology-lesson:daily-phrase"
       ]
     },
     {
-      "id": "es-01656",
+      "id": "es-4637f74a49325871",
       "language": "es",
-      "text": "Para cuando nos avisaron ya llevábamos horas",
+      "text": "Para cuando nos avisaron ya llevábamos horas intentando resolver el problema",
       "sources": [
         "b2-u37-2-controlling-chronology-lesson:daily-phrase"
       ]
@@ -15929,7 +14750,8 @@
       "language": "es",
       "text": "la reunión fue poco productiva",
       "sources": [
-        "b2-u40-1-understatement-lesson:vocabulary"
+        "b2-u40-1-understatement-lesson:vocabulary",
+        "b2-u40-1-understatement-lesson:daily-phrase"
       ]
     },
     {
@@ -15937,7 +14759,8 @@
       "language": "vi",
       "text": "cuộc họp không mấy hiệu quả",
       "sources": [
-        "b2-u40-1-understatement-lesson:vocabulary"
+        "b2-u40-1-understatement-lesson:vocabulary",
+        "b2-u40-1-understatement-lesson:daily-phrase"
       ]
     },
     {
@@ -15970,22 +14793,6 @@
       "text": "nói nhẹ",
       "sources": [
         "b2-u40-1-understatement-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01785",
-      "language": "vi",
-      "text": "Nói cuộc họp không mấy hiệu quả",
-      "sources": [
-        "b2-u40-1-understatement-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01784",
-      "language": "es",
-      "text": "Decir que la reunión fue poco productiva",
-      "sources": [
-        "b2-u40-1-understatement-lesson:daily-phrase"
       ]
     },
     {
@@ -16075,22 +14882,6 @@
       ]
     },
     {
-      "id": "vi-01797",
-      "language": "vi",
-      "text": "Khi cô ấy nói ý tưởng 'thú vị'",
-      "sources": [
-        "b2-u40-2-reading-implication-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01796",
-      "language": "es",
-      "text": "Cuando dijo que la idea era 'interesante'",
-      "sources": [
-        "b2-u40-2-reading-implication-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01798",
       "language": "es",
       "text": "Perfecto: justo hoy que olvidé el paraguas, decide llover.",
@@ -16165,7 +14956,8 @@
       "language": "es",
       "text": "decide llover",
       "sources": [
-        "b2-u40-3-playful-contrast-lesson:vocabulary"
+        "b2-u40-3-playful-contrast-lesson:vocabulary",
+        "b2-u40-3-playful-contrast-lesson:daily-phrase"
       ]
     },
     {
@@ -16173,22 +14965,7 @@
       "language": "vi",
       "text": "thì trời lại quyết định mưa",
       "sources": [
-        "b2-u40-3-playful-contrast-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01809",
-      "language": "vi",
-      "text": "Tuyệt thật đúng hôm",
-      "sources": [
-        "b2-u40-3-playful-contrast-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01808",
-      "language": "es",
-      "text": "Perfecto justo hoy que",
-      "sources": [
+        "b2-u40-3-playful-contrast-lesson:vocabulary",
         "b2-u40-3-playful-contrast-lesson:daily-phrase"
       ]
     },
@@ -16537,22 +15314,6 @@
       ]
     },
     {
-      "id": "vi-01851",
-      "language": "vi",
-      "text": "Giá như tôi đã nói sớm",
-      "sources": [
-        "b2-u41-3-regret-and-learning-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01850",
-      "language": "es",
-      "text": "Ojalá hubiera expresado antes",
-      "sources": [
-        "b2-u41-3-regret-and-learning-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-01852",
       "language": "es",
       "text": "Quiero apoyarte sin que sientas que intento decidir por ti.",
@@ -16636,22 +15397,6 @@
       "text": "thay bạn",
       "sources": [
         "b2-u41-4-relational-nuance-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01863",
-      "language": "vi",
-      "text": "Tôi muốn hỗ trợ bạn mà không khiến bạn cảm thấy",
-      "sources": [
-        "b2-u41-4-relational-nuance-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01862",
-      "language": "es",
-      "text": "Quiero apoyarte sin que sientas",
-      "sources": [
-        "b2-u41-4-relational-nuance-lesson:daily-phrase"
       ]
     },
     {
@@ -17355,7 +16100,8 @@
       "language": "es",
       "text": "estamos usando",
       "sources": [
-        "b2-u43-4-repairing-misunderstanding-lesson:vocabulary"
+        "b2-u43-4-repairing-misunderstanding-lesson:vocabulary",
+        "b2-u43-4-repairing-misunderstanding-lesson:daily-phrase"
       ]
     },
     {
@@ -17363,7 +16109,8 @@
       "language": "vi",
       "text": "chúng ta đang dùng",
       "sources": [
-        "b2-u43-4-repairing-misunderstanding-lesson:vocabulary"
+        "b2-u43-4-repairing-misunderstanding-lesson:vocabulary",
+        "b2-u43-4-repairing-misunderstanding-lesson:daily-phrase"
       ]
     },
     {
@@ -17396,22 +16143,6 @@
       "text": "theo những nghĩa khác nhau",
       "sources": [
         "b2-u43-4-repairing-misunderstanding-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01952",
-      "language": "vi",
-      "text": "Tôi nghĩ chúng ta đang dùng",
-      "sources": [
-        "b2-u43-4-repairing-misunderstanding-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01951",
-      "language": "es",
-      "text": "Creo que estamos usando",
-      "sources": [
-        "b2-u43-4-repairing-misunderstanding-lesson:daily-phrase"
       ]
     },
     {
@@ -17575,7 +16306,8 @@
       "language": "es",
       "text": "también debería ser",
       "sources": [
-        "b2-u44-2-qualified-judgment-lesson:vocabulary"
+        "b2-u44-2-qualified-judgment-lesson:vocabulary",
+        "b2-u44-2-qualified-judgment-lesson:daily-phrase"
       ]
     },
     {
@@ -17583,7 +16315,8 @@
       "language": "vi",
       "text": "nó còn phải",
       "sources": [
-        "b2-u44-2-qualified-judgment-lesson:vocabulary"
+        "b2-u44-2-qualified-judgment-lesson:vocabulary",
+        "b2-u44-2-qualified-judgment-lesson:daily-phrase"
       ]
     },
     {
@@ -17600,22 +16333,6 @@
       "text": "công bằng",
       "sources": [
         "b2-u44-2-qualified-judgment-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-01976",
-      "language": "vi",
-      "text": "thôi chưa đủ Một quyết định hợp pháp",
-      "sources": [
-        "b2-u44-2-qualified-judgment-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-01975",
-      "language": "es",
-      "text": "No basta con que una decisión sea legal",
-      "sources": [
-        "b2-u44-2-qualified-judgment-lesson:daily-phrase"
       ]
     },
     {
@@ -17865,7 +16582,8 @@
       "language": "es",
       "text": "únicamente la velocidad",
       "sources": [
-        "b2-u45-1-explaining-incentives-lesson:vocabulary"
+        "b2-u45-1-explaining-incentives-lesson:vocabulary",
+        "b2-u45-1-explaining-incentives-lesson:daily-phrase"
       ]
     },
     {
@@ -17873,7 +16591,8 @@
       "language": "vi",
       "text": "chỉ tốc độ",
       "sources": [
-        "b2-u45-1-explaining-incentives-lesson:vocabulary"
+        "b2-u45-1-explaining-incentives-lesson:vocabulary",
+        "b2-u45-1-explaining-incentives-lesson:daily-phrase"
       ]
     },
     {
@@ -17890,22 +16609,6 @@
       "text": "thường bị xem nhẹ",
       "sources": [
         "b2-u45-1-explaining-incentives-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02010",
-      "language": "vi",
-      "text": "Khi được khen thưởng chỉ tốc độ",
-      "sources": [
-        "b2-u45-1-explaining-incentives-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02009",
-      "language": "es",
-      "text": "Cuando se premia únicamente la velocidad",
-      "sources": [
-        "b2-u45-1-explaining-incentives-lesson:daily-phrase"
       ]
     },
     {
@@ -18097,22 +16800,6 @@
       ]
     },
     {
-      "id": "vi-02034",
-      "language": "vi",
-      "text": "Người dân càng ít tin vào thể chế",
-      "sources": [
-        "b2-u45-3-institutional-feedback-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02033",
-      "language": "es",
-      "text": "Cuanto menos confía la gente en la institución",
-      "sources": [
-        "b2-u45-3-institutional-feedback-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02035",
       "language": "es",
       "text": "Para que la reforma sea duradera, deben cambiar tanto las normas como los incentivos.",
@@ -18199,22 +16886,6 @@
       ]
     },
     {
-      "id": "vi-02046",
-      "language": "vi",
-      "text": "Để cải cách bền vững đều phải thay đổi",
-      "sources": [
-        "b2-u45-4-structural-reform-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02045",
-      "language": "es",
-      "text": "Para que la reforma sea duradera deben cambiar",
-      "sources": [
-        "b2-u45-4-structural-reform-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02047",
       "language": "es",
       "text": "Es muy probable que el tratamiento reduzca los síntomas, aunque no funcione igual para todos.",
@@ -18273,7 +16944,8 @@
       "language": "es",
       "text": "aunque no funcione igual",
       "sources": [
-        "b2-u46-1-calibrating-certainty-lesson:vocabulary"
+        "b2-u46-1-calibrating-certainty-lesson:vocabulary",
+        "b2-u46-1-calibrating-certainty-lesson:daily-phrase"
       ]
     },
     {
@@ -18281,7 +16953,8 @@
       "language": "vi",
       "text": "dù có thể không hiệu quả như nhau",
       "sources": [
-        "b2-u46-1-calibrating-certainty-lesson:vocabulary"
+        "b2-u46-1-calibrating-certainty-lesson:vocabulary",
+        "b2-u46-1-calibrating-certainty-lesson:daily-phrase"
       ]
     },
     {
@@ -18298,22 +16971,6 @@
       "text": "với mọi người",
       "sources": [
         "b2-u46-1-calibrating-certainty-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02058",
-      "language": "vi",
-      "text": "rất có khả năng phương pháp điều trị làm giảm triệu chứng",
-      "sources": [
-        "b2-u46-1-calibrating-certainty-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02057",
-      "language": "es",
-      "text": "Es muy probable que el tratamiento reduzca los síntomas",
-      "sources": [
-        "b2-u46-1-calibrating-certainty-lesson:daily-phrase"
       ]
     },
     {
@@ -18489,22 +17146,6 @@
       ]
     },
     {
-      "id": "es-02079",
-      "language": "es",
-      "text": "future consequence",
-      "sources": [
-        "b2-u46-3-projecting-consequences-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02080",
-      "language": "vi",
-      "text": "thay đổi dự kiến",
-      "sources": [
-        "b2-u46-3-projecting-consequences-lesson:vocabulary"
-      ]
-    },
-    {
       "id": "vi-02082",
       "language": "vi",
       "text": "Trong vài năm tới nhiều công việc thường ngày",
@@ -18604,22 +17245,6 @@
       "text": "về lâu dài",
       "sources": [
         "b2-u46-4-responsible-uncertainty-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02094",
-      "language": "vi",
-      "text": "Kết quả đầy hứa hẹn nhưng vẫn chưa đủ",
-      "sources": [
-        "b2-u46-4-responsible-uncertainty-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02093",
-      "language": "es",
-      "text": "Los resultados son prometedores pero aún no permiten",
-      "sources": [
-        "b2-u46-4-responsible-uncertainty-lesson:daily-phrase"
       ]
     },
     {
@@ -19313,22 +17938,6 @@
       ]
     },
     {
-      "id": "vi-02177",
-      "language": "vi",
-      "text": "Cả hai bên đều muốn ổn định nhưng hiểu khác nhau",
-      "sources": [
-        "b2-u48-3-integrated-mediation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02176",
-      "language": "es",
-      "text": "Ambas partes buscan estabilidad pero entienden de manera distinta",
-      "sources": [
-        "b2-u48-3-integrated-mediation-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02178",
       "language": "es",
       "text": "Ya puedo defender una posición con matices y adaptar el registro según la situación.",
@@ -19645,7 +18254,8 @@
       "language": "es",
       "text": "dejó entrever que",
       "sources": [
-        "c1-u49-3-calibrating-a-hint-lesson:vocabulary"
+        "c1-u49-3-calibrating-a-hint-lesson:vocabulary",
+        "c1-u49-3-calibrating-a-hint-lesson:daily-phrase"
       ]
     },
     {
@@ -19653,7 +18263,8 @@
       "language": "vi",
       "text": "cô ấy ngầm cho thấy",
       "sources": [
-        "c1-u49-3-calibrating-a-hint-lesson:vocabulary"
+        "c1-u49-3-calibrating-a-hint-lesson:vocabulary",
+        "c1-u49-3-calibrating-a-hint-lesson:daily-phrase"
       ]
     },
     {
@@ -19670,22 +18281,6 @@
       "text": "mình không hào hứng với đề xuất",
       "sources": [
         "c1-u49-3-calibrating-a-hint-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02219",
-      "language": "vi",
-      "text": "Khi nói rằng 'chúng ta sẽ suy nghĩ thêm' cô ấy ngầm cho thấy",
-      "sources": [
-        "c1-u49-3-calibrating-a-hint-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02218",
-      "language": "es",
-      "text": "Al decir que 'ya lo pensaríamos' dejó entrever que",
-      "sources": [
-        "c1-u49-3-calibrating-a-hint-lesson:daily-phrase"
       ]
     },
     {
@@ -19842,22 +18437,6 @@
       "text": "tắt các thiết bị của mình",
       "sources": [
         "c1-u50-1-institutional-voice-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02239",
-      "language": "vi",
-      "text": "Kính đề nghị người tham dự",
-      "sources": [
-        "c1-u50-1-institutional-voice-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02238",
-      "language": "es",
-      "text": "Se ruega a las personas asistentes",
-      "sources": [
-        "c1-u50-1-institutional-voice-lesson:daily-phrase"
       ]
     },
     {
@@ -20247,7 +18826,8 @@
       "language": "es",
       "text": "tanto los costos inmediatos como los beneficios futuros",
       "sources": [
-        "c1-u51-2-developing-the-reasoning-lesson:vocabulary"
+        "c1-u51-2-developing-the-reasoning-lesson:vocabulary",
+        "c1-u51-2-developing-the-reasoning-lesson:daily-phrase"
       ]
     },
     {
@@ -20255,7 +18835,8 @@
       "language": "vi",
       "text": "cả chi phí trước mắt lẫn lợi ích tương lai",
       "sources": [
-        "c1-u51-2-developing-the-reasoning-lesson:vocabulary"
+        "c1-u51-2-developing-the-reasoning-lesson:vocabulary",
+        "c1-u51-2-developing-the-reasoning-lesson:daily-phrase"
       ]
     },
     {
@@ -20272,22 +18853,6 @@
       "text": "khoản đầu tư trở nên hợp lý",
       "sources": [
         "c1-u51-2-developing-the-reasoning-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02289",
-      "language": "vi",
-      "text": "Nếu xem xét cả chi phí trước mắt lẫn lợi ích tương lai",
-      "sources": [
-        "c1-u51-2-developing-the-reasoning-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02288",
-      "language": "es",
-      "text": "Si se consideran tanto los costos inmediatos como los beneficios futuros",
-      "sources": [
-        "c1-u51-2-developing-the-reasoning-lesson:daily-phrase"
       ]
     },
     {
@@ -20705,22 +19270,6 @@
       ]
     },
     {
-      "id": "vi-02339",
-      "language": "vi",
-      "text": "Nếu ai thấy một rủi ro chúng ta chưa xem xét",
-      "sources": [
-        "c1-u52-3-inviting-dissent-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02338",
-      "language": "es",
-      "text": "Si alguien ve un riesgo que no hayamos considerado",
-      "sources": [
-        "c1-u52-3-inviting-dissent-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02340",
       "language": "es",
       "text": "Queda acordado que revisaremos los resultados en seis semanas y corregiremos el rumbo si fuera necesario.",
@@ -20963,22 +19512,6 @@
       ]
     },
     {
-      "id": "vi-02369",
-      "language": "vi",
-      "text": "Hình ảnh chuyến đi không chỉ mô tả sự di chuyển",
-      "sources": [
-        "c1-u53-2-interpreting-an-allusion-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02368",
-      "language": "es",
-      "text": "La referencia al viaje no describe solo un desplazamiento",
-      "sources": [
-        "c1-u53-2-interpreting-an-allusion-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02370",
       "language": "es",
       "text": "Solo entonces comprendió el peso de las palabras que había pronunciado.",
@@ -21046,22 +19579,6 @@
       "text": "của những lời mình đã nói",
       "sources": [
         "c1-u53-3-marked-word-order-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02379",
-      "language": "vi",
-      "text": "Chỉ đến lúc đó cô ấy mới hiểu sức nặng",
-      "sources": [
-        "c1-u53-3-marked-word-order-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02378",
-      "language": "es",
-      "text": "Solo entonces comprendió el peso",
-      "sources": [
-        "c1-u53-3-marked-word-order-lesson:daily-phrase"
       ]
     },
     {
@@ -21307,22 +19824,6 @@
       ]
     },
     {
-      "id": "vi-02409",
-      "language": "vi",
-      "text": "Bản dịch sát chữ sẽ giữ được từ ngữ nhưng làm mất",
-      "sources": [
-        "c1-u54-2-preserving-intention-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02408",
-      "language": "es",
-      "text": "Una traducción literal conservaría las palabras pero perdería",
-      "sources": [
-        "c1-u54-2-preserving-intention-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02410",
       "language": "es",
       "text": "Para que se entienda la broma, conviene explicar primero la relación entre los personajes.",
@@ -21390,22 +19891,6 @@
       "text": "mối quan hệ giữa các nhân vật",
       "sources": [
         "c1-u54-3-adding-context-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02419",
-      "language": "vi",
-      "text": "Để hiểu câu đùa nên giải thích trước",
-      "sources": [
-        "c1-u54-3-adding-context-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02418",
-      "language": "es",
-      "text": "Para que se entienda la broma conviene explicar primero",
-      "sources": [
-        "c1-u54-3-adding-context-lesson:daily-phrase"
       ]
     },
     {
@@ -22081,22 +20566,6 @@
       ]
     },
     {
-      "id": "vi-02499",
-      "language": "vi",
-      "text": "Trong cả ba trường hợp đều thấy cùng một xu hướng",
-      "sources": [
-        "c1-u56-3-synthesizing-a-pattern-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02498",
-      "language": "es",
-      "text": "En los tres casos se observa la misma tendencia",
-      "sources": [
-        "c1-u56-3-synthesizing-a-pattern-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02500",
       "language": "es",
       "text": "La conclusión debe interpretarse con cautela, dado que la muestra era pequeña y poco diversa.",
@@ -22331,22 +20800,6 @@
       ]
     },
     {
-      "id": "vi-02528",
-      "language": "vi",
-      "text": "Nếu mọi quyết định đều bị chi phối theo nghĩa nào",
-      "sources": [
-        "c1-u57-2-testing-a-principle-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02527",
-      "language": "es",
-      "text": "Si toda decisión está condicionada ¿en qué sentido",
-      "sources": [
-        "c1-u57-2-testing-a-principle-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02529",
       "language": "es",
       "text": "Comprender una acción no equivale a justificarla, aunque ambas cosas puedan parecer cercanas.",
@@ -22561,7 +21014,8 @@
       "language": "es",
       "text": "no es quién gana hoy",
       "sources": [
-        "c1-u58-1-addressing-a-broad-audience-lesson:vocabulary"
+        "c1-u58-1-addressing-a-broad-audience-lesson:vocabulary",
+        "c1-u58-1-addressing-a-broad-audience-lesson:daily-phrase"
       ]
     },
     {
@@ -22569,7 +21023,8 @@
       "language": "vi",
       "text": "không phải là ai thắng hôm nay",
       "sources": [
-        "c1-u58-1-addressing-a-broad-audience-lesson:vocabulary"
+        "c1-u58-1-addressing-a-broad-audience-lesson:vocabulary",
+        "c1-u58-1-addressing-a-broad-audience-lesson:daily-phrase"
       ]
     },
     {
@@ -22586,22 +21041,6 @@
       "text": "mà là muốn xây dựng một xã hội như thế nào",
       "sources": [
         "c1-u58-1-addressing-a-broad-audience-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02558",
-      "language": "vi",
-      "text": "Câu hỏi chúng ta cần đặt ra không phải là ai thắng hôm nay",
-      "sources": [
-        "c1-u58-1-addressing-a-broad-audience-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02557",
-      "language": "es",
-      "text": "La pregunta que debemos hacernos no es quién gana hoy",
-      "sources": [
-        "c1-u58-1-addressing-a-broad-audience-lesson:daily-phrase"
       ]
     },
     {
@@ -22847,22 +21286,6 @@
       ]
     },
     {
-      "id": "vi-02588",
-      "language": "vi",
-      "text": "Lời phê bình chỉ ra một rủi ro có thật chính vì vậy",
-      "sources": [
-        "c1-u58-4-answering-criticism-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02587",
-      "language": "es",
-      "text": "La crítica señala un riesgo real precisamente por eso",
-      "sources": [
-        "c1-u58-4-answering-criticism-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02589",
       "language": "es",
       "text": "Después de meses de dudas, decidió dar el paso y presentar su proyecto.",
@@ -22930,22 +21353,6 @@
       "text": "và trình bày dự án",
       "sources": [
         "c1-u59-1-choosing-an-idiom-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02598",
-      "language": "vi",
-      "text": "Sau nhiều tháng do dự cô ấy quyết định mạnh dạn tiến bước",
-      "sources": [
-        "c1-u59-1-choosing-an-idiom-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02597",
-      "language": "es",
-      "text": "Después de meses de dudas decidió dar el paso",
-      "sources": [
-        "c1-u59-1-choosing-an-idiom-lesson:daily-phrase"
       ]
     },
     {
@@ -23102,22 +21509,6 @@
       "text": "có thể nghe lỗi thời",
       "sources": [
         "c1-u59-3-regional-awareness-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02618",
-      "language": "vi",
-      "text": "Ở vùng này cách nói được dùng thường xuyên trong khi ở nơi khác",
-      "sources": [
-        "c1-u59-3-regional-awareness-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02617",
-      "language": "es",
-      "text": "En esta región se usa con frecuencia mientras que en otros lugares",
-      "sources": [
-        "c1-u59-3-regional-awareness-lesson:daily-phrase"
       ]
     },
     {
@@ -23363,22 +21754,6 @@
       ]
     },
     {
-      "id": "vi-02648",
-      "language": "vi",
-      "text": "Tôi đề nghị chúng ta tiến hành nhưng cần có cơ chế cho phép điều chỉnh hướng đi",
-      "sources": [
-        "c1-u60-2-integrated-leadership-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02647",
-      "language": "es",
-      "text": "Propongo que avancemos pero con mecanismos que nos permitan corregir el rumbo",
-      "sources": [
-        "c1-u60-2-integrated-leadership-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02649",
       "language": "es",
       "text": "El desacuerdo no radica en los hechos, sino en el valor que cada parte les atribuye.",
@@ -23421,7 +21796,8 @@
       "language": "es",
       "text": "sino en el valor",
       "sources": [
-        "c1-u60-3-integrated-mediation-lesson:vocabulary"
+        "c1-u60-3-integrated-mediation-lesson:vocabulary",
+        "c1-u60-3-integrated-mediation-lesson:daily-phrase"
       ]
     },
     {
@@ -23429,7 +21805,8 @@
       "language": "vi",
       "text": "mà ở giá trị",
       "sources": [
-        "c1-u60-3-integrated-mediation-lesson:vocabulary"
+        "c1-u60-3-integrated-mediation-lesson:vocabulary",
+        "c1-u60-3-integrated-mediation-lesson:daily-phrase"
       ]
     },
     {
@@ -23446,22 +21823,6 @@
       "text": "mỗi bên gán cho chúng",
       "sources": [
         "c1-u60-3-integrated-mediation-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02658",
-      "language": "vi",
-      "text": "Bất đồng không nằm ở sự kiện mà ở giá trị",
-      "sources": [
-        "c1-u60-3-integrated-mediation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02657",
-      "language": "es",
-      "text": "El desacuerdo no radica en los hechos sino en el valor",
-      "sources": [
-        "c1-u60-3-integrated-mediation-lesson:daily-phrase"
       ]
     },
     {
@@ -23618,22 +21979,6 @@
       "text": "cam kết",
       "sources": [
         "c2-u61-1-reluctance-or-refusal-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02678",
-      "language": "vi",
-      "text": "Không hẳn là anh ấy từ chối đúng hơn là anh ấy có vẻ không sẵn lòng",
-      "sources": [
-        "c2-u61-1-reluctance-or-refusal-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02677",
-      "language": "es",
-      "text": "No es que se negara más bien parecía poco dispuesto",
-      "sources": [
-        "c2-u61-1-reluctance-or-refusal-lesson:daily-phrase"
       ]
     },
     {
@@ -23876,22 +22221,6 @@
       "text": "mà vì tiêu chí được sử dụng",
       "sources": [
         "c2-u61-4-precision-of-stance-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02708",
-      "language": "vi",
-      "text": "Tôi cho rằng điều đó không thỏa đáng không hẳn vì kết quả",
-      "sources": [
-        "c2-u61-4-precision-of-stance-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02707",
-      "language": "es",
-      "text": "Lo considero desacertado no tanto por el resultado",
-      "sources": [
-        "c2-u61-4-precision-of-stance-lesson:daily-phrase"
       ]
     },
     {
@@ -24616,7 +22945,8 @@
       "language": "es",
       "text": "No exigimos unanimidad",
       "sources": [
-        "c2-u64-1-parallel-emphasis-lesson:vocabulary"
+        "c2-u64-1-parallel-emphasis-lesson:vocabulary",
+        "c2-u64-1-parallel-emphasis-lesson:daily-phrase"
       ]
     },
     {
@@ -24624,7 +22954,8 @@
       "language": "vi",
       "text": "Không yêu cầu đồng thuận tuyệt đối",
       "sources": [
-        "c2-u64-1-parallel-emphasis-lesson:vocabulary"
+        "c2-u64-1-parallel-emphasis-lesson:vocabulary",
+        "c2-u64-1-parallel-emphasis-lesson:daily-phrase"
       ]
     },
     {
@@ -24641,22 +22972,6 @@
       "text": "yêu cầu sự trung thực",
       "sources": [
         "c2-u64-1-parallel-emphasis-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02797",
-      "language": "vi",
-      "text": "Chúng ta không đòi sự chắc chắn; chúng ta đòi tính nghiêm cẩn Không yêu cầu đồng thuận tuyệt đối",
-      "sources": [
-        "c2-u64-1-parallel-emphasis-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02796",
-      "language": "es",
-      "text": "No pedimos certezas; pedimos rigor No exigimos unanimidad",
-      "sources": [
-        "c2-u64-1-parallel-emphasis-lesson:daily-phrase"
       ]
     },
     {
@@ -24727,22 +23042,6 @@
       "text": "và chỉ lúc đó mới trả lời",
       "sources": [
         "c2-u64-2-rhythmic-accumulation-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02807",
-      "language": "vi",
-      "text": "Cô ấy lắng nghe, do dự suy nghĩ lại",
-      "sources": [
-        "c2-u64-2-rhythmic-accumulation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02806",
-      "language": "es",
-      "text": "Escuchó, dudó volvió sobre sus pasos",
-      "sources": [
-        "c2-u64-2-rhythmic-accumulation-lesson:daily-phrase"
       ]
     },
     {
@@ -24899,22 +23198,6 @@
       "text": "nói một cách nhẹ nhàng",
       "sources": [
         "c2-u64-4-controlled-understatement-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02827",
-      "language": "vi",
-      "text": "Kết quả còn cách xa lý tưởng",
-      "sources": [
-        "c2-u64-4-controlled-understatement-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02826",
-      "language": "es",
-      "text": "El resultado dista bastante de ser ideal",
-      "sources": [
-        "c2-u64-4-controlled-understatement-lesson:daily-phrase"
       ]
     },
     {
@@ -26192,22 +24475,6 @@
       ]
     },
     {
-      "id": "vi-02977",
-      "language": "vi",
-      "text": "Chúng ta đang giả định sở thích không đổi",
-      "sources": [
-        "c2-u68-3-clarifying-assumptions-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02976",
-      "language": "es",
-      "text": "¿Estamos suponiendo que las preferencias permanecen estables",
-      "sources": [
-        "c2-u68-3-clarifying-assumptions-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02978",
       "language": "es",
       "text": "La explicación funciona en el plano descriptivo, pero aún falta justificar la recomendación normativa.",
@@ -26278,22 +24545,6 @@
       ]
     },
     {
-      "id": "vi-02987",
-      "language": "vi",
-      "text": "Lời giải thích phù hợp ở bình diện mô tả nhưng vẫn cần được biện minh",
-      "sources": [
-        "c2-u68-4-separating-levels-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02986",
-      "language": "es",
-      "text": "La explicación funciona en el plano descriptivo pero aún falta justificar",
-      "sources": [
-        "c2-u68-4-separating-levels-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-02988",
       "language": "es",
       "text": "La gracia reside en que 'banco' activa a la vez la imagen del dinero y la de sentarse.",
@@ -26361,22 +24612,6 @@
       "text": "tiền bạc và chỗ ngồi",
       "sources": [
         "c2-u69-1-layered-ambiguity-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-02997",
-      "language": "vi",
-      "text": "Cái hay nằm ở chỗ 'banco' đồng thời gợi",
-      "sources": [
-        "c2-u69-1-layered-ambiguity-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-02996",
-      "language": "es",
-      "text": "La gracia reside en que 'banco' activa a la vez",
-      "sources": [
-        "c2-u69-1-layered-ambiguity-lesson:daily-phrase"
       ]
     },
     {
@@ -27110,7 +25345,8 @@
       "language": "es",
       "text": "una pregunta honesta, una pausa",
       "sources": [
-        "c2-u71-2-rhythmic-intimacy-lesson:vocabulary"
+        "c2-u71-2-rhythmic-intimacy-lesson:vocabulary",
+        "c2-u71-2-rhythmic-intimacy-lesson:daily-phrase"
       ]
     },
     {
@@ -27118,7 +25354,8 @@
       "language": "vi",
       "text": "một câu hỏi chân thành, một khoảng lặng",
       "sources": [
-        "c2-u71-2-rhythmic-intimacy-lesson:vocabulary"
+        "c2-u71-2-rhythmic-intimacy-lesson:vocabulary",
+        "c2-u71-2-rhythmic-intimacy-lesson:daily-phrase"
       ]
     },
     {
@@ -27135,22 +25372,6 @@
       "text": "và sự sẵn lòng không tự vệ ngay",
       "sources": [
         "c2-u71-2-rhythmic-intimacy-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-03087",
-      "language": "vi",
-      "text": "Đôi khi chỉ cần một câu hỏi chân thành, một khoảng lặng",
-      "sources": [
-        "c2-u71-2-rhythmic-intimacy-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-03086",
-      "language": "es",
-      "text": "A veces basta una pregunta honesta, una pausa",
-      "sources": [
-        "c2-u71-2-rhythmic-intimacy-lesson:daily-phrase"
       ]
     },
     {
@@ -27310,22 +25531,6 @@
       ]
     },
     {
-      "id": "vi-03107",
-      "language": "vi",
-      "text": "Câu văn tao nhã nhưng không phải của tôi tôi viết lại",
-      "sources": [
-        "c2-u71-4-self-editing-voice-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-03106",
-      "language": "es",
-      "text": "La frase era elegante, pero no era mía la reescribí",
-      "sources": [
-        "c2-u71-4-self-editing-voice-lesson:daily-phrase"
-      ]
-    },
-    {
       "id": "es-03108",
       "language": "es",
       "text": "La objeción es atendible, aunque afecta a la aplicación del principio y no al principio mismo.",
@@ -27454,7 +25659,8 @@
       "language": "es",
       "text": "el sistema aprende del pasado",
       "sources": [
-        "c2-u72-2-integrated-reformulation-lesson:vocabulary"
+        "c2-u72-2-integrated-reformulation-lesson:vocabulary",
+        "c2-u72-2-integrated-reformulation-lesson:daily-phrase"
       ]
     },
     {
@@ -27462,7 +25668,8 @@
       "language": "vi",
       "text": "hệ thống học từ quá khứ",
       "sources": [
-        "c2-u72-2-integrated-reformulation-lesson:vocabulary"
+        "c2-u72-2-integrated-reformulation-lesson:vocabulary",
+        "c2-u72-2-integrated-reformulation-lesson:daily-phrase"
       ]
     },
     {
@@ -27479,22 +25686,6 @@
       "text": "nhưng cũng thừa hưởng thiên kiến của nó",
       "sources": [
         "c2-u72-2-integrated-reformulation-lesson:vocabulary"
-      ]
-    },
-    {
-      "id": "vi-03127",
-      "language": "vi",
-      "text": "Nói không dùng thuật ngữ chuyên môn hệ thống học từ quá khứ",
-      "sources": [
-        "c2-u72-2-integrated-reformulation-lesson:daily-phrase"
-      ]
-    },
-    {
-      "id": "es-03126",
-      "language": "es",
-      "text": "Si lo expreso sin tecnicismos el sistema aprende del pasado",
-      "sources": [
-        "c2-u72-2-integrated-reformulation-lesson:daily-phrase"
       ]
     },
     {
@@ -28368,29 +26559,6 @@
         "es:inventory:numerals:1:input-retrieval:answer",
         "es:inventory:numerals:9:form-sound:choice-audio",
         "es:inventory:numerals:9:form-sound-retrieval:choice-audio"
-      ]
-    },
-    {
-      "id": "es-03180",
-      "language": "es",
-      "text": "2",
-      "sources": [
-        "es:inventory:numerals:0:form-sound:choice-audio",
-        "es:inventory:numerals:0:form-sound-retrieval:choice-audio",
-        "es:inventory:numerals:1:form-sound:choice-audio",
-        "es:inventory:numerals:1:form-sound-retrieval:choice-audio",
-        "es:inventory:numerals:2:identify:answer",
-        "es:inventory:numerals:2:identify-context:answer",
-        "es:inventory:numerals:2:sound-form:exercise-audio",
-        "es:inventory:numerals:2:sound-form:answer",
-        "es:inventory:numerals:2:sound-form-retrieval:exercise-audio",
-        "es:inventory:numerals:2:sound-form-retrieval:answer",
-        "es:inventory:numerals:2:form-sound:answer",
-        "es:inventory:numerals:2:form-sound:choice-audio",
-        "es:inventory:numerals:2:form-sound-retrieval:answer",
-        "es:inventory:numerals:2:form-sound-retrieval:choice-audio",
-        "es:inventory:numerals:2:input:answer",
-        "es:inventory:numerals:2:input-retrieval:answer"
       ]
     },
     {
@@ -31024,6 +29192,29 @@
         "vi:word:Việt:write-2:answer",
         "vi:word:Việt:heard-input:exercise-audio",
         "vi:word:Việt:heard-input:answer"
+      ]
+    },
+    {
+      "id": "vi-00830",
+      "language": "vi",
+      "text": "không",
+      "sources": [
+        "vi:inventory:numerals:0:identify:answer",
+        "vi:inventory:numerals:0:identify-context:answer",
+        "vi:inventory:numerals:0:sound-form:exercise-audio",
+        "vi:inventory:numerals:0:sound-form:answer",
+        "vi:inventory:numerals:0:sound-form-retrieval:exercise-audio",
+        "vi:inventory:numerals:0:sound-form-retrieval:answer",
+        "vi:inventory:numerals:0:form-sound:answer",
+        "vi:inventory:numerals:0:form-sound:choice-audio",
+        "vi:inventory:numerals:0:form-sound-retrieval:answer",
+        "vi:inventory:numerals:0:form-sound-retrieval:choice-audio",
+        "vi:inventory:numerals:0:input:answer",
+        "vi:inventory:numerals:0:input-retrieval:answer",
+        "vi:inventory:numerals:8:form-sound:choice-audio",
+        "vi:inventory:numerals:8:form-sound-retrieval:choice-audio",
+        "vi:inventory:numerals:9:form-sound:choice-audio",
+        "vi:inventory:numerals:9:form-sound-retrieval:choice-audio"
       ]
     },
     {

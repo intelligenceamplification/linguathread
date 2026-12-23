@@ -189,7 +189,18 @@ def accepted_local_policies(root=ROOT):
         required = {"language", "voice", "backend", "recipeSha256", "normalTempo", "referenceSha256", "approvedClipSha256"}
         for entry in read(supplement):
             hashes = entry.get("approvedClipSha256", [])
-            if (set(entry) != required or entry["language"] not in {"es", "vi"}
+            # English additions are individually approved local Kokoro masters,
+            # restricted to the already accepted, generation-enabled presets.
+            english_allowed = entry.get("language") == "en" and any(
+                profile.get("language") == "en" and profile.get("approvedAt")
+                and profile.get("generationEnabled", True)
+                and profile.get("backend") == entry.get("backend") == "Kokoro-82M"
+                and profile.get("referenceSha256") == entry.get("referenceSha256")
+                and profile.get("gender") == entry.get("voice")
+                and profile.get("normalTempo") == entry.get("normalTempo")
+                for profile in read(path)["profiles"]
+            )
+            if (set(entry) != required or (entry["language"] not in {"es", "vi"} and not english_allowed)
                     or entry["voice"] not in {"male", "female"} or not entry["backend"]
                     or not 0.75 <= entry["normalTempo"] <= 1
                     or not hashes or len(hashes) != len(set(hashes)) or set(hashes) & seen

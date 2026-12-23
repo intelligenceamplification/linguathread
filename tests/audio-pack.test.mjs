@@ -201,6 +201,14 @@ test('a specifically batch-approved sentence may supply clearly contextual phras
   assert.deepEqual(approved.sampledBatchApproval, { batchId: '20261103-sampled-lessons', approvedAt: '2026-11-03' });
   try {
     globalThis.window = { __LINGUATHREAD_NATIVE_AUDIO_PACK__: pack };
+    // Individually reviewed takes now exist for these two phrases. Verify the
+    // production path first, then isolate the fallback fixture to test it.
+    for (const cue of [phrase, 'muchas personas dependen de él']) {
+      const selected = await approvedAudioFor(cue, 'es', sentence);
+      assert.equal(selected?.text, cue);
+      assert.ok(selected?.reviewedAt);
+    }
+    pack.clips = [approved];
     const fallback = await approvedAudioFor(phrase, 'es', sentence);
     assert.equal(fallback?.sha256, approved.sha256);
     assert.equal(fallback.reviewedAt, undefined);
