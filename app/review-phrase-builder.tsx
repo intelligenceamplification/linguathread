@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
+import { shuffleAttempt } from "./assessment-integrity";
 
-type Props = { direction: "ltr" | "rtl"; words: string[]; selected: number[]; disabled: boolean; onChange: (selected: number[]) => void; onUndo: () => void; canUndo: boolean };
+type Props = { seed: string; direction: "ltr" | "rtl"; words: string[]; selected: number[]; disabled: boolean; onChange: (selected: number[]) => void; onUndo: () => void; canUndo: boolean };
 
 /** Occurrences have distinct identities, even when their text is the same. */
-export default function ReviewPhraseBuilder({ direction, words, selected, disabled, onChange, onUndo, canUndo }: Props) {
+export default function ReviewPhraseBuilder({ seed, direction, words, selected, disabled, onChange, onUndo, canUndo }: Props) {
   const [moving, setMoving] = useState<number | null>(null);
-  const order = words.map((_, index) => index).reverse();
+  const order = shuffleAttempt(words.map((_, index) => index), seed);
   function chooseSelected(id: number, index: number) {
     if (moving !== null) {
       const next = [...selected]; next.splice(index, 0, moving); onChange(next); setMoving(null);

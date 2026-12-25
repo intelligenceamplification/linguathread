@@ -1,5 +1,5 @@
 import type { LessonDefinition } from "./curriculum";
-import { activeSelections, type LanguageProfile } from "./language-profile";
+import { activeCommunicationLanguages, type LanguageProfile } from "./language-profile";
 import type { LearnerModel, RetrievalEdge } from "./learning-engine";
 
 export type PracticeCapsule = {
@@ -19,13 +19,13 @@ function expressions(lesson: LessonDefinition, languages: string[]) {
 }
 
 export function practiceCapsule(lesson: LessonDefinition, profile: LanguageProfile, model: LearnerModel, course: LessonDefinition[], stage: string, now = Date.now()): PracticeCapsule {
-  const languages = activeSelections(profile).map(item => item.language).filter(language => language !== profile.native);
-  const stack: string[] = [profile.native, ...languages];
+  const languages = activeCommunicationLanguages(profile);
+  const stack: string[] = ["English", ...languages];
   const grammar: Record<string, { pattern: string; explanation: string }> = { English: lesson.grammar.anchor, Spanish: lesson.grammar.target, Vietnamese: lesson.grammar.bridge, ...lesson.grammar.additional };
   const evidence = Object.values(model.evidence).filter(item => item.attempts > 0 && stack.includes(item.language) && (!item.edge || (stack.includes(item.edge.fromLanguage) && stack.includes(item.edge.toLanguage))));
   const recentIds = [...new Set(evidence.sort((a, b) => b.lastPracticedAt.localeCompare(a.lastPracticedAt)).map(item => item.objectiveId))];
   return {
-    anchor: profile.native, languages,
+    anchor: "English", languages,
     lesson: { id: lesson.id, title: lesson.title, topic: lesson.unitTitle, level: lesson.level, skill: lesson.skill, stage },
     expressions: expressions(lesson, stack),
     structures: stack.filter(language => grammar[language]).map(language => ({ language, pattern: grammar[language].pattern, explanation: grammar[language].explanation.slice(0, 260) })),
@@ -60,12 +60,12 @@ export const personalPracticeHandoff = "Load my current lesson with Nuevo Flow P
 export type PracticeHandoff = { full: string; fallback: string; personal: string };
 
 export function practiceHandoff(capsule: PracticeCapsule): PracticeHandoff {
-  const learnerInstructions = capsule.anchor === "English" && capsule.languages.includes("Spanish") && capsule.languages.includes("Vietnamese")
+  const learnerInstructions = capsule.anchor === "English" && capsule.languages[0] === "Spanish" && capsule.languages[1] === "Vietnamese"
     ? personalPracticeHandoff.slice(personalPracticeHandoff.indexOf(". ") + 2)
-    : `Give me one ${capsule.anchor} cue at a time. Wait for my attempt in each active language before revealing answers. Correct briefly, unpack exact phrases on request, and have me rebuild and later recall the sentence aloud. Start now.`;
+    : `Give me one ${capsule.anchor} cue at a time. Wait for my attempt in ${capsule.languages.join(" then ")} before revealing answers. Correct briefly, unpack exact phrases on request, and have me rebuild and later recall the sentence aloud. Start now.`;
   return {
     full: livePracticePrompt(capsule),
-    personal: personalPracticeHandoff,
+    personal: capsule.anchor === "English" && capsule.languages[0] === "Spanish" && capsule.languages[1] === "Vietnamese" ? personalPracticeHandoff : `Load my current lesson with Nuevo Flow Personal Practice. ${learnerInstructions}`,
     fallback: [`Current Nuevo Flow lesson: ${capsule.lesson.title}`, ...capsule.expressions.map(({ language, text }) => `${language}: ${text}`), "", learnerInstructions].join("\n").normalize("NFC"),
   };
 }

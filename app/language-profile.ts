@@ -26,6 +26,8 @@ export type LanguageProfile = {
   revision: number;
   modifiedAt: number;
   syncPending?: boolean;
+  englishCourseOptIn?: boolean;
+  communicationPrimary?: "Spanish" | "Vietnamese";
   native: LanguageName;
   second: LanguageName | null;
   secondConfidence: Confidence | null;
@@ -99,6 +101,8 @@ export function normalizeLanguageProfile(value: unknown, migrationTime = Date.no
     ? source.secondConfidence as Confidence : activeSecond ? "developing" : null;
   return {
     schemaVersion: 2, revision, modifiedAt, syncPending: source.syncPending === true,
+    ...(source.englishCourseOptIn === true ? { englishCourseOptIn: true } : {}),
+    ...(source.communicationPrimary === "Spanish" || source.communicationPrimary === "Vietnamese" ? { communicationPrimary: source.communicationPrimary } : {}),
     native, second: activeSecond, secondConfidence,
     additional: active.filter(item => item !== activeSecond), selections,
   };
@@ -138,4 +142,38 @@ export function newLanguageProfile(now = Date.now()): LanguageProfile {
     schemaVersion: 2, revision: 0, modifiedAt: now,
     native: "English", second: "Vietnamese", secondConfidence: "developing", additional: ["Spanish"],
   }, now)!;
+}
+
+/** Both communication paths use English explanations, independent of a
+ * learner's native language. Legacy two-language profiles keep Spanish first. */
+export type CommunicationLanguage = "Spanish" | "Vietnamese";
+export function activeCommunicationLanguages(profile: LanguageProfile): CommunicationLanguage[] {
+  if (profile.native !== "English" && profile.englishCourseOptIn !== true) return [];
+  const selected = activeSelections(profile).map(item => item.language).filter((item): item is CommunicationLanguage => item === "Spanish" || item === "Vietnamese");
+  const preferred = profile.communicationPrimary || (selected.includes("Spanish") ? "Spanish" : selected[0]);
+  return preferred && selected.includes(preferred) ? [preferred,...selected.filter(item => item !== preferred)] : selected;
+}
+export function canStudySpanish(profile: LanguageProfile): boolean { return activeCommunicationLanguages(profile).includes("Spanish"); }
+export function canStudyVietnamese(profile: LanguageProfile): boolean { return activeCommunicationLanguages(profile).includes("Vietnamese"); }
+export type CourseEntry =
+  | { kind: "communication"; language: CommunicationLanguage; start: StartingChoice }
+  | { kind: "writing"; language: "en" | "es" | "vi"; name: "English" | "Spanish" | "Vietnamese" }
+  | { kind: "path" };
+
+export function courseEntry(profile: LanguageProfile): CourseEntry {
+  const projected = launchProfileView(profile);
+  const target = activeCommunicationLanguages(projected)[0];
+  if (target) return { kind: "communication", language: target, start: activeSelections(projected).find(item => item.language === target)?.communicationStart || "foundations" };
+  const first = activeSelections(projected)[0];
+  if (!first) return { kind: "path" };
+  if (first.language === "English") return { kind: "writing", language: "en", name: "English" };
+  if (first.language === "Spanish") return { kind: "writing", language: "es", name: "Spanish" };
+  if (first.language === "Vietnamese") return { kind: "writing", language: "vi", name: "Vietnamese" };
+  return { kind: "path" };
+}
+
+export function courseEntryLabel(entry: CourseEntry): string {
+  if (entry.kind === "writing") return `Open ${entry.name} writing path`;
+  if (entry.kind === "communication") return entry.start === "check" ? `Check my ${entry.language} foundations` : `Begin ${entry.language} foundations`;
+  return "Open Language Path";
 }

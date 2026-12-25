@@ -21,7 +21,7 @@ export function flashcardCatalog(course: LessonDefinition[], model: LearnerModel
     const cards: Flashcard[] = [];
     const add = (kind: Flashcard["kind"], prompt: string, spanish: string, vietnamese: string, explanation?: string) => {
       for (const language of ["Spanish", "Vietnamese"] as const) {
-        if (!active.has(language)) continue;
+        if (!active.has(language) || (!completedIds.includes(lesson.id) && !(active.has("Spanish") && active.has("Vietnamese")) && !history.some(item => item.language === language))) continue;
         const answer = language === "Spanish" ? spanish : vietnamese;
         if (!answer) continue;
         const id = `${objective(lesson)}::card:${language}:${encodeURIComponent(answer.normalize("NFC"))}`;
@@ -31,7 +31,7 @@ export function flashcardCatalog(course: LessonDefinition[], model: LearnerModel
         const patternTurn = Boolean(evidence && evidence.supportedSuccesses % 2 === 1);
         if (kind === "Pattern" && !patternTurn) continue;
         if (kind === "Expression" && patternTurn) continue;
-        cards.push({ id, objectiveId: id, lesson, language, promptLanguage: "English", kind, prompt, answer, explanation, edge, evidence,
+        cards.push({ id, objectiveId: id, lesson, language, promptLanguage: "English", kind, prompt: kind === "Pattern" && language === "Vietnamese" ? `${lesson.grammar.bridge.pattern}\n${lesson.sentence.anchor}` : prompt, answer, explanation: language === "Vietnamese" ? (kind === "Pattern" ? lesson.grammar.bridge.explanation : undefined) : explanation, edge, evidence,
           thoughtKey: kind === "Vocabulary" ? JSON.stringify([prompt, spanish, vietnamese]) : lesson.sentence.anchor,
           stack: ([{ language: "Spanish", text: spanish }, { language: "Vietnamese", text: vietnamese }] as Flashcard["stack"]).filter(row => active.has(row.language)),
           reason: failed(evidence) || history.some(failed) ? "Strengthen" : evidence ? "Due" : "Explore recall" });
@@ -41,7 +41,7 @@ export function flashcardCatalog(course: LessonDefinition[], model: LearnerModel
     add("Pattern", `${lesson.grammar.focus}\n${lesson.sentence.anchor}`, lesson.sentence.target, lesson.sentence.bridge, lesson.grammar.insight);
     for (const word of lesson.vocabulary) add("Vocabulary", word.english, word.word, word.vietnamese, word.note);
     for (const exercise of lesson.reviewExercises || []) {
-      if (!["English", "Spanish", "Vietnamese"].includes(exercise.language) || !active.has(exercise.language) || exercise.edge.toModality !== "written" || exercise.edge.fromModality === "audio") continue;
+      if (!["English", "Spanish", "Vietnamese"].includes(exercise.language) || !active.has(exercise.language) || (exercise.language !== "English" && exercise.edge.fromLanguage !== "English" && !active.has(exercise.edge.fromLanguage)) || exercise.edge.toModality !== "written" || exercise.edge.fromModality === "audio") continue;
       const id = `${objective(lesson)}::authored-card:${exercise.id}`;
       const edge: RetrievalEdge = { ...exercise.edge, retrievalType: "recognition" };
       const evidence = model.evidence[edgeEvidenceKey(id, edge)];

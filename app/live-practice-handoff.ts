@@ -1,3 +1,4 @@
+import { newSessionId } from "./session-id";
 // Only this boundary knows about the clipboard and external destination.
 export const chatGPTDestination = "https://chatgpt.com/";
 type NativePractice = { postMessage: (value: unknown) => void };
@@ -13,7 +14,7 @@ export async function copyPracticeContext(text: string, clipboard?: { fallback: 
     return false;
   }
   return await new Promise<boolean>((resolve, reject) => {
-    const requestID = crypto.randomUUID();
+    const requestID = newSessionId();
     const cleanup = () => { clearTimeout(timeout); window.removeEventListener("linguathread:practice-copy", result); };
     const result = (event: Event) => {
       const detail = (event as CustomEvent<{ requestID: string; copied: boolean; personalPracticeReady?: boolean }>).detail;

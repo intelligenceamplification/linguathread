@@ -8,7 +8,7 @@ type ThreadStyle = CSSProperties & {
   "--pointer-y"?: string;
 };
 
-export function FirstLaunchIntro({ onBegin }: { onBegin: () => void }) {
+export function FirstLaunchIntro({ onBegin, resume }: { onBegin: () => void; resume?: { label: string; detail?: string } | null }) {
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const threadStyle: ThreadStyle = {
     "--pointer-x": `${pointer.x}px`,
@@ -16,7 +16,7 @@ export function FirstLaunchIntro({ onBegin }: { onBegin: () => void }) {
   };
 
   function followPointer(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType === "touch") return;
+    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     setPointer({
       x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 16,
@@ -81,8 +81,9 @@ export function FirstLaunchIntro({ onBegin }: { onBegin: () => void }) {
             <h1 id="intro-title"><BrandMark className="intro-brand-symbol" /><span>Nuevo Flow</span></h1>
           </div>
           <p className="intro-title-line">The Language Stacking App</p>
-          <p className="intro-invitation">Build on your native language. Find your rhythm in others.</p>
-          <button className="primary-action intro-begin" onClick={onBegin}>Begin <span aria-hidden="true">→</span></button>
+          <p className="intro-invitation">{resume ? resume.detail || "Pick up where you left off." : "Build on your native language. Find your rhythm in others."}</p>
+          <button className="primary-action intro-begin" onClick={onBegin}>{resume?.label || "Begin"} <span aria-hidden="true">→</span></button>
+          <nav className="intro-information-links" aria-label="App information"><a href="/privacy">Privacy</a><a href="/support">Support</a></nav>
         </div>
       </section>
     </main>

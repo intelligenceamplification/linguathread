@@ -25,11 +25,15 @@ const nativeSpeechErrorEvent = "linguathread:native-speech-error";
 const subscribeToSpeechSupport = () => () => {};
 const nativeHandler = () => (window as Window & { webkit?: { messageHandlers?: { linguathreadAudio?: { postMessage: (value: unknown) => void } } }; __LINGUATHREAD_NATIVE_SPEECH__?: boolean; __LINGUATHREAD_NATIVE_CLIP__?: boolean }).webkit?.messageHandlers?.linguathreadAudio;
 const supportsNativeClip = () => Boolean((window as Window & { __LINGUATHREAD_NATIVE_CLIP__?: boolean }).__LINGUATHREAD_NATIVE_CLIP__);
-const hasSpeechSupport = () => Boolean(nativeHandler()) || ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+const hasSpeechSupport = () => Boolean(nativeHandler()) || typeof Audio !== "undefined" || ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
 const noServerSpeechSupport = () => false;
 const nativeAudioVersion = () => (window as Window & { __LINGUATHREAD_NATIVE_AUDIO_VERSION__?: number }).__LINGUATHREAD_NATIVE_AUDIO_VERSION__ ?? 0;
 
-export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false, labelText, reviewedOnly = false, studySpeed, onStudySpeedChange }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean; labelText?: string; reviewedOnly?: boolean; studySpeed?: "normal" | "slow"; onStudySpeedChange?: (speed: "normal" | "slow") => void }) {
+export function LessonAudioSpeed(){
+ const speed=useSyncExternalStore(subscribeSpeed,readSpeed,serverSpeed);
+ return <label className="lesson-audio-speed"><span>Lesson speed</span><select className="audio-speed" aria-label="Lesson playback speed" value={speed} onChange={event=>{memorySpeed=event.target.value==="slow"?"slow":"normal";try{localStorage.setItem(speedKey,memorySpeed);}catch{/* Keep memory speed. */}window.dispatchEvent(new Event(speedEvent));}}><option value="normal">Normal</option><option value="slow">Slow</option></select></label>;
+}
+export default function ListenButton({ text: requestedText, language, contextText, onUse, onPlayback, onComplete, onError, compact = false, approvedOnly = false, vocabulary = false, labelText, reviewedOnly = false, hideSpeed = false, studySpeed, onStudySpeedChange }: { text: string; language: FoundationLanguage; contextText?: string; onUse?: () => void; onPlayback?: () => void; onComplete?: (reviewed?: boolean) => void; onError?: () => void; compact?: boolean; approvedOnly?: boolean; vocabulary?: boolean; labelText?: string; reviewedOnly?: boolean; hideSpeed?:boolean; studySpeed?: "normal" | "slow"; onStudySpeedChange?: (speed: "normal" | "slow") => void }) {
  const text = requiresNativeApprovedAudio(language) && !reviewedOnly ? instructionalAudioText(requestedText, language) : requestedText;
  const sentenceModel = vocabulary ? vocabularySentenceModel(requestedText, language) : undefined;
  const activeTextKey = `${language}\u0000${text}\u0000${vocabulary}\u0000${reviewedOnly}\u0000${sentenceModel || contextText || ""}`;
@@ -63,15 +67,28 @@ export default function ListenButton({ text: requestedText, language, contextTex
  const audioRef = useRef<HTMLAudioElement | null>(null);
  const selectedClip = useRef<{ key: string; clip: ApprovedAudioClip | null } | null>(null);
  const independentPlayback = useRef(false);
+ const startDeadline = useRef<number | null>(null);
+ const clearDeadline = () => { if (startDeadline.current !== null) window.clearTimeout(startDeadline.current); startDeadline.current = null; };
+ const markFailure = () => {
+   clearDeadline(); selectedClip.current = null; setPreparingKey(null); setSpeaking(false); setUnavailable(true); failure.current?.();
+ };
+ const cancelCurrent = () => {
+   clearDeadline();
+   const stoppedRequest = nativeRequest.current; requestGeneration.current++;
+   nativeRequest.current = `${id}:inactive:${requestGeneration.current}`;
+   nativeHandler()?.postMessage({ action: "stop", requestID: stoppedRequest });
+   audioRef.current?.pause(); window.speechSynthesis?.cancel();
+   setPreparingKey(null); setSpeaking(false);
+ };
  useEffect(() => {
-  if ((!contextText && !sentenceModel && !requireVerifiedModel) || !supported || nativeAudioNeedsUpdate(language)) return;
+  if (!supported || nativeAudioNeedsUpdate(language)) return;
   let cancelled = false;
   approvedAudioFor(text, language, contextText, vocabulary, reviewedOnly).then((clip) => {
    if (cancelled) return;
+   if (clip) selectedClip.current = { key: activeTextKey, clip };
    if (requireVerifiedModel) {
-    selectedClip.current = { key: activeTextKey, clip };
     setVerifiedModel({ key: activeTextKey, available: Boolean(clip) });
-    if (reviewedOnly && !clip) failure.current?.();
+    if (!clip) { setUnavailable(true); failure.current?.(); }
    }
    if (clip) setContextModel({ key: activeTextKey, text: clip.text });
   });
@@ -93,48 +110,49 @@ export default function ListenButton({ text: requestedText, language, contextTex
 
  useEffect(() => {
   const requests = requestGeneration;
-  const resetForAnother = (event: Event) => { if ((event as CustomEvent<string>).detail !== id) { const stoppedRequest = nativeRequest.current; requestGeneration.current++; nativeRequest.current = `${id}:inactive:${requestGeneration.current}`; nativeHandler()?.postMessage({ action: "stop", requestID: stoppedRequest }); audioRef.current?.pause(); setSpeaking(false); setPreparingKey(null); } };
+  const resetForAnother = (event: Event) => { if ((event as CustomEvent<string>).detail !== id) { clearDeadline(); const stoppedRequest = nativeRequest.current; requestGeneration.current++; nativeRequest.current = `${id}:inactive:${requestGeneration.current}`; nativeHandler()?.postMessage({ action: "stop", requestID: stoppedRequest }); audioRef.current?.pause(); setSpeaking(false); setPreparingKey(null); } };
   window.addEventListener(speechEvent, resetForAnother);
-  const nativeEnded = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { setPreparingKey(null); setSpeaking(false); completion.current?.(independentPlayback.current); } };
-  const nativeStarted = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { setPreparingKey(null); setSpeaking(true); playback.current?.(); } };
-  const nativeCancelled = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { setPreparingKey(null); setSpeaking(false); } };
-  const nativeError = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { setPreparingKey(null); setSpeaking(false); if (requiresNativeApprovedAudio(language)) setUnavailable(true); failure.current?.(); } };
+  const nativeEnded = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { clearDeadline(); setPreparingKey(null); setSpeaking(false); completion.current?.(independentPlayback.current); } };
+  const nativeStarted = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { clearDeadline(); setPreparingKey(null); setSpeaking(true); playback.current?.(); } };
+  const nativeCancelled = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { clearDeadline(); setPreparingKey(null); setSpeaking(false); } };
+  const nativeError = (event: Event) => { if ((event as CustomEvent<string>).detail === nativeRequest.current) { markFailure(); } };
   window.addEventListener(nativeSpeechEndEvent, nativeEnded);
   window.addEventListener(nativeSpeechStartEvent, nativeStarted);
   window.addEventListener(nativeSpeechCancelEvent, nativeCancelled);
   window.addEventListener(nativeSpeechErrorEvent, nativeError);
+  const hidden = () => { if (document.visibilityState === "hidden" && (speakingRef.current || preparingRef.current)) cancelCurrent(); };
+  document.addEventListener("visibilitychange", hidden);
   return () => {
-   window.removeEventListener(speechEvent, resetForAnother); window.removeEventListener(nativeSpeechEndEvent, nativeEnded); window.removeEventListener(nativeSpeechStartEvent, nativeStarted); window.removeEventListener(nativeSpeechCancelEvent, nativeCancelled); window.removeEventListener(nativeSpeechErrorEvent, nativeError);
+   clearDeadline(); document.removeEventListener("visibilitychange",hidden); window.removeEventListener(speechEvent, resetForAnother); window.removeEventListener(nativeSpeechEndEvent, nativeEnded); window.removeEventListener(nativeSpeechStartEvent, nativeStarted); window.removeEventListener(nativeSpeechCancelEvent, nativeCancelled); window.removeEventListener(nativeSpeechErrorEvent, nativeError);
    const stoppedRequest = nativeRequest.current; requests.current++; nativeRequest.current = `${id}:inactive:${requests.current}`;
    if (speakingRef.current || preparingRef.current) { nativeHandler()?.postMessage({ action: "stop", requestID: stoppedRequest }); window.speechSynthesis?.cancel(); audioRef.current?.pause(); }
   };
  }, [id, language, text]);
 
  async function toggle() {
-  if (!supported || preparing) return;
-  if (speaking) {
-    const stoppedRequest = nativeRequest.current; requestGeneration.current++; nativeRequest.current = `${id}:inactive:${requestGeneration.current}`;
-    nativeHandler()?.postMessage({ action: "stop", requestID: stoppedRequest });
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    audioRef.current?.pause();
-    setSpeaking(false);
-    return;
-  }
+  if (!supported) return;
+  if (speaking || preparing) { cancelCurrent(); return; }
   onUse?.();
+  const retry = unavailable;
   setUnavailable(false);
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   window.dispatchEvent(new CustomEvent(speechEvent, { detail: id }));
   const generation = ++requestGeneration.current;
   nativeRequest.current = `${id}:${generation}`;
-  if (requiresNativeApprovedAudio(language)) { preparingRef.current = true; setPreparingKey(activeTextKey); }
+  preparingRef.current = true; setPreparingKey(activeTextKey);
+  clearDeadline();
+  startDeadline.current = window.setTimeout(() => {
+    if (generation !== requestGeneration.current) return;
+    cancelCurrent(); markFailure();
+  }, 25000);
   const clipKey = activeTextKey;
-  const approved = selectedClip.current?.key === clipKey
+  const approved = !retry && selectedClip.current?.key === clipKey && selectedClip.current.clip
    ? selectedClip.current.clip
-   : await approvedAudioFor(text, language, contextText, vocabulary, reviewedOnly);
+   : await approvedAudioFor(text, language, contextText, vocabulary, reviewedOnly, retry);
   if (generation !== requestGeneration.current) return;
   selectedClip.current = approved ? { key: clipKey, clip: approved } : null;
   independentPlayback.current = Boolean(approved?.reviewedAt) && approved?.normalizedText === normalizeAudioText(requestedText);
-  if (approved) setContextModel({ key: activeTextKey, text: approved.text });
+  if (approved) { setContextModel({ key: activeTextKey, text: approved.text }); if (requireVerifiedModel) setVerifiedModel({key:activeTextKey, available:true}); }
   // The iOS bridge only accepts catalog URLs and legacy pack paths. A web
   // asset can still play in WKWebView while the native catalog refreshes.
   const useNativeClip = Boolean(approved && nativeHandler() && supportsNativeClip() && (
@@ -144,7 +162,7 @@ export default function ListenButton({ text: requestedText, language, contextTex
   if (approved) {
    const native = nativeHandler();
    if (native && useNativeClip) {
-    native.postMessage({ action: "playClip", url: approved.url, language, rate, requestID: nativeRequest.current });
+    try { native.postMessage({ action: "playClip", url: approved.url, language, rate, requestID: nativeRequest.current }); } catch { markFailure(); }
     return;
    }
    const audio = new Audio(approved.url);
@@ -152,16 +170,14 @@ export default function ListenButton({ text: requestedText, language, contextTex
    audio.playbackRate = rate;
    audio.preservesPitch = true;
    audioRef.current = audio;
-   audio.onplay = () => { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(true); playback.current?.(); };
-   audio.onended = () => { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); completion.current?.(independentPlayback.current); };
-   audio.onerror = () => { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); failure.current?.(); };
-   try { await audio.play(); } catch { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); failure.current?.(); }
+   audio.onplay = () => { if (generation !== requestGeneration.current) return; clearDeadline(); setPreparingKey(null); setSpeaking(true); playback.current?.(); };
+   audio.onended = () => { if (generation !== requestGeneration.current) return; clearDeadline(); setPreparingKey(null); setSpeaking(false); completion.current?.(independentPlayback.current); };
+   audio.onerror = () => { if (generation !== requestGeneration.current) return; markFailure(); };
+   try { await audio.play(); } catch { if (generation !== requestGeneration.current) return; markFailure(); }
    return;
   }
   if (sentenceModel || requireVerifiedModel || approvedOnly || !mayUseDeviceVoice(language)) {
-    setPreparingKey(null);
-    setUnavailable(true);
-    failure.current?.();
+    markFailure();
     return;
   }
   const native = nativeHandler();
@@ -179,19 +195,19 @@ export default function ListenButton({ text: requestedText, language, contextTex
   utterance.pitch = 1;
   const voice = voiceForLanguage(window.speechSynthesis.getVoices(), language);
   if (voice) utterance.voice = voice;
-  utterance.onstart = () => { setPreparingKey(null); setSpeaking(true); playback.current?.(); };
+  utterance.onstart = () => { clearDeadline(); setPreparingKey(null); setSpeaking(true); playback.current?.(); };
   utterance.onend = () => { if (generation !== requestGeneration.current) return; setPreparingKey(null); setSpeaking(false); completion.current?.(false); };
-  utterance.onerror = () => { setSpeaking(false); failure.current?.(); };
+  utterance.onerror = () => { if (generation === requestGeneration.current) markFailure(); };
   window.speechSynthesis.speak(utterance);
  }
 
  if (supported === false) return <span className="audio-unavailable">Audio unavailable on this device</span>;
  if (nativeAudioNeedsUpdate(language)) return <span role="status" className="audio-unavailable">Update the iPhone app to use approved lesson audio.</span>;
- if (requireVerifiedModel && (verifiedModel?.key !== activeTextKey || !verifiedModel.available)) {
+ if (requireVerifiedModel && !unavailable && !preparing && (verifiedModel?.key !== activeTextKey || !verifiedModel.available)) {
   return <span role="status" className="audio-unavailable">{verifiedModel?.key === activeTextKey ? "Text only · No reviewed recording yet" : "Checking audio…"}</span>;
  }
- return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}${contextual ? " audio-controls-contextual" : ""}`}>{contextual && <span className="audio-model-context"><span lang={language}>{contextParts.length ? contextParts.map((part, i) => part.highlight ? <mark key={i}>{part.text}</mark> : part.text) : displayText}</span></span>}<button type="button" className={`listen-action${compact && !contextual ? " listen-action-compact" : ""}`} disabled={preparing} aria-busy={preparing} aria-label={`${speaking ? "Stop" : partialContext ? listenLabel + " in" : contextual ? "Hear sentence in" : "Listen to"} ${labelText || languageInfo(language).name}`} title={compact && !contextual ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
-  <svg aria-hidden="true" viewBox="0 0 24 24"><path d={speaking ? "M7 7h10v10H7z" : "M4 10v4h4l5 4V6L8 10H4zm12.5-1.8a5 5 0 010 7.6m2.2-9.8a8 8 0 010 12"} /></svg>
-  <span className="listen-action-label">{preparing ? "Preparing…" : speaking ? "Stop" : listenLabel}</span>
- </button><select className="audio-speed" aria-label="Audio playback speed" value={speed} disabled={preparing || (speaking && !liveRateAvailable)} onChange={(event) => { if (onStudySpeedChange) { onStudySpeedChange(event.target.value === "slow" ? "slow" : "normal"); return; } memorySpeed = event.target.value; try { window.localStorage.setItem(speedKey, memorySpeed); } catch { /* Playback still works when storage is unavailable. */ } window.dispatchEvent(new Event(speedEvent)); }}><option value="normal">Normal</option><option value="slow">Slow</option></select>{textOnlyAlternatives && <small className="audio-context-note">{textOnlyAlternatives} · Text only</small>}{unavailable && <span role="status" className="audio-unavailable">Lesson audio unavailable. Please retry.</span>}</span>;
+ return <span className={`audio-controls${compact ? " audio-controls-compact" : ""}${contextual ? " audio-controls-contextual" : ""}`}>{contextual && <span className="audio-model-context"><span lang={language}>{contextParts.length ? contextParts.map((part, i) => part.highlight ? <mark key={i}>{part.text}</mark> : part.text) : displayText}</span></span>}<button type="button" className={`listen-action${compact && !contextual ? " listen-action-compact" : ""}`} aria-busy={preparing} aria-label={`${preparing ? "Cancel loading" : speaking ? "Stop" : unavailable ? "Retry" : partialContext ? listenLabel + " in" : contextual ? "Hear sentence in" : "Listen to"} ${labelText || languageInfo(language).name}`} title={compact && !contextual ? `${speaking ? "Stop" : "Listen to"} ${languageInfo(language).name}` : undefined} onClick={toggle}>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d={speaking || preparing ? "M7 7h10v10H7z" : "M4 10v4h4l5 4V6L8 10H4zm12.5-1.8a5 5 0 010 7.6m2.2-9.8a8 8 0 010 12"} /></svg>
+  <span className="listen-action-label">{preparing ? "Cancel" : speaking ? "Stop" : unavailable ? "Retry audio" : listenLabel}</span>
+ </button>{!hideSpeed && <select className="audio-speed" aria-label="Audio playback speed" value={speed} disabled={preparing || (speaking && !liveRateAvailable)} onChange={(event) => { if (onStudySpeedChange) { onStudySpeedChange(event.target.value === "slow" ? "slow" : "normal"); return; } memorySpeed = event.target.value; try { window.localStorage.setItem(speedKey, memorySpeed); } catch { /* Playback still works when storage is unavailable. */ } window.dispatchEvent(new Event(speedEvent)); }}><option value="normal">Normal</option><option value="slow">Slow</option></select>}{textOnlyAlternatives && <small className="audio-context-note">{textOnlyAlternatives} · Text only</small>}{unavailable && <span role="status" className="audio-unavailable">Lesson audio unavailable. Please retry.</span>}</span>;
 }

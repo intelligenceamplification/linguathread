@@ -150,6 +150,22 @@ const editorial: Record<string, XRayEditorial> = {
       forms: { English: "I am from Chicago.", Spanish: "Soy de Chicago.", Vietnamese: "Mình đến từ Chicago." },
     },
   },
+  "es-u1-l2-names": {
+    units:[
+      {label:"Introduction",role:"verb",forms:{Spanish:"Me llamo",English:"My name is",Vietnamese:"Mình tên là"},meaning:"Introduce your name as a complete social expression.",notes:{Spanish:"Llamarse is pronominal. Keep me with llamo; ¿Cómo te llamas? changes both pronoun and verb.",English:"My name is is an idiomatic introduction: the name is the subject.",Vietnamese:"Mình tên là introduces a name. The pronoun is chosen according to context, not a translation of Spanish me."}},
+      {label:"Name",role:"complement",forms:{Spanish:"Desmond",English:"Desmond",Vietnamese:"Desmond"},meaning:"The example name. Substitute your own without altering the greeting.",notes:{}},
+      {label:"Greeting",role:"clause",forms:{Spanish:"Mucho gusto",English:"Nice to meet you",Vietnamese:"Rất vui được gặp bạn"},meaning:"A separate expression of pleasure at meeting someone.",notes:{Spanish:"Mucho gusto is a conventional greeting, rather than a word-by-word description.",English:"The greeting is a second act after stating a name.",Vietnamese:"Rất vui được gặp bạn uses được to express the opportunity or pleasure of meeting the listener."}}
+    ],
+    pattern:{frame:"Name introduction + greeting",explanation:"Keep each social act intact. Replace the name without losing the greeting.",languages:{Spanish:"me llamo + nombre · mucho gusto",English:"my name is + name · nice to meet you",Vietnamese:"mình/tôi tên là + tên · rất vui được gặp bạn"}}
+  },
+  "es-u1-l3-needs": {
+    units:[
+      {label:"Request",role:"verb",forms:{Spanish:"Quiero",English:"I would like",Vietnamese:"Tôi muốn"},meaning:"The speaker expresses a wish or request.",notes:{Spanish:"Quiero is present indicative; quisiera is an imperfect subjunctive used politely, while querría is conditional.",English:"Would like is a courteous request, softer than I want.",Vietnamese:"Tôi muốn states a wish; choose address terms suitable to the relationship."}},
+      {label:"Drink",role:"complement",forms:{Spanish:"agua",English:"water",Vietnamese:"nước"},meaning:"The requested drink. Keep the request frame when substituting another drink.",notes:{}},
+      {label:"Courtesy",role:"modifier",forms:{Spanish:"por favor",English:"please",Vietnamese:"làm ơn"},meaning:"Softens the request.",notes:{Spanish:"Por favor is a fixed courtesy phrase.",English:"Please marks the utterance as a polite request.",Vietnamese:"Làm ơn can soften a request; address terms and particles also convey courtesy."}}
+    ],
+    pattern:{frame:"Request + object + courtesy",explanation:"Meaning permits more than one polite request. A form drill specifies which construction to practice.",languages:{Spanish:"quiero + [objeto] + por favor",English:"I would like + [object] + please",Vietnamese:"tôi muốn + [đồ vật] + làm ơn"}}
+  },
   "a2-u13-l1-childhood": {
     transfer: {
       context: "Tell someone where you lived as a child. This time, place your old home near the school.",

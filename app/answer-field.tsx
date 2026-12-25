@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 type AnswerFieldProps = {
   value: string;
@@ -25,6 +25,24 @@ export function AnswerField({ value, onChange, onEnter, placeholder, label, lang
     element.style.height = `${Math.max(112, element.scrollHeight)}px`;
     if (document.activeElement === element) element.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [value]);
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const element = field.current;
+    if (!element || !viewport) return;
+    function update() {
+      if (document.activeElement !== element || !viewport) return;
+      // Ignore pinch zoom; only the keyboard changes the available layout height.
+      if (viewport.scale === 1) document.documentElement.style.setProperty("--keyboard-viewport-height", viewport.height + "px");
+      requestAnimationFrame(() => element?.scrollIntoView({ block: "nearest", inline: "nearest" }));
+    }
+    function clear() { document.documentElement.style.removeProperty("--keyboard-viewport-height"); }
+    element.addEventListener("focus", update);
+    element.addEventListener("blur", clear);
+    viewport.addEventListener("resize", update);
+    if (document.activeElement === element) update();
+    return () => { clear(); element.removeEventListener("focus", update); element.removeEventListener("blur", clear); viewport.removeEventListener("resize", update); };
+  }, []);
 
   return <textarea
     ref={field}

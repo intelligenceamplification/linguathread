@@ -1,5 +1,6 @@
 import { correctLessonAudioText } from "./lesson-audio-corrections";
 import type { LessonDefinition } from "./curriculum";
+import { communicationCourseId, isDeliveredCourse, isCompletePublishedCourse } from "./curriculum-contract";
 
 type CachedCurriculum = {
   revision: number;
@@ -42,33 +43,47 @@ async function saveCachedCurriculum(value: CachedCurriculum) {
   }).finally(() => database.close());
 }
 
+export type CurriculumResult = {
+  lessons: LessonDefinition[];
+  revision: number;
+  source: "published" | "cache" | "bundled";
+  complete: boolean;
+};
+
 function valid(value: unknown): value is CachedCurriculum {
-  const candidate = value as Partial<CachedCurriculum>;
-  return Number.isInteger(candidate?.revision) && Array.isArray(candidate.lessons) && candidate.lessons.length > 0
-    && candidate.lessons.every((lesson) => typeof lesson?.id === "string"
-      && typeof lesson?.title === "string"
-      && Array.isArray(lesson?.vocabulary) && lesson.vocabulary.length >= 4
-      && lesson.vocabulary.every((word) => typeof word?.word === "string" && typeof word?.english === "string" && typeof word?.vietnamese === "string")
-      && Array.isArray(lesson?.mastery?.accepted) && lesson.mastery.accepted.length > 0);
+  const candidate = value as Partial<CachedCurriculum> | null;
+  return Boolean(candidate && Number.isInteger(candidate.revision) && candidate.revision! >= 0 &&
+    (candidate.source === "published" || candidate.source === "bundled") &&
+    isDeliveredCourse(candidate.lessons));
 }
 
-export async function loadCurriculum(fallback: LessonDefinition[]) {
-  const cached = await readCachedCurriculum().then((value) => valid(value) ? { ...value, lessons: correctLessonAudioText(value.lessons) } : null).catch(() => null);
+function result(lessons: LessonDefinition[], revision: number, source: CurriculumResult["source"]): CurriculumResult {
+  return { lessons, revision, source, complete: isCompletePublishedCourse(lessons) };
+}
+
+export async function loadCurriculum(fallback: LessonDefinition[]): Promise<CurriculumResult> {
+  const cached = await readCachedCurriculum().then(value => {
+    if (!valid(value)) return null;
+    const lessons = correctLessonAudioText(value.lessons);
+    return isDeliveredCourse(lessons) ? { ...value, lessons } : null;
+  }).catch(() => null);
+  const fallbackResult = () => cached
+    ? result(cached.lessons, cached.revision, "cache")
+    : result(correctLessonAudioText(fallback), 0, "bundled");
   try {
-    const response = await fetch("/api/curriculum");
+    const response = await fetch("/api/curriculum", { cache: "no-store", signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error("Curriculum unavailable");
-    const payload = await response.json() as CachedCurriculum;
-    if (!valid(payload)) throw new Error("Invalid curriculum payload");
+    const payload = await response.json() as CachedCurriculum & { courseId?: string; lessonCount?: number };
+    if (!valid(payload) || payload.courseId !== communicationCourseId || payload.lessonCount !== payload.lessons.length)
+      throw new Error("Invalid curriculum payload");
     const lessons = correctLessonAudioText(payload.lessons);
-    if (payload.source === "bundled" && cached && cached.revision > payload.revision) {
-      return { lessons: cached.lessons, revision: cached.revision, source: "cache" as const };
-    }
-    if (payload.source === "published") {
-      await saveCachedCurriculum({ ...payload, lessons, savedAt: new Date().toISOString() }).catch(() => undefined);
-    }
-    return { lessons, revision: payload.revision, source: payload.source };
+    if (!isDeliveredCourse(lessons)) throw new Error("Invalid corrected curriculum");
+    // An incomplete or older response must never evict the last full course.
+    if (payload.source !== "published" || !isCompletePublishedCourse(lessons) ||
+        (cached && isCompletePublishedCourse(cached.lessons) && cached.revision > payload.revision)) return fallbackResult();
+    await saveCachedCurriculum({ ...payload, lessons, savedAt: new Date().toISOString() }).catch(() => undefined);
+    return result(lessons, payload.revision, "published");
   } catch {
-    if (cached) return { lessons: cached.lessons, revision: cached.revision, source: "cache" as const };
-    return { lessons: correctLessonAudioText(fallback), revision: 0, source: "bundled" as const };
+    return fallbackResult();
   }
 }

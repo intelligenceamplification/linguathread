@@ -63,7 +63,7 @@ export type Edge = {
 };
 export type Progress = {
  schema: 1; edges: Record<string, Edge>; introduced: string[]; completed: string[];
- legacy: string[]; position?: string; session?: { unit: string; index: number; helped: boolean; correct?: boolean; answer?: string };
+ legacy: string[]; position?: string; session?: { unit: string; index: number; helped: boolean; correct?: boolean; answer?: string; seed?: string };
 };
 export const emptyProgress = (): Progress => ({ schema: 1, edges: {}, introduced: [], completed: [], legacy: [] });
 export const edgeKey = (exercise: Exercise) => `${exercise.skill}:${exercise.direction}`;
@@ -75,7 +75,7 @@ export function parseProgress(value: unknown): Progress {
  const strings = (v: unknown): string[] => Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === "string"))] : [];
  output.introduced = strings(p.introduced); output.completed = strings(p.completed); output.legacy = strings(p.legacy);
  if (typeof p.position === "string") output.position = p.position;
- if (p.session && typeof p.session.unit === "string" && Number.isInteger(p.session.index) && p.session.index >= 0) output.session = { unit: p.session.unit, index: p.session.index, helped: Boolean(p.session.helped), correct: p.session.correct === true, answer: typeof p.session.answer === "string" ? p.session.answer : undefined };
+ if (p.session && typeof p.session.unit === "string" && Number.isInteger(p.session.index) && p.session.index >= 0) output.session = { unit: p.session.unit, index: p.session.index, helped: Boolean(p.session.helped), correct: p.session.correct === true, answer: typeof p.session.answer === "string" ? p.session.answer : undefined, seed: typeof p.session.seed === "string" ? p.session.seed : undefined };
  if (p.edges && typeof p.edges === "object") for (const [key, edge] of Object.entries(p.edges)) {
   if (!edge || ![edge.attempts, edge.independent, edge.supported, edge.failures, edge.transfers, edge.last, edge.due, edge.interval, edge.latencyMs].every(n => Number.isFinite(n) && n >= 0)) continue;
   output.edges[key] = { ...edge, days: strings(edge.days), examples: strings(edge.examples), seenExamples: edge.seenExamples ? strings(edge.seenExamples) : undefined, lastCorrect: Boolean(edge.lastCorrect) };
@@ -107,7 +107,26 @@ export function vietnameseTapAnswer(exercise: Exercise, siblings: readonly Exerc
  return { kind: "tiles" as const, options: spare ? [...tokens, spare] : tokens };
 }
 
+/** An answer visibly supplied by a recognition or writing cue is guided
+ * matching, not independent recall. Audio-choice tasks intentionally display
+ * the written form while withholding which recording is correct. */
+export function guidedMatching(exercise: Exercise): boolean {
+ if (exercise.kind === "audio-choice" || exercise.direction === "form-sound") return false;
+ const answer=exercise.answer.normalize("NFC").trim();
+ if(!answer)return false;
+ const tokens = (value:string) => value.normalize("NFC").toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}]+|[^\s\p{L}\p{M}\p{N}]/gu) || [];
+ const expected=tokens(answer);
+ const contains=(value:string)=>{const visible=tokens(value); return expected.length>0 && visible.some((_,index)=>expected.every((token,offset)=>visible[index+offset]===token));};
+ if(exercise.cue&&contains(exercise.cue))return true;
+ // Avoid mistaking an incidental English article "a" or pronoun "I" for
+ // a displayed target letter. The inventory deliberately names the answer
+ // immediately after a directive or the reading/role delimiter.
+ if(expected.length===1 && answer.length===1) return /^(?:Choose|Enter|Write|Type|Find)\s+/i.test(exercise.prompt) && contains(exercise.prompt.replace(/^(?:Choose|Enter|Write|Type|Find)\s+/i,"").split("·")[0].split(" ").slice(0,2).join(" ")) ||
+  /(?:role is|form read|letter)\s+/i.test(exercise.prompt) && contains(exercise.prompt.split(/(?:role is|form read|letter)\s+/i).at(-1)||"");
+ return contains(exercise.prompt);
+}
 export function recordAttempt(progress: Progress, exercise: Exercise, correct: boolean, helped: boolean, now: number, latencyMs: number, inputMethod: WritingInputMethod = "keyboard"): Progress {
+ helped = helped || guidedMatching(exercise);
  // Assisted text entry and tap reconstruction are useful evidence, but neither proves keyboard spelling.
  const key = inputMethod !== "keyboard" && exercise.kind === "input" ? `${edgeKey(exercise)}:${inputMethod}` : edgeKey(exercise);
  const prior = progress.edges[key];

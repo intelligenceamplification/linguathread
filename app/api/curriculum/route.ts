@@ -1,6 +1,7 @@
 import { curriculum } from "../../curriculum";
 import { mergeCurriculum, validateManifest, validatePack } from "../../curriculum-packs";
 import { courseMap, courseUnits, plannedCourseLessonCount } from "../../course-map";
+import { isDeliveredCourse, isCompletePublishedCourse } from "../../curriculum-contract";
 import { correctLessonAudioText } from "../../lesson-audio-corrections";
 
 export const dynamic = "force-dynamic";
@@ -19,6 +20,7 @@ export async function GET() {
       return validatePack(await response.json(), descriptor);
     }));
     const lessons = correctLessonAudioText(mergeCurriculum(curriculum, packs));
+    if (!isDeliveredCourse(lessons) || !isCompletePublishedCourse(lessons)) throw new Error("Published curriculum is incomplete or invalid.");
     return Response.json({
       courseId: manifest.courseId,
       revision: manifest.revision,

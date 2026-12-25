@@ -1,0 +1,48 @@
+Speaker and verb;Origin link;Place|a1 b1 c1|a2 b1 c1|a2 b1 c1
+Introduction;Name;Greeting|a2 b1 c2|a3 b1 c4|a3 b1 c5
+Request;Drink;Courtesy|a1 b1 c2|a3 b1 c1|a2 b1 c2
+Current location;Location question|a2 b4|a3 b4|a3 b5
+Present day;Work;Sequence;Rest at home|a1 b1 c1 d3|a1 b2 c1 d4|a2 b3 c2 d5
+Time;Action in progress;Manner|a1 b2 c2|a1 b3 c1|a2 b4 c4
+Feeling;Cause;Need|a3 b1 c2|a3 b1 c4|a4 b1 c4
+Question;Warm response|a2 b3|a3 b5|a3 b6
+Whose family;Residence;Location|a2 b1 c1|a2 b1 c1|a3 b1 c2
+Identification;Character|a1 b4|a2 b4|a2 b5
+Existence;Object;Position|a1 b2 c4|a2 b2 c3|a1 b3 c4
+Welcome;Invitation to enter;Invitation to sit|a3 b1 c2|a2 b2 c3|a4 b2 c3
+Preference;Food described|a2 b3|a2 b2|a2 b4
+Courteous request;Action;What is ordered|a1 b1 c2|a3 b2 c2|a2 b1 c4
+Price question;Item|a2 b1|a3 b1 a1|b2 a3
+Intended payment;Method|a3 b2|a5 b2|a3 b2
+Clock frame;Time|a2 b3|a2 b2|a3 b3
+Frequency;Activity;Time of day|a2 b1 c3|a1 b2 c3|a2 b3 c3
+Tomorrow;Planned visit;Person|a1 b3 c3|a1 b5 c2|a2 b4 c3
+Availability question;Day|a2 b2|a3 b2|a4 b3 a1
+First direction;Next action|a2 b5|a2 b3|a2 b3
+Bus;Destination question|a2 b3|b1 a2 b2|a3 b6
+Polite request;Slower pace|a2 b2|a3 b2|a4 b2 a1
+Daily time;Learning;Better self-expression|a2 b1 c3|a2 b2 c4|a2 b3 c4
+Opinion;What matters|a2 b5|a3 b4|a2 b7
+Agreement;Qualification|a3 b3|a2 b4|a3 b6
+Personal viewpoint;Value;Importance|a2 b2 c2|a2 b1 c2|a3 b3 c3
+Need;Time;Purpose|a1 b2 c2|a2 b2 c2|a2 b2 c3
+Pain experience;Body part|a2 b2|b2 a1|a3 b1
+Symptom;Since when|a2 b2|a5 b2|a3 b3
+Need;Conversation;Doctor|a1 b1 c3|a2 b2 c3|a2 b2 c3
+Advice;Rest;Water|a1 b1 c3|a2 b1 c3|a2 b2 c3
+Today;Cold;Rain|a1 b2 c2|a1 b3 c2|a2 b2 c3
+Clothing worn;Reason|a3 b3|a5 b4|a4 b3
+Preference;Reason|a3 b3|a3 b4|a5 b3
+Plan to take;Umbrella|a3 b2|a5 b2|a4 b3
+Work;Small team|a1 b4|a2 b4|a3 b4
+Time;Writing in progress;Email|a1 b2 c2|b3 c2 a1|a2 b3 c1
+Study;Purpose|a1 b3|a2 b3|a2 b5
+Request to explain;Example|a2 b3|a4 b3|a5 b4 a1
+Yesterday;Completed conversation;Friend|a1 b1 c3|a1 b2 c3|a2 b4 c4
+Market trip;Purchase|a3 b3|a5 b3|a4 b4
+Obligation to finish;Before leaving|a3 b3|a4 b2|a4 b4
+Ability;Remaining need|a2 b4|a3 b5|a4 b6
+Residence;Language interest|a3 b5|a4 b5|a4 b6
+First action;Later action|a2 b5|a3 b6|a5 b7
+Invitation;Tomorrow|a4 b1|a6 b1|b2 a7
+Now;Ability to express;Confidence|a1 b2 c3|a1 b4 c3|a2 b5 c3

@@ -7,7 +7,7 @@ import "./live-practice.css";
 
 type PracticeState = "lesson" | "preparing" | "ready" | "error";
 
-export function LivePractice({ children, prepareContext, languages, focus }: { children: ReactNode; prepareContext: () => PracticeHandoff; languages: string[]; focus: string }) {
+export function LivePractice({ children, prepareContext, languages, focus, onPreview }: { children: ReactNode; prepareContext: () => PracticeHandoff; languages: string[]; focus: string; onPreview?: () => void }) {
   const [state, setState] = useState<PracticeState>("lesson");
   const [context, setContext] = useState<PracticeHandoff | null>(null);
   const [personalReady, setPersonalReady] = useState(false);
@@ -31,6 +31,7 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
   }, [currentContext]);
 
   async function prepare() {
+    onPreview?.();
     const current = ++generation.current;
     setState("preparing");
     setError("");
@@ -79,7 +80,7 @@ export function LivePractice({ children, prepareContext, languages, focus }: { c
     {state === "lesson" ? <aside className="live-practice-entry" aria-label="Live Practice">
       <PracticeMark />
       <div><p className="eyebrow">Live Practice</p><p>Continue this lesson through conversation when you’re ready.</p>
-        <button ref={startRef} className="primary-action" onClick={prepare}>Start Live Practice <span aria-hidden="true">→</span></button>
+        <button ref={startRef} className="text-action live-practice-start" onClick={prepare}>Start Live Practice <span aria-hidden="true">→</span></button>
       </div>
     </aside> : <div className="focus-content live-practice-content" aria-busy={state === "preparing"}>
       <p className="eyebrow">Live Practice{state === "ready" && languages.length ? ` · ${languages.join(" + ")}` : ""}</p>

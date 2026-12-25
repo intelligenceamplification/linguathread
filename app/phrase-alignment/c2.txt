@@ -1,0 +1,48 @@
+Rejected stronger interpretation;More precise reluctance|a5 b7|a6 b6|a7 b12
+Concern;Stronger emotion not claimed|a4 b6|a4 b8|a6 b10
+Possible explanation;Insufficient plausibility|a4 b6|a4 b7|a7 b7
+Judgment;Less decisive reason;More decisive criterion|a3 b5 c5|a4 b5 c6|a8 b5 c7
+Summary marker;Problem formulation;Immediate demand;Slow processes|a2 b5 c3 d5|a2 b4 c4 d5|a2 b3 c7 d7
+Precision marker;Not sudden loss;Gradual erosion|a4 b6 c5|a2 b6 c3|a4 b7 c5
+Former characterization;Current interpretation|a8 b5|a7 b5|a9 b6
+Hypothetical summary;Lost nuance|a5 b10|a7 b12|a9 b16
+Failed attempts;Eventual solution|a4 b8|a4 b9|a6 b11
+Reasonable doubts;Predicted crisis did not occur|a5 b9|a5 b9|a10 b13
+Relaxed context;Mannered impression elsewhere|a7 b7|a6 b8|a9 b10
+Broad receptive understanding;Regional active use|a6 b9|a6 b9|a8 b12
+Certainty not requested;Rigor requested;Unanimity not required;Honesty required|a3 b2 c3 d2|a6 b4 c5 d3|a7 b6 c7 d5
+Listening;Hesitation;Reconsideration;Delayed answer|a1 b1 c4 d4|a2 b1 c3 d4|a4 b2 c3 d7
+Essential value;Amount of progress rejected;Refusal to sacrifice|a2 b4 c8|a3 b5 c9|a3 b7 c13
+Far from ideal;Understatement marker|a7 b4|a7 b4|a7 b5
+Qualified non-contradiction;Different moments of shared process|a7 b6|a8 b8|a7 b13
+First framework;Second framework;Belonging and mutual duty|a5 b6 c7|a5 b6 c5|a7 b9 c9
+Irreducible experience;General analysis still needed|a9 b6|a8 b7|a13 b8
+Apparent paradox resolved;Distinction operation;Immediate control;Long-term influence|a4 b3 c2 d5|a4 b3 c2 d3|a6 b3 c4 d5
+Avoid public correction;Sought a way to point out error;Protecting face|a7 b7 c2|a7 b9 c3|a7 b7 c7
+Respectful address;Not distant;One-word limitation|a4 b3 c8|a6 b3 c8|a6 b4 c9
+Possible agreement in principle;Disagreement about application|a7 b11|a6 b11|a7 b12
+Tension eased;Humor's target;Dignity protected|a5 b6 c6|a5 b5 c3|a6 b5 c7
+Defined term;Continued function;Partial failures|a5 b5 c4|a5 b5 c3|a10 b6 c5
+Legal register;Intention matters;Liability not automatically removed|a3 b3 c6|a3 b2 c6|a5 b5 c8
+Audience;Analogy;Signal/noise distinction|a5 b5 c5|a3 b7 c4|a4 b9 c5
+Executive summary;Appendix audit detail|a6 b8|a6 b9|a9 b11
+Before acceptance;Examine whether;Circular assumption|a5 b3 c7|a4 b4 c8|a6 b2 c13
+New distinction;Reformulated objection;Scope not validity|a6 b3 c8|a5 b5 c6|a6 b7 c12
+Assumed stable preferences;Alternative evolving preferences|a7 b6|a6 b8|a9 b8
+Descriptive adequacy;Normative justification needed|a7 b7|a4 b7|a10 b10
+Humor mechanism;Ambiguous word;Shared money and sitting associations|a5 b1 c12|a4 b1 c7|a5 b1 c8
+Not literal translation;Sound resemblance|a6 b9|a6 b10|a7 b11
+Timing cue;Misdirected expectation|a7 b8|a6 b7|a5 b9
+Rejected literal copying;Equivalent surprise in target language|a7 b10|a5 b10|a7 b13
+Historical association;Everyday observation transformed;Political warning|a6 b5 c4|a6 b5 c4|a9 b5 c6
+Local interpretation;Possible outside perception|a8 b7|a8 b7|a13 b7
+Pronoun choice;Participants positioned;Social dimensions|a4 b4 c9|a3 b4 c7|a4 b3 c10
+Omitted content not irrelevant;Shared assumption;Belonging|a7 b4 c7|a6 b5 c4|a9 b6 c9
+No claim to final authority;Clarifying standpoint|a6 b7|a7 b10|a9 b11
+Sufficiency;Honest question;Pause;Willingness to delay defense|a3 b3 c2 d6|a1 b3 c2 d8 a2|a4 b5 c3 d8
+Origin of conviction;Ethical principle|a7 b7|a7 b8|a12 b12
+Elegance;Not personal voice;Revision toward self-recognition|a4 b4 c6|a4 b5 c9|a4 b5 c12
+Valid concern;Application;Not the principle itself|a4 b7 c5|a4 b7 c5|a7 b10 c7
+Plain-language frame;Learning from past;Inherited bias|a5 b5 c5|a3 b6 c6|a7 b6 c8
+Grammatical correctness;Social awkwardness;Close relationship|a5 b3 c5|a5 b3 c5|a8 b7 c9
+Endpoint rejected;Continuing learning;Preserving voice|a7 b6 c5|a5 b6 c5|a8 b7 c7

@@ -22,6 +22,7 @@ export type SkillEvidence = {
   supportedSuccesses: number;
   independentReviewDays?: string[];
   independentSessionIds?: string[];
+  verifiedRecognition?: { successes: number; days: string[]; sessions: string[] };
   reviewEventIds?: string[];
   legacyQualified?: boolean;
   score: number;
@@ -117,8 +118,20 @@ export function languageMastery(model: LearnerModel, objectiveId: string, langua
   return masteryState(values.reduce((weakest, item) => item.score < weakest.score ? item : weakest));
 }
 
+function isSoundRecognition(edge?: RetrievalEdge) {
+  return edge?.fromModality === "audio" && edge.toModality === "meaning" && edge.retrievalType === "recognition";
+}
 export function masteryState(evidence?: SkillEvidence): MasteryState | "waiting" {
   if (!evidence) return "waiting";
+  // Build 36 listening positions were predictable. Preserve every historical
+  // attempt, but only post-fix independent recognition can establish retention.
+  if (isSoundRecognition(evidence.edge)) {
+    const verified=evidence.verifiedRecognition;
+    if (!verified || verified.successes < 2 || verified.sessions.length < 2) return evidence.attempts >= 2 || (verified?.successes||0)>0 ? "forming" : "introduced";
+    if (verified.days.length>=2 && verified.sessions.length>=4 && evidence.score>=92) return "maintenance";
+    if (verified.days.length>=2 && verified.sessions.length>=3 && evidence.score>=78) return "stable";
+    return evidence.score>=58 ? "usable" : "forming";
+  }
   const laterRetrieval = (evidence.independentReviewDays?.length || 0) >= 2;
   const separateSessions = evidence.independentSessionIds?.length || 0;
   const legacySessions = evidence.legacyQualified || (evidence.independentSessionIds === undefined && (evidence.independentReviewDays?.length || 0) >= 3) ? 3 : 0;
@@ -157,7 +170,14 @@ export function recordEvidence(
   const legacyQualified = previous?.legacyQualified || (previous?.independentSessionIds === undefined && (previous?.independentReviewDays?.length || 0) >= 3);
   const priorScore = previous?.score || 0;
   const score = Math.max(0, Math.min(100, priorScore + (correct ? (supported ? 7 : 18) : -8)));
-  const intervalDays = !correct ? 1 : score >= 92 ? 30 : score >= 78 ? 14 : score >= 58 ? 7 : score >= 35 ? 3 : 1;
+  const recognition = isSoundRecognition(edge);
+  const earlierVerified = previous?.verifiedRecognition || {successes:0,days:[],sessions:[]};
+  const verifiedRecognition = recognition ? {
+    successes: earlierVerified.successes + Number(correct && !supported),
+    days: correct && !supported ? [...new Set([...earlierVerified.days,day])] : earlierVerified.days,
+    sessions: correct && !supported && sessionId ? [...new Set([...earlierVerified.sessions,sessionId])] : earlierVerified.sessions,
+  } : undefined;
+  const intervalDays = !correct || (recognition && (verifiedRecognition?.sessions.length||0)<2) ? 1 : score >= 92 ? 30 : score >= 78 ? 14 : score >= 58 ? 7 : score >= 35 ? 3 : 1;
   const nextReview = new Date(now.getTime() + intervalDays * 86_400_000);
 
   return {
@@ -172,6 +192,7 @@ export function recordEvidence(
         supportedSuccesses,
         independentReviewDays,
         independentSessionIds,
+        ...(verifiedRecognition ? {verifiedRecognition} : {}),
         reviewEventIds: eventId ? [...(previous?.reviewEventIds || []), eventId] : previous?.reviewEventIds,
         legacyQualified,
         score,
@@ -208,6 +229,7 @@ export function hasSessionProduction(model: LearnerModel, objectiveId: string, l
 
 /** Retirement is specific to the demonstrated retrieval edge. */
 export function isEvidenceRetired(evidence: SkillEvidence) {
+  if (isSoundRecognition(evidence.edge)) return Boolean(evidence.verifiedRecognition && evidence.verifiedRecognition.sessions.length>=3 && evidence.verifiedRecognition.days.length>=2 && !evidence.errorType && (!evidence.lastFailureAt || evidence.lastFailureAt < (evidence.lastIndependentSuccessAt || "")));
   const sessions = evidence.independentSessionIds?.length || 0;
   const legacy = evidence.legacyQualified || (evidence.independentSessionIds === undefined && (evidence.independentReviewDays?.length || 0) >= 3);
   return (sessions >= 3 || legacy) && (evidence.independentReviewDays?.length || 0) >= 2
@@ -307,12 +329,13 @@ export function checkedReviewTask(task: ReviewTask, textFallback: boolean): Revi
 /** Focused review is specific to an attempted skill; daily reinforcement shares these records. */
 export function reviewQueue(course: LessonDefinition[], model: LearnerModel, activeLanguages: string[], now = new Date(), allCandidates = false): ReviewItem[] {
   const active = new Set(activeLanguages.map(language => language.toLocaleLowerCase()));
+  const allowedEdges = new Set([...active,"english"]);
   const items = course.flatMap(lesson => evidenceForObjective(model, lesson.objectiveId || lesson.id).flatMap(evidence => {
     const edge = evidence.edge;
     if (!edge || !["English", "Spanish", "Vietnamese"].includes(evidence.language) || !active.has(evidence.language.toLocaleLowerCase()) || isEvidenceRetired(evidence)) return [];
     const authored = lesson.reviewExercises?.some(exercise => exercise.language === evidence.language && edgeEvidenceKey("", exercise.edge) === edgeEvidenceKey("", edge));
     if (evidence.language === "English" && !authored) return [];
-    if (edge.retrievalType === "transfer" && !active.has(edge.fromLanguage.toLocaleLowerCase())) return [];
+    if (!(evidence.language === "English" && authored) && (!allowedEdges.has(edge.fromLanguage.toLocaleLowerCase()) || !allowedEdges.has(edge.toLanguage.toLocaleLowerCase()))) return [];
     const written = edge.toModality === "written" && ["production", "reconstruction", "transfer"].includes(edge.retrievalType);
     const meaning = edge.toModality === "meaning" && ["written", "audio"].includes(edge.fromModality);
     if (!written && !meaning) return [];
@@ -320,7 +343,8 @@ export function reviewQueue(course: LessonDefinition[], model: LearnerModel, act
     if (now.getTime() - Date.parse(evidence.lastPracticedAt) < 15 * 60_000) return [];
     const weak = Boolean(evidence.lastFailureAt && evidence.lastFailureAt >= (evidence.lastIndependentSuccessAt || ""))
       || (evidence.supportedSuccesses > 0 && evidence.independentSuccesses === 0);
-    if (!weak && !(Date.parse(evidence.nextReviewAt) <= now.getTime())) return [];
+    const needsRecognitionRecheck = isSoundRecognition(edge) && !evidence.verifiedRecognition;
+    if (!weak && !needsRecognitionRecheck && !(Date.parse(evidence.nextReviewAt) <= now.getTime())) return [];
     return [{ lesson, evidence, reason: weak ? "Needs strengthening" as const : "Due for recall" as const }];
   })).sort((a, b) => Number(b.reason === "Needs strengthening") - Number(a.reason === "Needs strengthening")
     || a.evidence.score - b.evidence.score || a.evidence.nextReviewAt.localeCompare(b.evidence.nextReviewAt)
@@ -351,14 +375,16 @@ export function reviewTasks(item: ReviewItem, activeLanguages: string[]): Review
     const answer = edge.toLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target;
     focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer, accepted: [answer], language, edge, meaningAnchor: ["Spanish", "Vietnamese"].includes(edge.toLanguage) ? lesson.sentence.anchor : undefined };
   } else if (edge.retrievalType === "reconstruction") {
-    focus = { id: "focus", prompt: lesson.transform.prompt, answer: lesson.transform.answer, accepted: lesson.transform.accepted, language, edge };
+    focus = edge.toLanguage === "Vietnamese"
+      ? { id: "focus", prompt: lesson.sentence.anchor, answer: lesson.sentence.bridge, accepted: [lesson.sentence.bridge], language, edge }
+      : { id: "focus", prompt: lesson.transform.prompt, answer: lesson.transform.answer, accepted: lesson.transform.accepted, language, edge };
   } else if (edge.toModality === "written") {
     const model = edge.toLanguage === "Vietnamese" ? lesson.bridgeMastery : lesson.mastery;
     focus = { id: "focus", prompt: edge.toLanguage === "Vietnamese" ? (lesson.bridgeMastery.instruction || lesson.sentence.anchor) : model.prompt, answer: model.answer, accepted: model.accepted, language, edge };
   } else if (edge.fromModality === "audio" || edge.retrievalType === "reverse") {
     focus = { id: "focus", prompt: edge.fromLanguage === "Vietnamese" ? lesson.sentence.bridge : lesson.sentence.target, answer: lesson.sentence.anchor, accepted: [lesson.sentence.anchor], language, edge, meaningAnchor: edge.fromModality === "audio" && ["Spanish", "Vietnamese"].includes(edge.fromLanguage) ? lesson.sentence.anchor : undefined };
   } else {
-    focus = { id: "focus", prompt: `${lesson.sentence.target}\n\n${lesson.recall.prompt}`, answer: lesson.recall.rescue.answer, accepted: lesson.recall.accepted, language, edge };
+    focus = language === "Vietnamese" ? { id:"focus", prompt:lesson.sentence.bridge, answer:lesson.sentence.anchor, accepted:[lesson.sentence.anchor], language,edge } : { id: "focus", prompt: `${lesson.sentence.target}\n\n${lesson.recall.prompt}`, answer: lesson.recall.rescue.answer, accepted: lesson.recall.accepted, language, edge };
   }
   const languages = new Set(activeLanguages);
   const tasks = [focus];

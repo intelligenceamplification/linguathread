@@ -4,7 +4,7 @@
   "model": "approved-families",
   "approvedAt": "2026-12-07",
   "inventoryPath": "audio/inventory-native-personal.json",
-  "inventorySha256": "9c6da687b640b742a142188e131a8bff2408859d6e3aaba3aac33609ffc5e42a",
+  "inventorySha256": "1aad0609cdc6f8f94876128e9cbf1174c9a3050d2880fe102cadf056eb46593f",
   "voiceRegistrySha256": "92a48cf1eca921950024b49f9ab6eb1171c07422e849f34c50aa1c0f60e2118a",
   "scope": {
     "kind": "personal-window",

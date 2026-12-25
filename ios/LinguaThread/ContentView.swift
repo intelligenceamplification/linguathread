@@ -8,6 +8,9 @@ import CryptoKit
 /// engine, learner persistence, and future web updates on one source of truth.
 struct ContentView: View {
     @Environment(\.colorScheme) private var colorScheme
+    @State private var loadProblem: String?
+    @State private var waitingForPage = true
+    @State private var retryCount = 0
     #if PERSONAL_PRACTICE
     @StateObject private var personalPractice = PersonalPracticeConnection()
     #endif
@@ -23,14 +26,36 @@ struct ContentView: View {
     var body: some View {
         Group {
         #if PERSONAL_PRACTICE
-        LinguaThreadWebView(url: masterURL, personalPractice: personalPractice)
+        LinguaThreadWebView(url: masterURL, loadProblem: $loadProblem, waiting: $waitingForPage, retryCount: retryCount, personalPractice: personalPractice)
             .sheet(isPresented: $personalPractice.showConnection) {
                 PersonalPracticeSheet(connection: personalPractice)
             }
         #else
-        LinguaThreadWebView(url: masterURL)
+        LinguaThreadWebView(url: masterURL, loadProblem: $loadProblem, waiting: $waitingForPage, retryCount: retryCount)
         #endif
         }
+            .overlay {
+                if let problem = loadProblem {
+                    VStack(spacing: 19) {
+                        Text("Nuevo Flow").font(.headline)
+                        Text("Your learning is still here.").font(.system(.title2, design: .serif))
+                        Text(problem).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        Text("Reconnect and retry. Previously saved progress is not erased.").font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        Button { loadProblem = nil; waitingForPage = true; retryCount += 1 } label: {
+                            Text("Retry course").font(.body.weight(.semibold))
+                                .padding(.horizontal, 26).frame(minHeight: 48)
+                                .foregroundStyle(colorScheme == .dark ? Color.black : Color.white)
+                                .background(colorScheme == .dark ? Color.white : Color.black, in: RoundedRectangle(cornerRadius: 8))
+                        }.buttonStyle(.plain)
+                    }
+                    .padding(32).frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(colorScheme == .dark ? Color(red: 13/255, green: 17/255, blue: 20/255) : .white)
+                } else if waitingForPage {
+                    VStack(spacing: 16) { Text("Nuevo Flow").font(.headline); ProgressView().accessibilityLabel("Opening course") }
+                        .padding(32).frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(colorScheme == .dark ? Color(red: 13/255, green: 17/255, blue: 20/255) : .white)
+                }
+            }
             .background(
                 (colorScheme == .dark
                     ? Color(red: 13 / 255, green: 17 / 255, blue: 20 / 255)
@@ -42,10 +67,13 @@ struct ContentView: View {
 
 private struct LinguaThreadWebView: UIViewRepresentable {
     let url: URL
+    @Binding var loadProblem: String?
+    @Binding var waiting: Bool
+    let retryCount: Int
     var personalPractice: PersonalPracticeConnection? = nil
 
     func makeCoordinator() -> Coordinator {
-        Coordinator(personalPractice: personalPractice)
+        Coordinator(personalPractice: personalPractice, loadProblem: $loadProblem, waiting: $waiting)
     }
 
     func makeUIView(context: Context) -> WKWebView {
@@ -78,11 +106,16 @@ private struct LinguaThreadWebView: UIViewRepresentable {
         webView.navigationDelegate = context.coordinator
         context.coordinator.webView = webView
         webView.allowsBackForwardNavigationGestures = false
-        webView.load(URLRequest(url: url, cachePolicy: .useProtocolCachePolicy))
+        webView.load(URLRequest(url: url, cachePolicy: .useProtocolCachePolicy, timeoutInterval: 20))
         return webView
     }
 
-    func updateUIView(_ webView: WKWebView, context: Context) {}
+    func updateUIView(_ webView: WKWebView, context: Context) {
+        if context.coordinator.lastRetry != retryCount {
+            context.coordinator.lastRetry = retryCount
+            webView.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
+        }
+    }
 
     @MainActor
     final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler, @preconcurrency AVSpeechSynthesizerDelegate, @preconcurrency AVAudioPlayerDelegate {
@@ -98,10 +131,40 @@ private struct LinguaThreadWebView: UIViewRepresentable {
 
         private let personalPractice: PersonalPracticeConnection?
 
-        init(personalPractice: PersonalPracticeConnection?) {
+        private let loadProblem: Binding<String?>
+        private let waiting: Binding<Bool>
+        var lastRetry = 0
+
+        init(personalPractice: PersonalPracticeConnection?, loadProblem: Binding<String?>, waiting: Binding<Bool>) {
             self.personalPractice = personalPractice
+            self.loadProblem = loadProblem
+            self.waiting = waiting
             super.init()
             synthesizer.delegate = self
+            NotificationCenter.default.addObserver(self, selector: #selector(interrupted(_:)), name: AVAudioSession.interruptionNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(routeChanged(_:)), name: AVAudioSession.routeChangeNotification, object: nil)
+            NotificationCenter.default.addObserver(self, selector: #selector(backgrounded), name: UIApplication.didEnterBackgroundNotification, object: nil)
+        }
+
+        @objc private func interrupted(_ note: Notification) {
+            if let value = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+               AVAudioSession.InterruptionType(rawValue: value) == .began { cancelPlayback() }
+        }
+        @objc private func routeChanged(_ note: Notification) {
+            if let value = note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+               AVAudioSession.RouteChangeReason(rawValue: value) == .oldDeviceUnavailable { cancelPlayback() }
+        }
+        @objc private func backgrounded() { cancelPlayback() }
+        private func cancelPlayback() {
+            clipTask?.cancel(); clipTask = nil
+            clipPlayer?.stop(); clipPlayer = nil
+            if let id = clipRequestID { notifySpeechCancelled(requestID: id) }
+            clipRequestID = nil
+            if let id = pendingRequestID { notifySpeechCancelled(requestID: id) }
+            pendingRequestID = nil
+            if let id = activeRequestID { notifySpeechCancelled(requestID: id) }
+            activeRequestID = nil
+            synthesizer.stopSpeaking(at: .immediate)
         }
 
         func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -134,17 +197,7 @@ private struct LinguaThreadWebView: UIViewRepresentable {
             if action == "stop" {
                 if let requestID = payload["requestID"] as? String,
                    requestID != clipRequestID, requestID != pendingRequestID, requestID != activeRequestID { return }
-                clipTask?.cancel()
-                clipTask = nil
-                if let clipPlayer {
-                    clipPlayer.stop()
-                    self.clipPlayer = nil
-                    notifySpeechCancelled(requestID: clipRequestID)
-                    clipRequestID = nil
-                }
-                if !synthesizer.stopSpeaking(at: .immediate) {
-                    notifySpeechCancelled(requestID: payload["requestID"] as? String)
-                }
+                cancelPlayback()
                 return
             }
             if action == "playClip" {
@@ -237,7 +290,29 @@ private struct LinguaThreadWebView: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            waiting.wrappedValue = false
+            loadProblem.wrappedValue = nil
             refreshAudioLibrary()
+        }
+
+        private func pageFailed(_ error: Error) {
+            if (error as NSError).code == NSURLErrorCancelled { return }
+            waiting.wrappedValue = false
+            loadProblem.wrappedValue = "The course could not connect. Audio cached on this device does not guarantee an offline launch."
+        }
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { pageFailed(error) }
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { pageFailed(error) }
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            cancelPlayback()
+            waiting.wrappedValue = false
+            loadProblem.wrappedValue = "The course closed unexpectedly. Reopen it to continue."
+        }
+        func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping @MainActor @Sendable (WKNavigationResponsePolicy) -> Void) {
+            if navigationResponse.isForMainFrame, let status = (navigationResponse.response as? HTTPURLResponse)?.statusCode, status >= 400 {
+                waiting.wrappedValue = false
+                loadProblem.wrappedValue = "The course is temporarily unavailable. Please retry."
+                decisionHandler(.cancel)
+            } else { decisionHandler(.allow) }
         }
 
         func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
@@ -349,6 +424,12 @@ private struct LinguaThreadWebView: UIViewRepresentable {
             decidePolicyFor navigationAction: WKNavigationAction,
             decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void
         ) {
+            if let destination = navigationAction.request.url, destination.scheme == "mailto",
+               destination.path.lowercased() == "desmondwood@me.com" {
+                decisionHandler(.cancel)
+                UIApplication.shared.open(destination)
+                return
+            }
             if navigationAction.request.url?.absoluteString == "https://chatgpt.com/" {
                 decisionHandler(.cancel)
                 openChatGPT()

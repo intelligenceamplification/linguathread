@@ -68,9 +68,9 @@ export function requiresNativeApprovedAudio(language: FoundationLanguage) {
 }
 
 export function mayUseDeviceVoice(language: FoundationLanguage) {
-  // An English anchor uses a reviewed recording or stays readable as text.
-  // Never substitute a built-in voice for an unavailable English recording.
-  return language !== "en" && !requiresNativeApprovedAudio(language);
+  // The three launch languages use recorded audio or stay readable as text.
+  // Do not silently substitute a device voice after a recording fails.
+  return !["en", "es", "vi"].includes(language) && !requiresNativeApprovedAudio(language);
 }
 
 export function nativeAudioNeedsUpdate(language: FoundationLanguage) {
@@ -238,7 +238,7 @@ export function vocabularySentenceModel(text: string, language: FoundationLangua
   return (foundationVocabularyContext(text, language) ?? vocabularySentenceAsset(text, language))?.text;
 }
 
-export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false, requireReviewed = false) {
+export function approvedAudioFor(text: string, language: FoundationLanguage, contextText?: string, vocabulary = false, requireReviewed = false, retry = false) {
   const sentenceModel = vocabulary ? vocabularySentenceAsset(text, language) : undefined;
   const foundationModel = vocabulary ? foundationVocabularyContext(text, language) : undefined;
   const reviewedOnly = vocabulary && vocabularyNeedsReviewedAudio(text, language);
@@ -294,11 +294,17 @@ export function approvedAudioFor(text: string, language: FoundationLanguage, con
     if (clip) return Promise.resolve(clip);
     return refreshNativeLibrary().then(() => choose((window as NativeAudioWindow).__LINGUATHREAD_NATIVE_AUDIO_PACK__ ?? null));
   }
-  if (!packPromise || Date.now() - packRequestedAt > 30_000) {
+  if (retry || !packPromise || Date.now() - packRequestedAt > 30_000) {
     packRequestedAt = Date.now();
-    packPromise = fetch("/audio/packs/approved.json", { cache: "no-store" })
-      .then((response) => response.ok ? response.json() as Promise<ApprovedAudioPack> : null)
-      .catch(() => null);
+    const request = fetch("/audio/packs/approved.json", { cache: retry ? "reload" : "no-store", signal: AbortSignal.timeout(12000) })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const data = await response.json() as ApprovedAudioPack;
+        return data?.schemaVersion === 1 && Array.isArray(data.clips) ? data : null;
+      }).catch(() => null);
+    packPromise = request;
+    // Never cache failures. Explicit Retry also bypasses a successful but stale catalog.
+    void request.then(result => { if (!result && packPromise === request) packPromise = null; });
   }
   return packPromise.then(choose);
 }

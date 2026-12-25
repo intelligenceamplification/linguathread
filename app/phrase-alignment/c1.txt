@@ -1,0 +1,48 @@
+Position left unstated;Telling silence|a6 b6|a7 b6|a8 b9
+Quick acceptance;Inference not warranted;Conviction|a4 b3 c3|a4 b4 c4|a7 b6 c6
+Statement quoted;Indirect signal;Lack of enthusiasm|a6 b2 c6|a8 b2 c7|a9 b5 c7
+Question wording;Implied expectation|a7 b8|a6 b7|a6 b12
+Institutional request;Attendees;Devices off|a2 b4 c5|b1 a2 c6|a3 b3 c6
+Explanation not needed;Minimal reassurance|a7 b7|a7 b9|a7 b9
+Sending a draft;Purpose of review;Recipient's convenience|a4 b4 c4|a6 b6 c2|a5 b6 c3
+Direct among friends;Different context;Cautious wording|a6 b3 c5|a7 b3 c8|a7 b4 c6
+Thesis;Rejected reason;Actual reason|a6 b4 c6|a7 b5 c6|a8 b6 c9
+Considering both sides;Reasonable investment|a11 b4|a9 b4|a13 b7
+Possible objection;Concession marker;Risk of alternative|a8 b2 c7|a8 b2 c7|a11 b2 c11
+Conclusion marker;Whether to act;How to act fairly|a2 b7 c9|a1 b8 c10|a2 b11 c11
+Before deciding;Requested distinction;Urgency;Importance|a3 b5 c2 d4|a2 b7 c3 d5|a4 b6 c3 d6
+Disagreement reframed;Risk willingness|a6 b11|a7 b11|a8 b10
+Unconsidered risk;Invitation to raise it|a9 b6|a9 b7|a11 b5
+Agreed action;Review interval;Conditional adjustment|a6 b3 c7|a9 b3 c5|a9 b3 c7
+Slowly waking city;Imagined hesitation|a4 b10|a4 b9|a6 b10
+Journey reference;Literal movement;Inner transformation|a4 b5 c4|a5 b4 c4|a4 b7 c8
+Delayed moment;Realization;Words' weight|a2 b1 c8|a2 b3 c8|a4 b4 c8
+Not literal;Prudent action|a10 b5|a7 b4|a8 b8
+No exact equivalent;Combined social meanings|a5 b8|a5 b8|a7 b15
+Literal translation preserves words;Lost implicit courtesy|a6 b5|a7 b5|a9 b8
+Purpose of comprehension;Context to explain first|a6 b8|a6 b10|a4 b11
+Multiple interpretations;Most likely proposal;No finality|a5 b4 c4|a5 b6 c5|a8 b8 c9
+Retraction;Rejected label;Narrower judgment|a3 b3 c3|a4 b4 c3|a6 b5 c6
+Available evidence;Confirmable issue;Unconfirmed cause|a4 b4 c5|a4 b5 c5|a5 b7 c7
+Acknowledgment;Joint focus|a6 b7|a7 b9|a7 b12
+Preferred verification;Avoided false confidence|a4 b9|a6 b9|a6 b11
+Article's claim;Limited evidence|a7 b8|a6 b8|a9 b11
+First source;Contrasting source;Unmeasured effects|a6 b4 c6|a6 b4 c6|a9 b9 c4
+All three cases;Shared observation;Trend|a4 b5 c6|b5 a4 c5|a5 b6 c7
+Cautious conclusion;Sample limitation|a6 b9|a6 b10|a7 b9
+Conceptual framing;Rejected definition;Capability|a4 b5 c8|a4 b6 c9|a6 b7 c9
+Conditional premise;Question about responsibility|a5 b8|a5 b9|a8 b12
+Understanding versus justification;Conceded resemblance|a7 b6|a9 b6|a12 b7
+Conditional premise;Implication about dignity|a11 b9|a12 b7|a14 b9
+Collective question;Rejected focus;Future society|a5 b5 c5|a6 b4 c7|a7 b7 c11
+People concerned;Legitimate concern;Concrete response|a4 b4 c5|a5 b4 c5|a6 b8 c6
+Limit of proposal;Possible improvement|a7 b10|a7 b8|a9 b9
+Real risk;Reason for safeguard|a6 b7|a6 b9|a10 b13
+Long hesitation;Decision to take the step;Project presentation|a5 b4 c4|a4 b6 c4|a5 b8 c5
+Familiar context;Formal mismatch|a6 b7|a6 b8|a8 b9
+Frequency in region;Possible perception elsewhere|a7 b8|a7 b6|a9 b10
+Clarifying effect;Actual functional reason;Rejected decoration-only reason|a5 b4 c5|a5 b5 c6|a5 b7 c6
+Unspoken position;Tone-based inference;At-risk agreement|a5 b6 c5|a6 b6 c5|a6 b7 c6
+Joint proposal;Corrective mechanisms;Changing circumstances|a3 b9 c4|a5 b9 c3|a7 b11 c5
+Rejected source of disagreement;Actual value distinction|a7 b9|a7 b9|a7 b9
+Complex expression;Continuing voice refinement|a6 b8|a6 b9|a13 b12

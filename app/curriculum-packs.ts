@@ -1,5 +1,6 @@
 import { CompactLesson, expandLesson, LessonDefinition } from "./curriculum";
 import type { CEFRLevel } from "./cefr";
+import { minimumVocabularyItems } from "./curriculum-contract";
 
 export type CurriculumPackDescriptor = {
   id: string;
@@ -62,9 +63,9 @@ function validateCompactLesson(value: unknown, level: CEFRLevel, requireXRay: bo
   if (!Array.isArray(lesson.prerequisites) || !lesson.prerequisites.every(text)) {
     throw new Error(`Lesson ${lessonId} has invalid prerequisites.`);
   }
-  if (!Array.isArray(lesson.words) || lesson.words.length < 4 ||
+  if (!Array.isArray(lesson.words) || lesson.words.length < minimumVocabularyItems ||
       !lesson.words.every((word) => Array.isArray(word) && word.length === 3 && word.every(text))) {
-    throw new Error(`Lesson ${lessonId} needs at least four trilingual vocabulary items.`);
+    throw new Error(`Lesson ${lessonId} needs at least ${minimumVocabularyItems} trilingual vocabulary items.`);
   }
   if (!lessonId.startsWith(`${level.toLocaleLowerCase()}-`) && !lessonId.startsWith("es-u")) {
     throw new Error(`Lesson ${lessonId} does not match pack level ${level}.`);

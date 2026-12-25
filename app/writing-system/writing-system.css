@@ -145,3 +145,36 @@
   .writing-system .writing-form-guide li:has(.writing-letter-pair) .writing-example-label { grid-column: 2; grid-row: 1; align-self: start; }
   .writing-system .writing-form-guide li:has(.writing-letter-pair) .writing-guide-example { grid-column: 2; grid-row: 2; }
 }
+
+.writing-sound-disclosure { margin:24px 0 16px; border-block:1px solid var(--line); }
+.writing-sound-disclosure > summary { cursor:pointer; padding:15px 0; color:var(--text-accent-strong); font-weight:650; }
+.vietnamese-sound-lab { padding:10px 0 24px; text-align:start; }
+.sound-lab-heading { display:flex; gap:12px; align-items:end; justify-content:space-between; flex-wrap:wrap; }
+.sound-lab-heading h2 { font-family:var(--serif); font-size:clamp(1.5rem,4vw,2rem); font-weight:400; margin:4px 0 12px; }
+.sound-lab-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 16px; }
+.sound-lab-tabs button[aria-pressed="true"] { border-color:var(--moss); background:var(--model-bg); color:var(--ink); }
+.sound-example-grid,.sound-ear-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr)); gap:8px; margin:16px 0; }
+.sound-example { padding:12px 6px; border:1px solid var(--line); border-radius:10px; background:var(--control-wash); text-align:center; min-width:0; }
+.sound-example[data-selected="true"] { border-color:var(--moss); background:var(--model-bg); }
+.sound-glyph { font:400 clamp(2rem,6vw,3rem)/1.3 var(--serif); color:var(--ink); }
+.sound-example strong { display:block;font-size:.75rem;color:var(--muted);font-weight:650; margin:5px 0; }
+.sound-example p { margin:3px 0 8px; color:var(--ink); }
+.sound-example .audio-controls { margin:8px auto 0; }
+.sound-ear-round h3 { font:400 clamp(1.3rem,4vw,1.7rem)/1.25 var(--serif); }
+.sound-ear-choices button { min-height:60px; background:var(--control-wash); border:1px solid var(--line); border-radius:8px; font:400 1.6rem var(--serif); color:var(--ink); cursor:pointer; }
+.sound-ear-choices button[aria-pressed="true"] { border-color:var(--moss); box-shadow:inset 0 0 0 1px var(--moss); background:var(--model-bg); }
+.sound-ear-choices button:disabled:not([aria-pressed="true"]) { opacity:.6;cursor:default; }
+.sound-lab-actions { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; }
+@media(max-width:540px) {.sound-example-grid,.sound-ear-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.sound-lab-heading{align-items:center}.sound-example{padding-inline:4px}}
+.sound-lab-entry { width:100%;display:flex;justify-content:space-between;align-items:center;text-align:start;gap:16px;padding:16px 14px;margin:14px 0;border:1px solid var(--line);border-radius:14px;background:var(--control-wash);color:var(--ink);cursor:pointer; }
+.sound-lab-entry strong,.sound-lab-entry small { display:block; }
+.sound-lab-entry strong{font-family:var(--serif);font-size:1.15rem;font-weight:500}
+.sound-lab-entry small{font-size:.78rem;color:var(--muted);margin-top:4px}
+.vietnamese-sound-lab { max-width:660px;margin:0 auto;padding:0 0 24px; }
+.vietnamese-sound-lab p:not(.eyebrow) {font-family:var(--serif);color:var(--muted);line-height:1.5}
+.sound-lab-heading h2 {font-size:clamp(2rem,5vw,2.8rem)}
+.sound-lab-tabs button {border:1px solid var(--line);border-radius:999px;min-height:44px;padding:8px 14px;background:var(--paper);font-size:.85rem}
+.sound-example {border-radius:15px;background:var(--control-wash);padding-block:10px; }
+.sound-glyph {font-size:clamp(2.2rem,7vw,3.4rem)}
+.sound-lab-primary {margin-top:12px}
+@media(max-width:540px){.sound-lab-heading{align-items:center}.sound-lab-heading h2{font-size:2rem}.sound-example{padding-block:7px}.sound-lab-primary{width:100%}.writing-system:has(.vietnamese-sound-lab) .writing-toolbar{margin-bottom:14px}}

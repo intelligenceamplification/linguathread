@@ -1,0 +1,48 @@
+Reference arrival;Earlier departure;Consequence|a5 b5 c7|a6 b5 c7|a4 b5 c7
+Ongoing background;Sudden onset|a5 b5|a5 b5|a10 b6
+Failure to recognize;Prior cause|a4 b6|a6 b7|a6 b10
+Final moment;Realization;Earlier cause;Prevention;Problem avoided|a2 b2 c2 d3 e3|a3 b3 c2 d4 e3|a2 b4 c3 d5 e5
+Personal view;Recommended change;Reason|a2 b5 c6|a2 b4 c6|a2 b8 c7
+Scope of agreement;Concession;Remaining need|a5 b1 c6|a4 b1 c6|a5 b2 c8
+First perspective;Cost effect;Other perspective;Possible downside|a3 b4 c2 d4|a4 b4 c3 d5|a2 b6 c2 d9
+Inference;Judgment;Trial;Before adoption|a2 b4 c3 d5|a3 b6 c4 d4|a2 b6 c3 d6
+Open condition;Likely outcome;Compared time|a3 b4 c4|a5 b4 c3|a5 b7 c4
+Hypothetical viewpoint;Advice;Before decision|a3 b3 c5|a4 b5 c4|a3 b7 c4
+Tentative first option;Alternative option|a4 b5|a5 b6|a7 b7
+Precautionary advice;Potential loss|a4 b6|a7 b6|a5 b5
+Concern;Recent time;Lack of time to talk|a3 b1 c5|a4 b1 c6|a3 b2 c10
+Acknowledgment;Intention denied;Contrast;Experienced feeling;Excluded from conversation|a2 b4 c1 d2 e4|a2 b5 c1 d2 e4|a2 b6 c1 d4 e7
+Mitigated request;Notice requested;When solitude is needed|a2 b3 c5|a4 b4 c6|a5 b5 c5
+Concession;Mutual listening;Common ground|a3 b2 c6|a4 b6 c5|a5 b8 c4
+Current horizon;Goals met;Remaining tasks|a2 b5 c5|a2 b6 c5|a3 b9 c9
+Proposal;Reviewing data;Before decision|a2 b3 c6|a3 b4 c5|a3 b6 c7
+Reported source;Prior extension;Duration|a4 b5 c2|a4 b5 c3|a5 b6 c3
+Expectation;Each team;Documentation|a3 b2 c4|b2 a2 c4|b2 a3 c7
+Custom and initial impression;Possible historical explanation|a7 b5|a7 b5|a8 b7
+Contrast of countries;Local dinner norm|a5 b6|a4 b9|a4 b9
+Politeness judgment;Dependency;Relationship|a5 b3 c6|a4 b2 c6|a6 b3 c7
+Rejected inference;Alternative interpretation|a5 b6|a8 b7|a9 b11
+Rejected cause;Actual constraint|a6 b6|a6 b8|a7 b9
+First option's speed;Second option's long-term result|a6 b9|a5 b7|a5 b13
+Tentative acceptance;Required condition|a3 b6|a5 b7|a6 b11
+Prior consideration;Decision to proceed;Preferred solution|a5 b2 c5|a4 b4 c5|a7 b6 c6
+Source attribution;Reported reduction;Time interval|a3 b8 c4|a4 b6 c4|a3 b8 c3
+Approved law;Continuing debate|a5 b6|a5 b6|a7 b9
+Source;Possible benefit;Affected families|a4 b5 c5|a4 b4 c4|a5 b6 c8
+Unresolved certainty;Questioned outcome|a4 b7|a5 b8|a3 b14
+Creative choice;Intended opportunity;Own interpretation|a4 b6 c3|a5 b7 c4|a6 b7 c3
+Humor works;Reason|a3 b7|a3 b7|a5 b8
+Ironic affirmation;Late arrival;Hyperbolic benefit|a1 b5 c3|a2 b5 c3|a3 b5 c7
+Absent tone;Possible perception;Comparison with reality|a5 b6 c4|a5 b6 c3|a5 b8 c3
+Changed schedule;Desired effect|a4 b9|a5 b10|a6 b7
+Sustained earlier waking;Elapsed time;Noticeable result|a1 b2 a2 c5|a6 b3 c6|a5 b3 c7
+Decision;Motivation and new possibilities|a4 b5|a5 b10|a5 b10
+Conceded obstacle;Continued practice;Desired endpoint|a5 b2 c4|a6 b4 c6|a5 b7 c7
+Restatement;Spend less;Protect quality|a4 b5 c4|a3 b6 c3|a3 b6 c6
+Original request;Relayed message;Bring identification|a2 b3 c6|a3 b3 c5|a4 b3 c6
+Concept;Helping two sides;Mutual understanding|a4 b4 c3|a3 b3 c4|a3 b3 c4
+Confirming understanding;Schedule affected;Responsibilities excluded|a3 b5 c5|a4 b5 c4|a3 b8 c10 a2
+Initial doubts;Trials;Realization|a3 b6 c6|a4 b6 c5|a5 b6 c8
+Acknowledged advantages;Preference to wait;Future condition|a4 b2 c5|a5 b5 c5|a6 b3 c8
+Checked understanding;Need for support;Joint next step|a5 b3 c4|a6 b4 c8|a4 b5 c10
+Developed ability;Remaining need|a6 b6|a7 b8|a12 b8

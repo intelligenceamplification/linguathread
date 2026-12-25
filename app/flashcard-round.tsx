@@ -1,4 +1,5 @@
 "use client";
+import { newSessionId } from "./session-id";
 import { useEffect, useRef, useState } from "react";
 import type { Flashcard } from "./reinforcement";
 import ListenButton from "./listen-button";
@@ -23,7 +24,7 @@ export default function FlashcardRound({ cards, onRating, onFinish, daily, onDai
   daily?: DailyCards; onDailyChange?: (value: DailyCards) => void;
   savedRound?: DailyCards; onRoundChange?: (value: DailyCards) => void;
 }) {
-  const [roundSession] = useState(() => daily?.session || savedRound?.session || crypto.randomUUID());
+  const [roundSession] = useState(() => daily?.session || savedRound?.session || newSessionId());
   const [position, setPosition] = useState(daily?.position || savedRound?.position || 0);
   const [revealed, setRevealed] = useState(daily?.revealed || savedRound?.revealed || false);
   const [knownCount, setKnownCount] = useState(0);

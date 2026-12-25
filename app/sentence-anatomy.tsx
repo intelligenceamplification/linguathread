@@ -3,22 +3,26 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CrossLanguageMapping, InteractiveSentenceModel, SentenceLanguage, SentenceRelationship, SentenceUnit } from "./interactive-sentence";
 import type { LessonForTools } from "./lesson-tools";
+import AlignedPhraseComparison from "./aligned-phrase-comparison";
 import { XRayWorkspace } from "./universal-xray";
-import ListenButton from "./listen-button";
+import ListenButton, { LessonAudioSpeed } from "./listen-button";
 import { speechLanguage } from "./speech";
 
 type Mode = "reading" | "changes" | "xray";
 type Selection = { kind: "unit"; unit: SentenceUnit } | { kind: "relationship"; relationship: SentenceRelationship } | { kind: "mapping"; mapping: CrossLanguageMapping } | null;
 
-export function InteractiveSentence({ model, lesson, onContinue, showBridge }: { model: InteractiveSentenceModel; lesson: LessonForTools; onContinue: () => void; showBridge: boolean }) {
-  const [language, setLanguage] = useState<SentenceLanguage>("spanish");
+export function InteractiveSentence({ model, lesson, onContinue, showBridge, allowedLanguages, primaryLanguage = "Spanish" }: { model: InteractiveSentenceModel; lesson: LessonForTools; onContinue: () => void; showBridge: boolean; allowedLanguages?: string[]; primaryLanguage?: string }) {
+  const [language, setLanguage] = useState<SentenceLanguage>(primaryLanguage.toLowerCase() as SentenceLanguage);
   const [mode, setMode] = useState<Mode>("reading");
   const [selection, setSelection] = useState<Selection>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const availableRealizations = model.realizations.filter((item) => showBridge || item.role !== "bridge");
-  const activeLanguage = !showBridge && model.realizations.find((item) => item.language === language)?.role === "bridge" ? availableRealizations[0]?.language || language : language;
-  const realization = availableRealizations.find((item) => item.language === activeLanguage) || availableRealizations[0];
-  const availableMappings = model.mappings.filter((mapping) => showBridge || (model.realizations.find((item) => item.language === mapping.from.language)?.role !== "bridge" && model.realizations.find((item) => item.language === mapping.to.language)?.role !== "bridge"));
+  const allowed = new Set((allowedLanguages || ["Spanish","English",...(showBridge ? ["Vietnamese"] : [])]).map(item=>item.toLowerCase()));
+  const availableRealizations = model.realizations.filter(item => allowed.has(item.language)).map(item=>({...item, label: item.language === primaryLanguage.toLowerCase() ? `${primaryLanguage} target` : item.language === "english" ? "English meaning anchor" : `${item.language === "spanish" ? "Spanish" : "Vietnamese"} comparison`}))
+    .sort((a,b)=>Number(b.language===primaryLanguage.toLowerCase())-Number(a.language===primaryLanguage.toLowerCase()));
+  const activeLanguage = allowed.has(language) ? language : availableRealizations[0]?.language || language;
+  const realization = availableRealizations.find(item => item.language === activeLanguage) || availableRealizations[0];
+  const availableMappings = model.mappings.filter(mapping => allowed.has(mapping.from.language) && allowed.has(mapping.to.language));
+  const visibleModel = {...model, relatedPatterns: allowed.has("spanish") ? model.relatedPatterns : []};
 
   function changeMode(nextMode: Mode) {
     setMode(nextMode);
@@ -48,7 +52,7 @@ export function InteractiveSentence({ model, lesson, onContinue, showBridge }: {
 
   return (
     <div className="interactive-sentence" data-mode={mode}>
-      {mode !== "xray" && <>
+      {mode === "reading" && <>
         <p className="eyebrow">One meaning · {availableRealizations.length} structures</p>
         <p className="sentence-meaning">{model.meaning}</p>
       </>}
@@ -61,32 +65,32 @@ export function InteractiveSentence({ model, lesson, onContinue, showBridge }: {
         ))}
       </div>
 
-      {mode === "xray" ? <XRayWorkspace lesson={lesson} showBridge={showBridge} model={model}
-        initialLanguage={realization?.language} /> : <>
+      {mode === "xray" ? <XRayWorkspace lesson={lesson} showBridge={showBridge} allowedLanguages={allowedLanguages} model={model}
+        initialLanguage={realization?.language} /> : mode === "changes" ? <AlignedPhraseComparison key={lesson.id} lesson={lesson} languages={availableRealizations.map(item=>item.language==="spanish"?"Spanish":item.language==="vietnamese"?"Vietnamese":"English")} /> : <>
       <div className="language-switcher" role="tablist" aria-label="Sentence language">
         {availableRealizations.map((item) => {
           return <button key={item.language} role="tab" aria-selected={activeLanguage === item.language} className={activeLanguage === item.language ? "selected" : ""} onClick={() => { setLanguage(item.language); closeInspector(); }}>{item.label}</button>;
         })}
       </div>
 
-      <div className="anatomy-layout">
+      <LessonAudioSpeed />
+      <div className="anatomy-layout" data-inspector={Boolean(selection)}>
         <section className="sentence-reading" aria-label={realization ? `${realization.label} sentence` : "Sentence unavailable"}>
           {!realization ? <p className="instruction">This sentence is being prepared. Continue with the lesson while its anatomy is completed.</p> : <>
-          {mode === "changes" ? <ComparisonChoreography realizations={availableRealizations} mapping={selection?.kind === "mapping" ? selection.mapping : null} /> : <><p className="anatomy-language-label">{realization.label}</p>
-          <p className="anatomy-sentence">
+          <p className="anatomy-language-label">{realization.label}</p>
+          <p className="anatomy-sentence" lang={speechLanguage(realization.language) || undefined}>
             {realization.units.map((unit, index) => <button key={unit.id} className={`sentence-unit ${selection?.kind === "unit" && selection.unit.id === unit.id ? "selected" : ""}`} aria-pressed={selection?.kind === "unit" && selection.unit.id === unit.id} data-follows-word={index < realization.units.length - 1} onClick={(event) => selectUnit(unit, event.currentTarget)}>{unit.text}</button>)}
           </p>
-          {speechLanguage(realization.language) && <ListenButton text={realization.sentence} language={speechLanguage(realization.language)!} />}</>}
-          {mode === "changes" && <div className="mapping-list" aria-label="Cross-language transformations">{availableMappings.length > 0 ? availableMappings.map((mapping) => <button key={mapping.id} className={selection?.kind === "mapping" && selection.mapping.id === mapping.id ? "selected" : ""} onClick={(event) => { triggerRef.current = event.currentTarget; setSelection({ kind: "mapping", mapping }); }}><span>{mapping.kind}</span>{mapping.label}</button>) : <p className="instruction">This comparison has not been authored yet.</p>}</div>}
-          {mode !== "changes" && <div className="relationship-list" aria-label="Sentence relationships">{model.relationships.filter((relationship) => relationship.languages.includes(activeLanguage)).map((relationship) => <button key={relationship.id} onClick={(event) => { triggerRef.current = event.currentTarget; setSelection({ kind: "relationship", relationship }); }}><span>Relationship</span>{relationship.label}</button>)}</div>}
+          {speechLanguage(realization.language) && <ListenButton text={realization.sentence} language={speechLanguage(realization.language)!} hideSpeed />}
+          {<div className="relationship-list" aria-label="Sentence relationships">{model.relationships.filter((relationship) => relationship.languages.includes(activeLanguage)).map((relationship) => <button key={relationship.id} onClick={(event) => { triggerRef.current = event.currentTarget; setSelection({ kind: "relationship", relationship }); }}><span>Relationship</span>{relationship.label}</button>)}</div>}
           </>}
         </section>
 
-        {selection && <Inspector selection={selection} relationships={relationships} model={model} onRelationship={(relationship) => setSelection({ kind: "relationship", relationship })} onClose={closeInspector} />}
+        {selection && <Inspector selection={selection} relationships={relationships} model={visibleModel} onRelationship={(relationship) => setSelection({ kind: "relationship", relationship })} onClose={closeInspector} />}
       </div>
 
       <div className="anatomy-stack" aria-label="Other expressions of the same meaning">
-        {availableRealizations.filter((item) => item.language !== activeLanguage).map((item) => <p key={item.language}><span>{item.label}</span><span className="anatomy-expression"><span className="anatomy-expression-text">{item.sentence}</span>{speechLanguage(item.language) && <ListenButton text={item.sentence} language={speechLanguage(item.language)!} compact />}</span></p>)}
+        {availableRealizations.filter((item) => item.language !== activeLanguage).map((item) => <p key={item.language}><span>{item.label}</span><span className="anatomy-expression"><span className="anatomy-expression-text" lang={speechLanguage(item.language)||undefined}>{item.sentence}</span>{speechLanguage(item.language) && <ListenButton text={item.sentence} language={speechLanguage(item.language)!} compact hideSpeed />}</span></p>)}
       </div>
       </>}
       <button className="primary-action" onClick={onContinue}>Continue with the lesson <span aria-hidden="true">→</span></button>
@@ -101,7 +105,7 @@ function ComparisonChoreography({ realizations, mapping }: { realizations: Inter
     {realizations.map((item, rowIndex) => <div key={item.language} className="choreography-row" data-role={item.role} data-involved={involvedLanguages.has(item.language)}>
       <span className="choreography-label">{item.label}</span>
       <p lang={item.language === "spanish" ? "es" : item.language === "vietnamese" ? "vi" : "en"}>{item.units.map((unit, unitIndex) => <span key={unit.id} className={selectedIds.has(unit.id) ? "mapped-unit" : "stable-unit"} style={{ "--unit-order": rowIndex * 3 + unitIndex } as React.CSSProperties}>{unit.text}{unit.after}</span>)}</p>
-      {speechLanguage(item.language) && <ListenButton text={item.sentence} language={speechLanguage(item.language)!} compact />}
+      {speechLanguage(item.language) && <ListenButton text={item.sentence} language={speechLanguage(item.language)!} compact hideSpeed />}
     </div>)}
   </div>;
 }

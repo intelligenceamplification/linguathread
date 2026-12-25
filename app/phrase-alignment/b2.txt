@@ -1,0 +1,48 @@
+Initial appearance;Ultimate transformation|a7 b5|a7 b5|a8 b8
+Reference point;Accumulated duration and effort|a4 b7|a6 b10|a7 b11
+Emphasized cause;Effect on errors|a5 b8|a6 b6|a5 b7
+Retrospective viewpoint;Tentative judgment|a3 b7|a4 b8|a5 b14
+Evidence suggests;Investment now;Cost comparison|a4 b2 c5|a4 b2 c6|a4 b5 c8
+Possible concession;Proposal as a whole|a5 b7|a6 b9|a8 b11
+Argument's premise;Assumed equal options|a7 b7|a7 b5|a8 b9
+Overall evaluation;Convincing evidence;Remaining questions|a2 b4 c6|a2 b4 c6|a2 b5 c9
+Proposed scope;Budget constraint|a6 b5|a7 b5|a8 b10
+Agreed postponement;Evaluation endpoint|a5 b6|a6 b6|a9 b9
+Conditional feasibility;Resource condition|a4 b6|a5 b6|a5 b10
+Clarification;What report describes;Rejected certainty|a3 b5 c3|a5 b5 c3|a4 b7 c7
+Mild description;Understatement|a7 b3|a8 b4|a7 b5
+Quoted evaluation;Shared inference;Avoided statement|a7 b2 c5|a7 b3 c6|a8 b6 c7
+Ironic evaluation;Unfortunate coincidence;Personified rain|a1 b6 c2|a1 b8 c4|a2 b5 c6
+Wordplay basis;Shared sound;Different meanings|a7 b4 c4|a4 b5 c5|a6 b5 c5
+Happiness at acceptance;Concern about burden|a5 b6|a5 b10|a7 b9
+Acknowledge urgency;Commitment boundary;Required review|a3 b4 c5|a4 b4 c5|a7 b5 c8
+Regretted expression;Actual silence|a7 b5|a9 b4|a9 b4
+Support intention;Avoided feeling;Decision on behalf|a2 b4 c4|a5 b5 c7|a5 b6 c6
+Concept;Rejected definition;Responsible choice|a2 b6 c5|a1 b7 c4|a2 b8 c7
+Author's implication;Not explicit;Implied content|a3 b3 c6|a3 b4 c5|a4 b4 c8
+Trust built;Consistency of words and actions|a4 b10|a3 b5|a5 b8
+Plain-language frame;Rewarded decisions;Early benefits|a3 b5 c4|a3 b4 c4|a3 b7 c5
+Request to finish;Immediate listening|a4 b5|a5 b9|a6 b9
+Precision marker;Rejected characterization;Timing criticism|a2 b5 c6|a2 b6 c6|a4 b6 c9
+Formal address condition;Mitigated proposal;Review prerequisite|a3 b4 c5|a4 b6 c6|a6 b8 c6
+Tentative interpretation;Same word;Different meanings|a2 b5 c3|a2 b6 c3|a2 b7 c5
+Emergency assistance;Possible justification;Limit on justification|a4 b5 c5|a4 b5 c5|a7 b8 c7
+Legality alone insufficient;Additional fairness|a8 b4|a10 b5|a8 b5
+Even without bad intent;Responsible actor;Repair obligation|a5 b4 c5|a7 b4 c6|a5 b5 c6
+Difficulty accepting;Efficiency protected;Human cost|a5 b4 c5|a8 b3 c3|a7 b4 c7
+Reward condition;Neglect tendency|a6 b6|a5 b5|a7 b6
+Same policy;Possible benefit;Possible harm|a3 b5 c4|a3 b4 c3|a4 b7 c6
+Declining trust;Increasing difficulty|a8 b6|a6 b8|a8 b10
+Purpose;Rules and incentives must change|a6 b8|a5 b8|a5 b10
+High likelihood;Individual variation|a9 b6|a8 b8|a12 b11
+Study comparison;Research question|a5 b7|a5 b7|a6 b12
+Future time horizon;Routine tasks;Automation|a4 b3 c3|a4 b3 c4|a4 b5 c5
+Promising result;Evidence not sufficient;Long-term safety claim|a4 b5 c8|a4 b9 c9|a5 b7 c7
+Acknowledgment;Mitigated additional examination|a3 b8|a4 b13|a5 b12
+Appreciation;Present capacity limitation|a3 b11|a4 b13|a6 b11
+Formal wording proposal;Replacement;Section|a3 b4 c3|a5 b5 c3|a8 b6 c3 a1
+Tentative acceptance;Condition|a5 b7|a6 b6|a10 b10
+Evidence frame;Tentative efficacy;Prematurity|a6 b4 c5|a5 b4 c9|a4 b6 c12
+Willing support;Agreement condition;Evaluation|a6 b5 c4|a7 b5 c5|a7 b7 c5
+Shared goal;Different understandings;Means of guaranteeing|a4 b5 c4|a4 b4 c4|a7 b4 c8
+Nuanced argument;Register adaptation|a7 b7|a7 b7|a12 b9

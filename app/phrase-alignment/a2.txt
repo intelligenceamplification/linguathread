@@ -1,0 +1,48 @@
+Childhood frame;Residence;Place|a3 b1 c3|a4 b2 c3|a3 b2 c3
+Completed move;Age at the time|a4 b4|a5 b4|a6 b4
+First occasion;Solo travel;Learning gained|a3 b3 c2|a3 b3 c4|a3 b5 c5
+Former habit;Current contrasting habit|a3 b4|a5 b5|a7 b7
+Childhood period;Repeated dinner;Companionship|a2 b2 c3|a3 b4 c3|a2 b4 c3
+Former walking habit;After work|a2 b3|a4 b2|a6 b3
+Ongoing action;Interruption link;Sudden event|a1 b1 c3|a3 b1 c3|a3 b1 c3
+Former night work;Present preference|a4 b5|a6 b5|a7 b8
+Prior travel;Alone;Frequency|a2 b1 c2|a3 b1 c2|a5 b2 c2
+Missed departure;Reason|a3 b3|a4 b4|a4 b3
+Polite desire to change;Reservation;New day|a2 b2 c2|a5 b2 c2|a3 b2 c3
+After the trip;Realization;Prior need|a3 b1 c4|a3 b2 c5|a3 b2 c6
+Obligation;Report;Deadline|a3 b2 c1|a4 b2 c1|c2 a4 b3
+Polite request;Document;Time|a2 b2 c2|a3 b2 c2|c2 a5 b2 a2
+Completion already achieved;First part|a3 b3|a4 b3|a5 b2 a1
+Earlier inability;Reason at the time|a4 b5|a5 b6|a7 b3
+Ongoing study;Elapsed duration|a1 b2 a2|a5 b3|a7 b3
+Acquired ability;Action;Manner|a2 b3 c2|a3 b3 c1|a5 b4 c2
+Learning achieved;Method of learning|a2 b4|a4 b4|a4 b5
+Daily practice;Intended effect|a3 b7|a4 b5|a5 b7
+Apology;Earlier speech;Manner|a1 b2 c3|a3 b4 c2|a3 b5 c2
+No intention;Feeling caused|a2 b3|a4 b5|a3 b7
+Need;Requested listening;Before responding|a1 b3 c3|a2 b3 c2|a2 b3 c4
+Joint possibility;Trying again;Calmer manner|a1 b3 c3|a2 b2 c2|a4 b2 c5
+Seeking advice;Another opinion|a2 b2|a3 b2|a4 b3 a1
+Present improvement;Starting event|a3 b5|a3 b5|a5 b6
+Condition;Future response|a3 b3|a5 b5|a4 b5
+Recommendation;Balancing advice|a2 b5|a5 b6|a3 b7
+This neighborhood;Quieter comparison;Previous residence|a2 b4 c5|a2 b3 c4|a2 b3 c6
+Elapsed duration;Absence of hot water|a3 b3|a3 b3 a3|a5 b4
+Need for another actor;Inspection target|a3 b3|a3 b4|a4 b5
+Ongoing participation;Duration|a1 b2 a5|a7 b3|a7 b3
+Recommendation;Desired action|a2 b4|a2 b5|a4 b4
+Recent completion;Continuing thought|a5 b6|a5 b7|a6 b6
+Highest preference;Storytelling manner|a5 b7|a4 b7|a4 b5
+Preferred action;Alternative;Tonight|a4 b4 c2|a6 b4 c1|c2 a6 b4
+Equal practicality;Lower price|a8 b3|a8 b3|a8 b3
+Viewpoint;Priority;Desired quality|a2 b4 c5|a2 b5 c6|a3 b4 c4
+Concession;Longer duration|a4 b3|a5 b4|a4 b4
+Hypothetical choice;Condition|a4 b4|a6 b5|a7 b5
+Future call;Anticipated arrival|a2 b4|a4 b4|a5 b4
+Intention;Project;Deadline|a2 b2 c3|a4 b2 c2|a4 b2 c3
+Open condition;Immediate response|a4 b3|a4 b6|a4 b6
+Agreement;Review details;Tomorrow|a2 b3 c1|a2 b4 c1|a5 b4 c3
+Arrival;Prior start;Consequence|a2 b3 c4|a3 b4 c4|a3 b5 c5
+Opinion;Feasibility;Condition|a2 b4 c4|a2 b4 c5|a2 b6 c8
+Willingness to help;Boundary|a3 b4|a6 b6|a7 b7
+Acquired expression;Reason|a5 b4|a7 b4|a8 b6

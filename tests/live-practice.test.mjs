@@ -11,6 +11,7 @@ function moduleAt(file, imports = {}, globals = {}) {
   vm.runInNewContext(compiled, { module: cjsModule, exports: cjsModule.exports, require: name => { if (!imports[name]) throw new Error(name); return imports[name]; }, Date, Set, Object, crypto, setTimeout, clearTimeout, ...globals });
   return cjsModule.exports;
 }
+const ids = moduleAt("../app/session-id.ts");
 const profiles = moduleAt("../app/language-profile.ts");
 const context = moduleAt("../app/live-practice-context.ts", { "./language-profile": profiles });
 const lesson = (id, title = id) => ({ id, title, objectiveId: id, level: "A1", unitTitle: "Everyday patterns", skill: "past habits", sentence: { anchor: "I used to wait here.", target: "Solía esperar aquí.", bridge: "Trước đây tôi đợi ở đây." }, grammar: { anchor: { pattern: "used to", explanation: "A past habit." }, target: { pattern: "solía + infinitive", explanation: "An idiomatic past habit." }, bridge: { pattern: "trước đây", explanation: "Past context." } }, vocabulary: Array.from({ length: 10 }, (_, index) => ({ word: `word${index}`, english: `meaning${index}`, vietnamese: `nghĩa${index}` })) });
@@ -49,22 +50,22 @@ test("capsule bounds history, ignores zero-attempt evidence, and does not mutate
 
 test("changes in lesson and profile immediately change the prepared prompt", () => {
   const one = context.livePracticePrompt(context.practiceCapsule(lesson("current", "Past habits"), profile, model, [], "reverse"));
-  const changed = profiles.normalizeLanguageProfile({ native: "Vietnamese", second: "Spanish", additional: [] });
+  const changed = profiles.normalizeLanguageProfile({ native: "Vietnamese", second: "Spanish", additional: [], englishCourseOptIn: true });
   const two = context.livePracticePrompt(context.practiceCapsule(lesson("next", "Introductions"), changed, { evidence: {} }, [], "reverse"));
   assert.notEqual(one, two);
-  assert.match(two, /Anchor language: Vietnamese/);
+  assert.match(two, /Anchor language: English/);
   assert.match(two, /Current lesson: Introductions/);
   assert.doesNotMatch(two, /Relevant recent material:/);
 });
 
 test("web clipboard waits for a successful write and surfaces denial", async () => {
   let copied = "";
-  const boundary = moduleAt("../app/live-practice-handoff.ts", {}, { window: {}, navigator: { clipboard: { writeText: async text => { copied = text; } } } });
+  const boundary = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window: {}, navigator: { clipboard: { writeText: async text => { copied = text; } } } });
   await boundary.copyPracticeContext("lesson context");
   assert.equal(copied, "lesson context");
   assert.equal(boundary.openNativeChatGPT(), false);
   assert.equal(boundary.chatGPTDestination, "https://chatgpt.com/");
-  const denied = moduleAt("../app/live-practice-handoff.ts", {}, { window: {}, navigator: { clipboard: { writeText: async () => { throw new Error("denied"); } } } });
+  const denied = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window: {}, navigator: { clipboard: { writeText: async () => { throw new Error("denied"); } } } });
   await assert.rejects(denied.copyPracticeContext("context"), /denied/);
 });
 
@@ -75,7 +76,7 @@ test("native copy requires acknowledgement; external open carries no prompt", as
     sent.push(payload);
     if (payload.action === "copy") events.dispatchEvent(new CustomEvent("linguathread:practice-copy", { detail: { requestID: payload.requestID, copied: true } }));
   } } } } };
-  const boundary = moduleAt("../app/live-practice-handoff.ts", {}, { window });
+  const boundary = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window });
   await boundary.copyPracticeContext("dynamic context");
   assert.equal(sent[0].text, "dynamic context");
   assert.equal(boundary.openNativeChatGPT(), true);
@@ -113,12 +114,12 @@ test("personal native sharing must be acknowledged; ordinary handoff remains the
   const events = new EventTarget();
   let shared = false;
   const window = { __LINGUATHREAD_PERSONAL_PRACTICE_ENABLED__: true, addEventListener: events.addEventListener.bind(events), removeEventListener: events.removeEventListener.bind(events), webkit: { messageHandlers: { linguathreadPractice: { postMessage: payload => events.dispatchEvent(new CustomEvent("linguathread:practice-copy", { detail: { requestID: payload.requestID, copied: true, personalPracticeReady: shared } })) } } } };
-  const boundary = moduleAt("../app/live-practice-handoff.ts", {}, { window });
+  const boundary = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window });
   assert.equal(await boundary.copyPracticeContext("current lesson"), false);
   shared = true;
   assert.equal(await boundary.copyPracticeContext("next lesson"), true);
   assert.equal(boundary.hasPersonalPracticeConnection(), true);
-  const web = moduleAt("../app/live-practice-handoff.ts", {}, { window: {}, navigator: { clipboard: { writeText: async () => {} } } });
+  const web = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window: {}, navigator: { clipboard: { writeText: async () => {} } } });
   assert.equal(await web.copyPracticeContext("context"), false);
   assert.equal(web.hasPersonalPracticeConnection(), false);
 });
@@ -127,7 +128,7 @@ test("personal native sharing must be acknowledged; ordinary handoff remains the
 test("current lesson sync uses only the personal bridge and never overwrites the clipboard", () => {
   const sent = [];
   const window = { __LINGUATHREAD_PERSONAL_PRACTICE_ENABLED__: true, webkit: { messageHandlers: { linguathreadPractice: { postMessage: value => sent.push(value) } } } };
-  const boundary = moduleAt("../app/live-practice-handoff.ts", {}, { window });
+  const boundary = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window });
   boundary.syncPracticeContext("Current lesson: One");
   boundary.syncPracticeContext("Current lesson: Two");
   boundary.syncPracticeContext(" ");
@@ -177,10 +178,21 @@ test("handoff keeps full plugin context separate from the exact personal copy an
   assert.match(handoff.fallback, /A conditional choice\nEnglish: We could postpone\.\nSpanish: Podríamos aplazar\.\nVietnamese: Chúng ta có thể hoãn\./);
   assert.doesNotMatch(handoff.fallback, /Personal Practice|Current structures|Relevant recent material/);
   let copied;
-  const web = moduleAt("../app/live-practice-handoff.ts", {}, { window: {}, navigator: { clipboard: { writeText: async value => { copied = value; } } } });
+  const web = moduleAt("../app/live-practice-handoff.ts", { "./session-id": ids }, { window: {}, navigator: { clipboard: { writeText: async value => { copied = value; } } } });
   await web.copyPracticeContext(handoff.full, handoff);
   assert.equal(copied, handoff.fallback);
   const swift = readFileSync(new URL("../ios/LinguaThread/ContentView.swift", import.meta.url), "utf8");
   assert.match(swift, /personalPractice\?\.save\(text\)/);
   assert.match(swift, /if shared, let personal, stillOwnsClipboard \{\s+UIPasteboard\.general\.string = personal/);
+});
+
+
+test("Spanish-only handoff does not ask for Vietnamese", () => {
+ const single=profiles.normalizeLanguageProfile({native:"English",second:"Spanish",additional:[]});
+ const capsule=context.practiceCapsule(lesson("current"),single,model,[lesson("current")],"listening");
+ assert.deepEqual(Array.from(capsule.languages),["Spanish"]);
+ assert.equal(capsule.anchor,"English");
+ const handoff=context.practiceHandoff(capsule);
+ assert.doesNotMatch(handoff.full+handoff.personal+handoff.fallback,/Vietnamese/);
+ assert.match(handoff.personal,/one English cue/);
 });

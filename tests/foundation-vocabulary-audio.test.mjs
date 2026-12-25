@@ -12,7 +12,7 @@ const seed = JSON.parse(read("../ios/LinguaThread/NativeAudio/manifest.json"));
 const contexts = [
   ["I", "en", "I am from Indiana.", "I"],
   ["you", "en", "Can you speak more slowly?", "you"],
-  ["bạn", "vi", "Bạn có thể nói chậm hơn không?", "Bạn"],
+  ["bạn", "vi", "bạn", "bạn"],
   ["mình / tôi", "vi", "Mình đến từ Indiana.", "Mình"],
 ];
 
@@ -33,10 +33,12 @@ test("first-lesson contextual cues select identical reviewed hashes on web and n
       assert.equal(createHash("sha256").update(read("../public" + clip.url)).digest("hex"), clip.sha256);
       browser.push(clip.sha256);
     }
-    assert.equal(await approvedAudioFor("mình là / tôi là", "vi", undefined, true), null);
+    const combined = await approvedAudioFor("mình là / tôi là", "vi", undefined, true);
+    assert.equal(combined?.sha256, "cc333b8067901653af38ceb86351c91e436a5b9cc771065e8a7215d3b29d638a");
+    assert.ok(combined?.reviewedAt);
     assert.equal((await approvedAudioFor("I", "en"))?.text, "I", "the vocabulary fix does not affect non-vocabulary audio");
     assert.equal(await approvedAudioFor("you", "en"), null, "isolated listening must not use contextual audio");
-    assert.equal(await approvedAudioFor("mình là / tôi là", "vi"), null, "the old spoken-slash file is blocked");
+    assert.equal((await approvedAudioFor("mình là / tôi là", "vi"))?.sha256, combined.sha256, "a later explicitly approved take supersedes the old one");
     const card3 = [["I am", "en", "2de3aabf51c7d289210677d77c4ccf181e070e489ce7fde7cc994cf682e0ef40"], ["mình là", "vi", "c7a3783f6b6633835ec8c06720acea58022304573cc338e6f4aa2e3f3cc29d0d"], ["tôi là", "vi", "42b82d77593f259e24639bdd50bd3eed2caebcd2477a6a58d315a15d96a0ccb1"]];
     for (const [cue, language, hash] of card3) {
       const clip = await approvedAudioFor(cue, language, undefined, true);
@@ -54,7 +56,7 @@ test("first-lesson contextual cues select identical reviewed hashes on web and n
       assert.equal((await approvedAudioFor(cue, language, undefined, true))?.text, cue);
       assert.ok((await approvedAudioFor(cue, language, undefined, true))?.reviewedAt);
     }
-    assert.equal(await approvedAudioFor("mình là / tôi là", "vi", "Mình đến từ Indiana.", true), null);
+    assert.equal((await approvedAudioFor("mình là / tôi là", "vi", "Mình đến từ Indiana.", true))?.sha256, combined.sha256);
     assert.ok(vocabularyNeedsReviewedAudio("mình là / tôi là", "vi"));
   } finally { Object.assign(globalThis, { window, fetch }); }
 });

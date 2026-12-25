@@ -90,6 +90,7 @@ test("chooses only reviewed voice variants when a reviewed model exists", async 
     const nextRefresh = Date.now() + 31_000;
     Date.now = () => nextRefresh;
     globalThis.fetch = async () => ({ ok: true, json: async () => ({
+      schemaVersion: 1,
       approvedAt: "2026-09-24T01:00:00Z",
       blockedAudioSha256: ["known-bad"],
       clips: [

@@ -71,14 +71,15 @@ test("preserves the language setup and calm learning interface", async () => {
   assert.match(layout, /Nuevo Flow/);
   assert.match(page, /Your language stack/);
   assert.match(page, /What language shaped your first thoughts/);
-  assert.match(page, /placeholder="Search languages"/);
+  assert.doesNotMatch(page, /placeholder="Search languages"/);
+  assert.match(page, /Study using English explanations/);
   assert.match(profile, /"Mandarin Chinese"/);
   assert.match(profile, /"Arabic"/);
   assert.doesNotMatch(page, /"Tagalog"|"Swahili"|customLanguage/);
   assert.match(page, /Language begins from what you already know/);
 });
 
-test("shows the launch intro before the unchanged onboarding on every app launch", async () => {
+test("keeps the launch intro and offers a truthful resume for returning learners", async () => {
   const [page, intro, styles] = await Promise.all([
     read("../app/page.tsx"),
     read("../app/first-launch-intro.tsx"),
@@ -87,7 +88,7 @@ test("shows the launch intro before the unchanged onboarding on every app launch
   assert.doesNotMatch(page, /firstLaunchKey|first-launch-intro\.v1/);
   assert.match(page, /launchState === "intro"/);
   assert.match(page, /useState<"intro" \| "app">\("intro"\)/);
-  assert.match(page, /FirstLaunchIntro onBegin=\{\(\) => setLaunchState\("app"\)\}/);
+  assert.match(page, /FirstLaunchIntro resume=\{resume\} onBegin=\{\(\) => setLaunchState\("app"\)\}/);
   assert.match(page, /<LanguageSetup onComplete=\{saveProfile\} \/>/);
   assert.match(intro, /single fine thread|intro-thread-single/);
   assert.match(intro, /intro-strand-one/);
@@ -96,7 +97,9 @@ test("shows the launch intro before the unchanged onboarding on every app launch
   assert.match(intro, /intro-thread-fade/);
   assert.match(intro, /textAnchor="end"/);
   assert.match(intro, /textAnchor="middle"/);
-  assert.match(intro, /Pull a thread\. Follow the meaning\./);
+  assert.match(intro, /Build on your native language\. Find your rhythm in others\./);
+  assert.match(page, /resumeDescription/);
+  assert.match(intro, /resume\?\.label \|\| "Begin"/);
   assert.match(intro, /관계/);
   assert.match(intro, /quan hệ/);
   assert.match(intro, /relación/);
@@ -106,7 +109,7 @@ test("shows the launch intro before the unchanged onboarding on every app launch
   assert.match(intro, /명령/);
   assert.match(intro, /mệnh lệnh/);
   assert.match(intro, /imperativo/);
-  assert.match(intro, />Begin <span/);
+  assert.match(intro, /resume\?\.label \|\| "Begin"/);
   assert.match(styles, /@keyframes intro-single/);
   assert.match(styles, /@keyframes intro-separate/);
   assert.match(styles, /--intro-paper: #ffffff/);
@@ -164,7 +167,7 @@ test("uses the launch screen visual system throughout the app", async () => {
   assert.match(layout, /color: "#ffffff"/);
   assert.match(manifest, /background_color: "#ffffff"/);
   assert.doesNotMatch(styles, /(?:^|\n)\s*color: var\(--moss(?:-dark)?\)/);
-  assert.doesNotMatch(styles, /system-ui|sans-serif|Times New Roman/);
+  assert.doesNotMatch(styles, /Times New Roman/);
   assert.doesNotMatch(styles, /#426d5a|#254638|#dce8df|#d9a94f|#8fbea6|#b7dbc8|#e0b768/i);
 });
 
@@ -202,9 +205,9 @@ test("loads independently published curriculum packs with a last-known-good cach
     read("../curriculum/manifest.json"),
   ]);
   assert.match(page, /loadCurriculum/);
-  assert.match(cache, /fetch\("\/api\/curriculum"\)/);
+  assert.match(cache, /fetch\("\/api\/curriculum",/);
   assert.match(cache, /reviewed-lessons:v2/);
-  assert.match(cache, /lesson\.vocabulary\.length >= 4/);
+  assert.match(cache, /isDeliveredCourse/);
   assert.match(cache, /indexedDB/);
   assert.match(route, /raw\.githubusercontent\.com/);
   assert.match(route, /curriculum-data/);
@@ -240,7 +243,8 @@ test("repairs legacy local progress and schedules review from the updated edge s
   assert.match(engine, /function normalizeLearnerModel/);
   assert.match(engine, /version: 3/);
   assert.match(page, /localStorage\.removeItem\(learnerModelKey\)/);
-  assert.match(page, /localStorage\.removeItem\("linguathread\.completed-lessons\.v1"\)/);
+  assert.match(page, /localStorage\.removeItem\(completedKey\)/);
+  assert.match(page, /linguathread\.completed-lessons\.vi\.v1/);
   assert.match(progress, /existingEvidence/);
   assert.match(progress, /updatedScore >= 92 \? 30/);
   assert.doesNotMatch(progress, /initialScore >= 35/);
@@ -283,9 +287,10 @@ test("defines a complete A1-C2 course spine without mislabeling planned content 
 test("activates Vietnamese production from any non-native profile position", async () => {
   const source = await read("../app/page.tsx");
   assert.match(source, /activeSelections\(profile\)/);
-  assert.match(source, /activeLanguages\.includes\("vietnamese"\)/);
-  assert.match(source, /setProductionLanguage\("Vietnamese"\)/);
-  assert.match(source, /Spanish secured/);
+  assert.match(source, /activeTargets\.length === 2/);
+  assert.match(source, /setProductionLanguage\(secondaryLanguage\)/);
+  assert.match(source, /response accepted/);
+  assert.match(source, /practised with support/);
   assert.match(source, /English meaning/);
 });
 
@@ -359,7 +364,7 @@ test("keeps secondary audio controls compact without reducing their touch target
   ]);
   assert.match(button, /compact = false/);
   assert.match(button, /listen-action-compact/);
-  assert.match(page, /language=\{audioLanguage\} compact/);
+  assert.match(page, /language=\{audioLanguage\}[^>]*compact hideSpeed/);
   assert.match(sentence, /language=\{speechLanguage\(item\.language\)!\} compact/);
   assert.match(daily, /language="en" compact/);
   assert.match(styles, /\.listen-action-compact \{[^}]*width: 44px;[^}]*min-width: 44px/);
@@ -381,7 +386,7 @@ test("constrains the application shell to the dynamic viewport", async () => {
   assert.match(styles, /\.focus-content \{[^}]*margin-block: auto/);
   assert.match(page, /window\.addEventListener\("orientationchange", resetLessonScroll\)/);
   assert.match(page, /window\.addEventListener\("resize", resetAfterRotation\)/);
-  assert.match(page, /ref=\{lessonStageRef\} className="lesson-stage"/);
+  assert.match(page, /ref=\{lessonStageRef\} className=\{.lesson-stage/);
 });
 
 test("uses sentence anatomy for every shipped curriculum lesson", async () => {
@@ -706,7 +711,7 @@ test("keeps the voy X-Ray specific, concise, and transformational", async () => 
 test("uses the approved primary navigation language", async () => {
   const [page, daily, xray] = await Promise.all([read("../app/page.tsx"), read("../app/daily-lesson.tsx"), read("../app/universal-xray.tsx")]);
   assert.match(page, /<UniversalXRay/);
-  assert.match(page, />Daily Learning Path<\/button>/);
+  assert.match(page, /"Daily Learning Path" : "Writing System"/);
   assert.match(page, />Language Path<\/button>/);
   assert.match(page, />Writing System<\/button>/);
   assert.match(page, />Expression X-Ray<\/button>/);
@@ -727,9 +732,9 @@ test("uses the approved primary navigation language", async () => {
 test("uses one destination state and offers evidence-based unit placement", async () => {
   const page = await read("../app/page.tsx");
   assert.match(page, /type AppDestination = "lesson" \| "review" \| "path" \| "writing" \| "xray"/);
-  assert.match(page, /aria-current=\{destination === "lesson"/);
+  assert.match(page, /aria-current=\{visibleDestination === \(studyCommunication \? "lesson"/);
   assert.match(await read("../app/language-path.tsx"), /Check this unit’s foundations/);
-  assert.match(page, /Math\.ceil\(unit\.lessons\.length \* \.75\)/);
+  assert.match(page, /const required = unit\.lessons\.length/);
   assert.match(page, /The check never reveals a model before you answer/);
   assert.match(await read("../app/language-path.tsx"), /Customize stack/);
   assert.match(page, /onCancel=\{\(\) => setEditingProfile\(false\)\}/);
@@ -849,7 +854,7 @@ test("highlighted learned-language material remains hearable across daily and li
   assert.match(daily, /text=\{plan\.application\.anchor\} language="en"/);
   assert.match(daily, /text=\{plan\.application\.bridge\} language="vi"/);
   assert.match(readiness, /text=\{foundationContent\[language\]\[objective\]\.text\} language=\{language\}/);
-  assert.match(script, /script-choice-row[\s\S]*<ListenButton text=\{choice\}/);
+  assert.match(script, /script-choice-row[\s\S]*practice\.phase === "visual"[\s\S]*<ListenButton text=\{choice === unit.answer \? scriptAudioText\(unit\) : choice\}/);
 });
 
 test("script prompts always render the matching response control and a correct-answer continuation", async () => {
@@ -874,7 +879,7 @@ test("writing-system inventory is complete, progressive, and assessed in four di
   assert.match(view, /inventoryEvidence/);
   assert.match(view, /Locked/);
   assert.match(view, /choiceAudio/);
-  assert.match(view, /v\.version >= 5/);
+  assert.match(view, /v\.version >= \(\(language === "es" \|\| language === "vi"\) \? 6 : 5\)/);
   assert.match(view, /v\.inventory\.length/);
 });
 

@@ -3,13 +3,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { InteractiveSentenceModel } from "./interactive-sentence";
 import { analyzeXRayScope, languageSentence, xrayLanguages, xrayWordMatches, type LessonForTools, type XRayScope } from "./lesson-tools";
-import ListenButton from "./listen-button";
+import ListenButton, { LessonAudioSpeed } from "./listen-button";
+import AlignedPhraseComparison from "./aligned-phrase-comparison";
+import { phraseAlignmentFor } from "./phrase-alignment.ts";
 import { speechLanguage } from "./speech";
 import { buildXRayAnalysis, xrayLanguagePattern, xrayRecall, xrayRoleLabels, type XRayUnit } from "./xray-analysis";
 
 import { inspectXRayRange } from "./xray-focus";
 
-type Props = { lesson: LessonForTools; showBridge: boolean; model?: InteractiveSentenceModel; initialLanguage?: string };
+type Props = { lesson: LessonForTools; showBridge: boolean; allowedLanguages?: string[]; model?: InteractiveSentenceModel; initialLanguage?: string };
 
 export function UniversalXRay({ onClose, ...props }: Props & { onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -34,10 +36,10 @@ export function UniversalXRay({ onClose, ...props }: Props & { onClose: () => vo
 const views = ["Structure", "Compare", "Practice"] as const;
 type View = typeof views[number];
 
-export function XRayWorkspace({ lesson, showBridge, model, initialLanguage = "Spanish" }: Props) {
+export function XRayWorkspace({ lesson, showBridge, allowedLanguages, model, initialLanguage = "Spanish" }: Props) {
   const [view, setView] = useState<View>("Structure");
   const [language, setLanguage] = useState(initialLanguage);
-  const languages = useMemo(() => xrayLanguages(lesson, showBridge), [lesson, showBridge]);
+  const languages = useMemo(() => allowedLanguages ? [...new Set(allowedLanguages)].filter(language => Boolean(languageSentence(lesson,language))) : xrayLanguages(lesson, showBridge), [lesson, showBridge, allowedLanguages]);
   const active = languages.find((item) => item.toLowerCase() === language.toLowerCase()) ?? languages[0] ?? "Spanish";
   const analysis = useMemo(() => buildXRayAnalysis(lesson, active, languages, model), [lesson, active, languages, model]);
 
@@ -46,7 +48,7 @@ export function XRayWorkspace({ lesson, showBridge, model, initialLanguage = "Sp
       {views.map((item) => <button key={item} type="button" aria-pressed={view === item} onClick={() => setView(item)}>{item}</button>)}
     </div>
     {view === "Structure" && <>
-      <div className="xray-expression-stack" aria-label="Full expression">
+      <div className="xray-expression-stack" aria-label="Full expression"><LessonAudioSpeed />
         <FullExpression lesson={lesson} language={active} primary />
         {active !== "English" && <FullExpression lesson={lesson} language="English" />}
       </div>
@@ -55,7 +57,7 @@ export function XRayWorkspace({ lesson, showBridge, model, initialLanguage = "Sp
       </div>
       <XRayStructure key={active} lesson={lesson} language={active} languages={languages} {...analysis} />
     </>}
-    {view === "Compare" && <XRayComparison lesson={lesson} languages={languages} {...analysis} />}
+    {view === "Compare" && (phraseAlignmentFor(lesson) ? <AlignedPhraseComparison key={lesson.id} lesson={lesson} languages={languages} /> : <XRayComparison lesson={lesson} languages={languages} {...analysis} />)}
     {view === "Practice" && <XRayPractice lesson={lesson} active={active} languages={languages} transfer={analysis.editorial.transfer} />}
   </div>;
 }
@@ -65,7 +67,7 @@ function FullExpression({ lesson, language, primary = false }: { lesson: LessonF
   const text = languageSentence(lesson, language);
   return <div className="xray-expression" data-primary={primary}>
     <div><span>{language}{language === "English" ? " · Meaning anchor" : ""}</span><p lang={locale ?? undefined}>{text}</p></div>
-    {locale && <ListenButton text={text} language={locale} compact />}
+    {locale && <ListenButton text={text} language={locale} compact hideSpeed />}
   </div>;
 }
 
@@ -210,7 +212,7 @@ function XRayComparison({ lesson, languages, units, editorial }: Pick<ReturnType
   const aligned = units.filter((unit) => Object.keys(unit.forms).length > 1);
 
   return <section className="xray-section">
-    <h3>One meaning across languages</h3>
+    <h3>One meaning across languages</h3><LessonAudioSpeed />
     <div className="xray-comparison" style={{ "--xray-columns": languages.length } as React.CSSProperties}>
       {languages.map((language) => <FullExpression key={language} lesson={lesson} language={language} />)}
     </div>

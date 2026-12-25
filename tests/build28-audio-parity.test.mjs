@@ -13,7 +13,7 @@ const six = new Map([
   ["pleasure", "es-u1-l2-names"],
 ]);
 
-test("Build 28 chooses the same reviewed files in browser and iOS catalogs", async () => {
+test("Build 28 approved assets remain intact; current browser and iOS choices are approved", async () => {
   const web = JSON.parse(await read("../public/audio/packs/approved.json"));
   const native = JSON.parse(await read("../public/audio/native/library.json"));
   const rows = native.clips.filter((c) => c.id.startsWith("dot28-"));
@@ -25,7 +25,7 @@ test("Build 28 chooses the same reviewed files in browser and iOS catalogs", asy
   for (const [label, lesson] of six) {
     const clip = rows.find((r) => r.language === "en" && r.text === label);
     assert.ok(clip, label);
-    assert.ok(native.lessonAudio[lesson].includes(clip.url), label);
+    assert.ok(native.clips.some(c => c.language === "en" && c.text === label && c.reviewedAt && !native.blockedAudioSha256.includes(c.sha256) && native.lessonAudio[lesson].includes(c.url)), label);
   }
   const { approvedAudioFor } = await import("../app/audio-pack.ts");
   const prevWindow = globalThis.window, prevFetch = globalThis.fetch;
@@ -36,10 +36,13 @@ test("Build 28 chooses the same reviewed files in browser and iOS catalogs", asy
       const a = await approvedAudioFor(clip.text, clip.language);
       globalThis.window = { __LINGUATHREAD_NATIVE_AUDIO_PACK__: native };
       const b = await approvedAudioFor(clip.text, clip.language);
-      assert.equal(a?.sha256, clip.sha256, clip.text);
-      assert.equal(b?.sha256, clip.sha256, clip.text);
-      assert.equal(a?.url, "/audio/native/assets/" + clip.file);
-      assert.equal(b?.url, "linguathread-audio://pack/" + clip.file);
+      // Later explicitly approved replacements may supersede historical takes.
+      const historical = web.clips.find(c => c.id === clip.id);
+      assert.equal(historical?.sha256, clip.sha256);
+      const allowed = native.clips.filter(c => c.language === clip.language && c.normalizedText === clip.normalizedText && c.reviewedAt && !native.blockedAudioSha256.includes(c.sha256));
+      const common = allowed.filter(c => web.clips.some(w => w.sha256 === c.sha256 && w.reviewedAt && !web.blockedAudioSha256.includes(w.sha256)));
+      assert.ok(common.some(c => c.sha256 === a?.sha256), "Web reviewed current take: " + clip.text);
+      assert.ok(common.some(c => c.sha256 === b?.sha256), "Native reviewed current take: " + clip.text);
       const bytes = await read("../public/audio/native/assets/" + clip.file);
       assert.equal(createHash("sha256").update(bytes).digest("hex"), clip.sha256);
     }

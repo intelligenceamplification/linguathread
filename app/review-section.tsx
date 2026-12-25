@@ -1,9 +1,12 @@
 "use client";
+import { newSessionId } from "./session-id";
 
 import { useEffect, useRef, useState } from "react";
 import { sentenceAnatomyForLesson, type LessonDefinition } from "./curriculum";
 import { UniversalXRay } from "./universal-xray";
 import { languageSentence } from "./lesson-tools";
+import { alignmentCaution } from "./lesson-editorial.ts";
+import { listeningMeaningChoices } from "./assessment-integrity";
 import { normalizeReviewAnswer, reviewWordBank, reviewDirection } from "./review-language";
 import { checkedReviewTask, edgeEvidenceKey, reviewEnglishMeaning, reviewQueue, reviewTasks, type LearnerModel, type ReviewItem, type ReviewTask } from "./learning-engine";
 import ListenButton from "./listen-button";
@@ -27,7 +30,7 @@ type ReviewResult = { task: ReviewTask; outcome: "independent" | "reconstructed"
 
 function taskTitle(task: ReviewTask) {
   if (task.id.startsWith("stack-")) return `Connect the meaning in ${task.edge.toLanguage}`;
-  if (task.edge.fromModality === "audio") return "Listen and build";
+  if (task.edge.fromModality === "audio") return task.edge.toModality === "meaning" && task.edge.retrievalType === "recognition" ? "Listen and choose meaning" : "Listen and build";
   if (task.edge.retrievalType === "reconstruction") return "Rebuild the structure";
   return task.edge.toModality === "meaning" ? "Build the meaning" : `Build a sentence in ${task.edge.toLanguage}`;
 }
@@ -63,33 +66,36 @@ export default function ReviewSection({ course, model, languages, completedIds, 
   }
   const [paused, setPaused] = useState<{ item: ReviewItem; session: string } | null>(null);
   const languageKey = languages.join(":");
+  const activeDraftKey = `nuevo-flow.review.active.v1:${languageKey}`;
+  const cardsDraftKey = `nuevo-flow.review.cards.v1:${languageKey}`;
   useEffect(() => {
     let cancelled = false;
     queueMicrotask(() => {
       if (cancelled) return;
       try {
-        const cardDraft = JSON.parse(localStorage.getItem("nuevo-flow.review.cards.v1") || "null") as DailyCards | null;
+        const cardDraft = JSON.parse(localStorage.getItem(cardsDraftKey) || localStorage.getItem("nuevo-flow.review.cards.v1") || "null") as DailyCards | null;
         if (cardDraft && Array.isArray(cardDraft.ids) && typeof cardDraft.session === "string") {
           const catalog = flashcardCatalog(course, model, completedIds, languageKey.split(":"));
           const restoredCards = cardDraft.ids.map(id => catalog.find(card => card.id === id)).filter((card): card is Flashcard => Boolean(card));
-          if (restoredCards.length === cardDraft.ids.length) { setSavedCards(cardDraft); setCards(restoredCards); return; }
+          if (restoredCards.length === cardDraft.ids.length) { localStorage.setItem(cardsDraftKey,JSON.stringify(cardDraft)); localStorage.removeItem("nuevo-flow.review.cards.v1"); setSavedCards(cardDraft); setCards(restoredCards); return; }
         }
-        const saved = JSON.parse(localStorage.getItem("nuevo-flow.review.active.v1") || "null");
+        const saved = JSON.parse(localStorage.getItem(activeDraftKey) || localStorage.getItem("nuevo-flow.review.active.v1") || "null");
         const lesson = course.find(entry => entry.id === saved?.lessonId);
-        if (lesson && saved?.evidence?.edge && languageKey.split(":").includes(saved.evidence.language) && typeof saved.session === "string") {
+        if (lesson && saved?.evidence?.edge && languageKey.split(":").includes(saved.evidence.language) && ["English",...languageKey.split(":")].includes(saved.evidence.edge.fromLanguage) && ["English",...languageKey.split(":")].includes(saved.evidence.edge.toLanguage) && typeof saved.session === "string") {
+          localStorage.setItem(activeDraftKey,JSON.stringify(saved)); localStorage.removeItem("nuevo-flow.review.active.v1");
           const draft = { item: { lesson, evidence: saved.evidence, reason: saved.reason } as ReviewItem, session: saved.session };
           if (saved.paused) setPaused(draft); else { setSession(draft.session); setCurrent(draft.item); }
         }
       } catch { /* Ignore an unreadable draft. */ }
     });
     return () => { cancelled = true; };
-  }, [course, languageKey, model, completedIds]);
+  }, [course, languageKey, activeDraftKey, cardsDraftKey, model, completedIds]);
   const queue = planReviewItems(reviewQueue(course, model, languages, new Date(), true), rotation, 12, true);
   const dueCards = flashcardQueue(course, model, completedIds, languages);
-  if (cards) return <FlashcardRound cards={cards} savedRound={savedCards} onRoundChange={value => { localStorage.setItem("nuevo-flow.review.cards.v1", JSON.stringify(value)); }} onRating={(...args) => { onCardRating(...args); markReviewed(args[0].lesson); }} onFinish={() => { localStorage.removeItem("nuevo-flow.review.cards.v1"); setSavedCards(undefined); setCards(null); }} />;
-  if (current) return <ReviewRound key={session} item={current} languages={languages} session={session} onAttempt={onAttempt} onRevealed={onRevealed}
-    onClose={() => { localStorage.setItem("nuevo-flow.review.active.v1", JSON.stringify({ lessonId: current.lesson.id, evidence: current.evidence, reason: current.reason, session, paused: true })); setPaused({ item: current, session }); setCurrent(null); }} onFinish={() => { localStorage.removeItem("nuevo-flow.review.active.v1"); localStorage.removeItem(`nuevo-flow.review.round.v1:${session}`); setPaused(null); for (const task of reviewTasks(current, languages)) localStorage.removeItem(`nuevo-flow.review.assistance.v1:${encodeURIComponent(itemKey(current))}:${task.id}`); markReviewed(current.lesson, current); setSavedReview(true); setCurrent(null); }} />;
-  const start = (item: ReviewItem, existingSession?: string) => { const id = existingSession || crypto.randomUUID(); localStorage.setItem("nuevo-flow.review.active.v1", JSON.stringify({ lessonId: item.lesson.id, evidence: item.evidence, reason: item.reason, session: id, paused: false })); setPaused(null); setSession(id); setCurrent(item); };
+  if (cards) return <FlashcardRound cards={cards} savedRound={savedCards} onRoundChange={value => { localStorage.setItem(cardsDraftKey, JSON.stringify(value)); }} onRating={(...args) => { onCardRating(...args); markReviewed(args[0].lesson); }} onFinish={() => { localStorage.removeItem(cardsDraftKey); setSavedCards(undefined); setCards(null); }} />;
+  if (current) return <ReviewRound key={session} course={course} item={current} languages={languages} session={session} onAttempt={onAttempt} onRevealed={onRevealed}
+    onClose={() => { localStorage.setItem(activeDraftKey, JSON.stringify({ lessonId: current.lesson.id, evidence: current.evidence, reason: current.reason, session, paused: true })); setPaused({ item: current, session }); setCurrent(null); }} onFinish={() => { localStorage.removeItem(activeDraftKey); localStorage.removeItem(`nuevo-flow.review.round.v1:${session}`); setPaused(null); for (const task of reviewTasks(current, languages)) localStorage.removeItem(`nuevo-flow.review.assistance.v1:${encodeURIComponent(itemKey(current))}:${task.id}`); markReviewed(current.lesson, current); setSavedReview(true); setCurrent(null); }} />;
+  const start = (item: ReviewItem, existingSession?: string) => { const id = existingSession || newSessionId(); localStorage.setItem(activeDraftKey, JSON.stringify({ lessonId: item.lesson.id, evidence: item.evidence, reason: item.reason, session: id, paused: false })); setPaused(null); setSession(id); setCurrent(item); };
   return <div className="focus-content review-content review-landing">
     <p className="eyebrow">Review</p><h1>Make it stay.</h1>
     <p className="review-introduction">Return to what needs another listen or try.</p>
@@ -102,7 +108,7 @@ export default function ReviewSection({ course, model, languages, completedIds, 
       <p>{taskTitle(reviewTasks(queue[0], languages)[0])}</p><button className="primary-action" onClick={() => start(queue[0])}>Start review →</button>
       {queue.length > 1 && <details><summary>More to strengthen</summary>{queue.slice(1).map(item => <ReviewTopic key={itemKey(item)} item={item} languages={languages} onStart={() => start(item)} />)}</details>}
     </section> : <div className="review-empty"><h2>Nothing to strengthen right now.</h2><p>When a response needs another try, it will appear here after a short pause.</p></div>)}
-    {mode === "Flashcards" && <section className="review-recommendation" aria-label="Flashcards"><p className="eyebrow">Ready to revisit</p><h2>Recall, reveal, reconnect.</h2><p className="review-note">Bring familiar words and expressions to mind.</p>{dueCards.length ? <><p>{dueCards.length} cards ready · up to 6 per set</p><button className="primary-action" onClick={() => { const planned = planMixedFlashcards(orderByReviewExposure(dueCards, rotation), 6); const saved = { ids: planned.map(card => card.id), session: crypto.randomUUID(), position: 0, revealed: false }; localStorage.setItem("nuevo-flow.review.cards.v1", JSON.stringify(saved)); setSavedCards(saved); setCards(planned); }}>Start review →</button></> : <div className="review-empty"><h2>No cards due.</h2><p>Encountered material becomes available after a short pause.</p></div>}</section>}
+    {mode === "Flashcards" && <section className="review-recommendation" aria-label="Flashcards"><p className="eyebrow">Ready to revisit</p><h2>Recall, reveal, reconnect.</h2><p className="review-note">Bring familiar words and expressions to mind.</p>{dueCards.length ? <><p>{dueCards.length} cards ready · up to 6 per set</p><button className="primary-action" onClick={() => { const planned = planMixedFlashcards(orderByReviewExposure(dueCards, rotation), 6); const saved = { ids: planned.map(card => card.id), session: newSessionId(), position: 0, revealed: false }; localStorage.setItem(cardsDraftKey, JSON.stringify(saved)); setSavedCards(saved); setCards(planned); }}>Start review →</button></> : <div className="review-empty"><h2>No cards due.</h2><p>Encountered material becomes available after a short pause.</p></div>}</section>}
     {mode === "Listening" && <ListeningTopics course={course} model={model} languages={languages} completedIds={completedIds} rotation={rotation} onStart={start} />}
     <section className="review-alternatives"><h2>Other ways to review</h2>{(["Strengthen", "Flashcards", "Listening"] as const).filter(label => label !== mode).map(label => <button key={label} onClick={() => setMode(label)}><span><strong>{label}</strong><small>{label === "Flashcards" ? "Bring familiar words to mind" : label === "Listening" ? "Hear a phrase. Build what you hear." : "Give a difficult skill another try"}</small></span><span aria-hidden="true">›</span></button>)}</section>
     <button className="text-action review-return" onClick={onContinue}>Continue Daily Learning Path →</button>
@@ -137,8 +143,8 @@ function ListeningTopics({ course, model, languages, completedIds, rotation, onS
   </section>;
 }
 
-function ReviewRound({ item, languages, session, onAttempt, onRevealed, onClose, onFinish }: {
-  item: ReviewItem; languages: string[]; session: string; onAttempt: Attempt; onRevealed: (item: ReviewItem, task: ReviewTask, eventId: string) => void; onClose: () => void; onFinish: () => void;
+function ReviewRound({ course, item, languages, session, onAttempt, onRevealed, onClose, onFinish }: {
+  course: LessonDefinition[]; item: ReviewItem; languages: string[]; session: string; onAttempt: Attempt; onRevealed: (item: ReviewItem, task: ReviewTask, eventId: string) => void; onClose: () => void; onFinish: () => void;
 }) {
   const tasks = reviewTasks(item, languages);
   const [position, setPosition] = useState(0);
@@ -171,7 +177,7 @@ function ReviewRound({ item, languages, session, onAttempt, onRevealed, onClose,
     <p className="review-note">Guided practice helps you learn. A later independent check confirms what you remember.</p>
     <button className="primary-action" onClick={onFinish}>Back to review →</button>
   </div>;
-  return <ReviewResponse key={position} session={session} item={item} task={tasks[position]} languages={languages} position={position + 1} tasks={tasks} supportedByEarlierReveal={revealed || position > 0}
+  return <ReviewResponse key={position} session={session} course={course} item={item} task={tasks[position]} languages={languages} position={position + 1} tasks={tasks} supportedByEarlierReveal={revealed || position > 0}
     onAttempt={(task, correct, supported, latency, eventId) => {
       onAttempt(item, task, correct, supported, session, latency, eventId);
       if (correct) setResults(previous => [...previous, { task, outcome: supported ? "supported" : task.edge.retrievalType === "reconstruction" ? "reconstructed" : "independent" }]);
@@ -180,8 +186,8 @@ function ReviewRound({ item, languages, session, onAttempt, onRevealed, onClose,
     onNext={() => position + 1 < tasks.length ? setPosition(value => value + 1) : setComplete(true)} />;
 }
 
-function ReviewResponse({ session, item, task, languages, position, tasks, supportedByEarlierReveal, onAttempt, onReveal, onClose, onNext }: {
-  session: string; item: ReviewItem; task: ReviewTask; languages: string[]; position: number; tasks: ReviewTask[]; supportedByEarlierReveal: boolean;
+function ReviewResponse({ session, course, item, task, languages, position, tasks, supportedByEarlierReveal, onAttempt, onReveal, onClose, onNext }: {
+  session: string; course: LessonDefinition[]; item: ReviewItem; task: ReviewTask; languages: string[]; position: number; tasks: ReviewTask[]; supportedByEarlierReveal: boolean;
   onAttempt: (task: ReviewTask, correct: boolean, supported: boolean, latency: number, eventId: string) => void;
   onReveal: () => void; onClose: () => void; onNext: () => void;
 }) {
@@ -196,6 +202,7 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
   const [hinted, setHinted] = useState(false);
   const [targetHeard, setTargetHeard] = useState(false);
   const [selected, setSelected] = useState<number[]>([]);
+  const [meaningChoice,setMeaningChoice] = useState("");
   const [history, setHistory] = useState<number[][]>([]);
   const [restored, setRestored] = useState(false);
   const [independent, setIndependent] = useState(false);
@@ -205,22 +212,24 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
     queueMicrotask(() => {
     if (cancelled) return;
     try { const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-      if (saved) { setAttempted(Boolean(saved.attempted)); setFailures(Number(saved.failures) || 0); setHinted(Boolean(saved.hinted)); setTargetHeard(Boolean(saved.targetHeard)); setSelected(saved.build && (task.edge.fromModality !== "audio" || saved.listeningBuild || saved.textFallback) && Array.isArray(saved.selected) ? saved.selected : []); setStatus(saved.status === "correct" || saved.status === "revealed" || saved.status === "retry" ? saved.status : "idle"); setHeard(Boolean(saved.heard)); setReviewedAudio(Boolean(saved.reviewedAudio)); setTextFallback(Boolean(saved.textFallback)); setIndependent(Boolean(saved.independent)); }
+      if (saved) { setAttempted(Boolean(saved.attempted)); setFailures(Number(saved.failures) || 0); setHinted(Boolean(saved.hinted)); setTargetHeard(Boolean(saved.targetHeard)); setSelected(saved.build && (task.edge.fromModality !== "audio" || saved.listeningBuild || saved.textFallback) && Array.isArray(saved.selected) ? saved.selected : []); setStatus(saved.assessmentVersion === 2 && (saved.status === "correct" || saved.status === "revealed" || saved.status === "retry") ? saved.status : "idle"); setHeard(Boolean(saved.heard)); setReviewedAudio(Boolean(saved.reviewedAudio)); setTextFallback(Boolean(saved.textFallback)); setIndependent(saved.assessmentVersion===2 && Boolean(saved.independent)); setMeaningChoice(typeof saved.meaningChoice==="string"?saved.meaningChoice:""); }
     } catch { /* Ignore an unreadable draft. */ }
     setRestored(true);
     });
     return () => { cancelled = true; };
   }, [storageKey, task.edge.fromModality]);
-  useEffect(() => { if (restored) try { localStorage.setItem(storageKey, JSON.stringify({ attempted, failures, hinted, targetHeard, selected, status, heard, reviewedAudio, textFallback, independent, build: true, listeningBuild: task.edge.fromModality === "audio" && !textFallback })); } catch { /* Keep the current practice usable. */ } }, [storageKey, restored, attempted, failures, hinted, targetHeard, selected, status, heard, reviewedAudio, textFallback, independent, task.edge.fromModality]);
+  useEffect(() => { if (restored) try { localStorage.setItem(storageKey, JSON.stringify({ assessmentVersion:2, attempted, failures, hinted, targetHeard, selected, meaningChoice, status, heard, reviewedAudio, textFallback, independent, build: true, listeningBuild: task.edge.fromModality === "audio" && !textFallback })); } catch { /* Keep the current practice usable. */ } }, [storageKey, restored, attempted, failures, hinted, targetHeard, selected, meaningChoice, status, heard, reviewedAudio, textFallback, independent, task.edge.fromModality]);
   function saveNow(patch: Record<string, unknown>) {
-    try { const saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); localStorage.setItem(storageKey, JSON.stringify({ ...saved, ...patch })); } catch { /* Current practice remains usable. */ }
+    try { const saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); localStorage.setItem(storageKey, JSON.stringify({ ...saved, assessmentVersion:2, ...patch })); } catch { /* Current practice remains usable. */ }
   }
-  const listeningBuild = task.edge.fromModality === "audio" && !textFallback;
+  const listeningRecognition = task.edge.fromModality === "audio" && task.edge.toModality === "meaning" && task.edge.retrievalType === "recognition" && !textFallback && normalizeReviewAnswer(task.answer, "English") === normalizeReviewAnswer(item.lesson.sentence.anchor, "English") && normalizeReviewAnswer(task.prompt,task.edge.fromLanguage) === normalizeReviewAnswer(languageSentence(item.lesson,task.edge.fromLanguage),task.edge.fromLanguage);
+  const listeningBuild = task.edge.fromModality === "audio" && !textFallback && !listeningRecognition;
   const tileText = listeningBuild ? task.prompt : task.answer;
-  const effectiveTask = checkedReviewTask(task, textFallback);
+  const effectiveTask = listeningRecognition ? task : checkedReviewTask(task, textFallback);
   const tileLanguage = effectiveTask.edge.toLanguage;
   const tiles = reviewWordBank(item.lesson, tileLanguage, tileText, listeningBuild ? [] : task.accepted);
-  const response = selected.map(index => tiles[index]).join(" ");
+  const response = listeningRecognition ? meaningChoice : selected.map(index => tiles[index]).join(" ");
+  const recognitionChoices = listeningRecognition ? listeningMeaningChoices(item.lesson,course,`${session}:${position}:recognition`) : [];
   function changeTiles(next: number[]) { setHistory(previous => [...previous, selected]); setSelected(next); setStatus("idle"); }
 
   const started = useRef(0);
@@ -233,9 +242,9 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
   function check() {
     if (!restored || !response.trim() || locked || (listening && !heard)) return;
     const correct = (listeningBuild ? [task.prompt] : task.accepted).some(value => normalizeReviewAnswer(value, tileLanguage) === normalizeReviewAnswer(response, tileLanguage));
-    const supported = supportedByEarlierReveal || attempted || hinted || targetHeard || (listening && !reviewedAudio) || textFallback;
+    const supported = Boolean(alignmentCaution(item.lesson.id,task.language)) || supportedByEarlierReveal || attempted || hinted || targetHeard || (listening && !reviewedAudio) || textFallback;
     setIndependent(!supported);
-    saveNow({ attempted: true, failures: correct ? failures : failures + 1, status: correct ? "correct" : "retry", independent: !supported, selected, build: true, listeningBuild, hinted, targetHeard, heard, reviewedAudio, textFallback });
+    saveNow({ attempted: true, failures: correct ? failures : failures + 1, status: correct ? "correct" : "retry", independent: !supported, selected, meaningChoice, build: true, listeningBuild, hinted, targetHeard, heard, reviewedAudio, textFallback });
     // Capture latency in the Check button event.
     // eslint-disable-next-line react-hooks/purity
     onAttempt(effectiveTask, correct, supported, Math.max(0, Date.now() - started.current), `${session}:task:${position}:attempt:${failures + 1}`);
@@ -247,8 +256,9 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
       <p className="review-step-label">{item.lesson.title} <span>{position} of {tasks.length}</span></p>
       <progress className="review-progress" value={position - 1} max={tasks.length} aria-label="Review steps completed" />
     </header>
-    <p className="translation-direction">{listening ? "Listening practice" : "Guided practice"}</p>
-    <h1 className="exercise-title">{listening ? "Build what you heard." : effectiveTask.edge.toModality === "meaning" ? "Build the meaning." : "Build the phrase."}</h1>
+    {alignmentCaution(item.lesson.id,task.language) && <p className="review-note">Guided comparison · original translations differ in nuance.</p>}
+    <p className="translation-direction">{listeningRecognition ? "Listening recognition" : listening ? "Exact listening reconstruction" : "Guided reconstruction"}</p>
+    <h1 className="exercise-title">{listeningRecognition ? "What does the speaker mean?" : listening ? "Build what you heard." : effectiveTask.edge.toModality === "meaning" ? "Build the meaning." : `Build the ${tileLanguage} phrase.`}</h1>
     {!listening && <p className="review-prompt">{task.prompt.replace(/^Translate:\s*/i, "")}</p>}
     {position > 1 && <p className="review-note">Same meaning, another language. This is guided stacking practice.</p>}
     {!listening && englishMeaning && <p className="review-meaning"><span>English meaning</span> <span lang="en">{englishMeaning}</span></p>}
@@ -259,18 +269,19 @@ function ReviewResponse({ session, item, task, languages, position, tasks, suppo
     </>}
     {!listening && task.edge.toModality === "written" && speechLanguage(task.edge.toLanguage) && <ListenButton text={task.answer} language={speechLanguage(task.edge.toLanguage)!} contextText={languageSentence(item.lesson, task.edge.toLanguage)} vocabulary approvedOnly onPlayback={() => { saveNow({ targetHeard: true }); setTargetHeard(true); }} onError={() => setAudioError(true)} />}
     {!listening && audioError && <p className="review-note" role="status">Recording unavailable. Retry Listen or continue with text practice.</p>}
-    <ReviewPhraseBuilder direction={reviewDirection(tileLanguage)} words={tiles} selected={selected} disabled={locked || (listening && !heard)} onChange={changeTiles} canUndo={history.length > 0} onUndo={() => { setSelected(history[history.length - 1]); setHistory(history.slice(0, -1)); setStatus("idle"); }} />
-    {!locked && <button className="primary-action" disabled={!restored || !response.trim() || (listening && !heard)} onClick={check}>Check phrase</button>}
+    {listeningRecognition ? <fieldset className="listening-choices"><legend>{heard ? "Choose the meaning you heard" : "Listen before choosing."}</legend>{heard && recognitionChoices.map(meaning=><button key={meaning} type="button" className="quiet-action" aria-pressed={meaningChoice===meaning} disabled={locked} onClick={()=>{setMeaningChoice(meaning);setStatus("idle");}}>{meaning}</button>)}</fieldset> : <ReviewPhraseBuilder seed={`${session}:${position}:${tileText}`} direction={reviewDirection(tileLanguage)} words={tiles} selected={selected} disabled={locked || (listening && !heard)} onChange={changeTiles} canUndo={history.length > 0} onUndo={() => { setSelected(history[history.length - 1]); setHistory(history.slice(0, -1)); setStatus("idle"); }} />}
+    {!locked && <button className="primary-action" disabled={!restored || !response.trim() || (listening && !heard)} onClick={check}>{listeningRecognition ? "Check meaning" : "Check phrase"}</button>}
     {status === "retry" && <p role="status">{failures >= 2 ? "Consider showing the answer, or try again." : "Not quite. Try again or open a hint."}</p>}
     {!locked && <div className="review-assistance">{failures > 0 && <button className="text-action" onClick={() => { saveNow({ hinted: true }); setHinted(true); }}>Hint</button>}<button className="text-action" onClick={() => { saveNow({ status: "revealed", attempted: true }); setStatus("revealed"); onReveal(); }}>Show answer</button></div>}
     {hinted && !locked && <p className="review-note">{task.hint || (task.edge.toLanguage === "Vietnamese" ? item.lesson.bridgeMastery.hint : item.lesson.transform.hint)}</p>}
     {canInspect && <button type="button" className="text-action" onClick={() => setXrayOpen(true)}>Inspect this sentence in X-Ray</button>}
     {canInspect && xrayOpen && <UniversalXRay lesson={item.lesson}
-      showBridge={languages.includes("Vietnamese")} model={sentenceAnatomyForLesson(item.lesson)}
+      showBridge={languages.includes("Vietnamese")} allowedLanguages={["English",...languages]} model={sentenceAnatomyForLesson(item.lesson)}
       initialLanguage={tileLanguage} onClose={() => setXrayOpen(false)} />}
     {locked && <div className="feedback" role="status"><div>
-      <p>{status === "correct" ? (independent ? "Correct · reconstructed independently." : "Correct with support. Check it from memory again later.") : "Model revealed · no independent success recorded."}</p>
+      <p>{status === "correct" ? (independent ? (listeningRecognition ? "Correct · recognized independently." : "Correct · reconstructed independently.") : "Correct with support. Check it from memory again later.") : "Model revealed · no independent success recorded."}</p>
       {listening && status === "correct" && <p>{task.prompt}</p>}
+      {alignmentCaution(item.lesson.id,task.language) && <p className="review-note">{alignmentCaution(item.lesson.id,task.language)}</p>}
       {listening && englishMeaning && <p className="review-meaning"><span>English meaning</span> <span lang="en">{englishMeaning}</span></p>}
       {/* Showing a checked answer can support later tasks in this short round. */}
       {status === "revealed" && <p>{listeningBuild ? task.prompt : task.answer}</p>}
