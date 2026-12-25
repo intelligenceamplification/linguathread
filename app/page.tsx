@@ -545,7 +545,7 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
     if (!answer.trim() || feedback === "correct") return;
     const grade = assessResponse({answer, language:"English", mode:"meaning", model:view.recall.rescue.answer, accepted:view.recall.accepted, lessonId:lesson.id, knownPartial:view.recall.partial});
     setAssessmentNote(grade.message || "");
-    if (grade.status === "unverified") { setFeedback("unverified"); return; }
+    if (grade.status === "unverified") { setFailedAttempts(value => value + 1); setFeedback("unverified"); return; }
     const passed = grade.status === "correct";
     setFeedback(passed ? "correct" : "gentle");
     if (!passed) setFailedAttempts(value => value + 1);
@@ -559,7 +559,7 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
     const production = productionFor(lesson,productionLanguage);
     const grade = assessResponse({answer, language:productionLanguage, mode:"meaning", model:production.answer, accepted:production.accepted,lessonId:lesson.id});
     setAssessmentNote(grade.message || "");
-    if (grade.status === "unverified") { setFeedback("unverified"); return; }
+    if (grade.status === "unverified") { setFailedAttempts(value => value + 1); setFeedback("unverified"); return; }
     const passed = grade.status === "correct";
     recordAttempt("mastery", passed, productionLanguage, lesson, {
       fromLanguage: "English", toLanguage: productionLanguage, fromModality: "meaning", toModality: "written", retrievalType: "production",
@@ -945,7 +945,7 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
                 onSkip={() => skipLesson("English")}
               />
             )}
-            {feedback === "unverified" && <UnverifiedAnswer note={assessmentNote} onRetry={()=>resetAnswer()} onModel={()=>{noteAssessmentHelp();setFailedAttempts(3);setFeedback("idle");}} />}
+            {feedback === "unverified" && failedAttempts < 3 && <UnverifiedAnswer note={assessmentNote} onRetry={()=>resetAnswer()} onModel={()=>{noteAssessmentHelp();setFailedAttempts(3);setFeedback("idle");}} />}
             {feedback === "correct" && <Feedback kind="correct" title={answer} detail="The answer is now connected to the structure beneath it." action={sessionMode === "review" ? "Finish review" : "See the stack"} onClick={() => sessionMode === "review" ? finishLesson() : resetAnswer("sentence")} />}
             {feedback === "gentle" && !recallPartialHint && failedAttempts < 3 && <Feedback kind="gentle" title="Make the meaning explicit." detail={`${assessmentNote || view.recall.hint} · ${failedAttempts} of 3 attempts`} action="Try again" onClick={() => resetAnswer()} />}
           </div>
@@ -1010,7 +1010,7 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
             )}
             {feedback === "gentle" && failedAttempts < 3 && accelerated && productionLanguage === targetLanguage && <Feedback kind="gentle" title="This foundation is worth making explicit." detail={lesson.mastery.hint} action="Learn the foundation" onClick={learnFoundation} />}
             {feedback === "gentle" && failedAttempts < 3 && !(accelerated && productionLanguage === targetLanguage) && <Feedback kind="gentle" title={assessmentNote || productionFor(lesson,productionLanguage).hint} detail={`${failedAttempts} of 3 attempts · Try once more from memory.`} action="Try again" onClick={() => resetAnswer()} />}
-            {feedback === "unverified" && <UnverifiedAnswer note={assessmentNote} onRetry={()=>resetAnswer()} onModel={()=>{noteAssessmentHelp();setFailedAttempts(3);setFeedback("idle");}} />}
+            {feedback === "unverified" && failedAttempts < 3 && <UnverifiedAnswer note={assessmentNote} onRetry={()=>resetAnswer()} onModel={()=>{noteAssessmentHelp();setFailedAttempts(3);setFeedback("idle");}} />}
             {feedback === "correct" && (productionLanguage === secondaryLanguage || !bridgeEnabled || sessionMode === "review") && <Feedback kind="correct" title={answer} detail={`Accepted. Model: ${productionFor(lesson,productionLanguage).answer}`} action={sessionMode === "review" ? "Finish review" : "Reverse the direction"} onClick={() => sessionMode === "review" ? finishLesson() : resetAnswer("reverse")} />}
           </div>
         )}
@@ -1449,7 +1449,7 @@ function ReverseRecall({ lessonId, exercise, position, total, onAttempt, onCompl
   function checkAnswer() {
     if (!answer.trim() || feedback === "correct") return;
     const grade=assessResponse({answer,language:exercise.to,mode:"meaning",model:exercise.answer,accepted:exercise.accepted,lessonId});setNote(grade.message||"");
-    if(grade.status==="unverified"){setFeedback("unverified");return;}
+    if(grade.status==="unverified"){setFailedAttempts(value=>value+1);setFeedback("unverified");return;}
     const passed=grade.status==="correct";
     onAttempt(passed, exercise.evidenceLanguage, failedAttempts>0);
     if (!passed) setFailedAttempts((value) => value + 1);
@@ -1466,7 +1466,7 @@ function ReverseRecall({ lessonId, exercise, position, total, onAttempt, onCompl
       <AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={checkAnswer} placeholder="Write the English meaning" label="English answer" lang="en" />
       {feedback === "idle" && <button className="primary-action" disabled={!answer.trim()} onClick={checkAnswer}>Check meaning</button>}
     </> : <RecoveryBuilder answer={exercise.answer} language={exercise.to} onComplete={()=>{onAttempt(true,exercise.evidenceLanguage,true);onComplete();}} onSkip={onSkip} />}
-    {feedback === "unverified" && <UnverifiedAnswer note={note} onRetry={()=>{setAnswer("");setFeedback("idle");}} onModel={()=>{setFailedAttempts(3);setFeedback("idle");}} />}
+    {feedback === "unverified" && failedAttempts < 3 && <UnverifiedAnswer note={note} onRetry={()=>{setAnswer("");setFeedback("idle");}} onModel={()=>{setFailedAttempts(3);setFeedback("idle");}} />}
     {feedback === "gentle" && failedAttempts < 3 && <Feedback kind="gentle" title={note || "Return to the complete meaning."} detail={`${failedAttempts} of 3 attempts · Read the ${exercise.from} as a whole.`} action="Try again" onClick={() => { setAnswer(""); setFeedback("idle"); }} />}
     {feedback === "correct" && <Feedback kind="correct" title={answer} detail={`You recovered the meaning directly from ${exercise.from}.`} action={position < total ? "Continue reverse recall" : "Next · Speak"} onClick={onComplete} />}
   </div>;
