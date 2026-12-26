@@ -289,9 +289,18 @@ test("activates Vietnamese production from any non-native profile position", asy
   assert.match(source, /activeSelections\(profile\)/);
   assert.match(source, /activeTargets\.length === 2/);
   assert.match(source, /setProductionLanguage\(secondaryLanguage\)/);
-  assert.match(source, /response accepted/);
-  assert.match(source, /practised with support/);
+  assert.match(source, /setPrimaryAcceptedText\(answer\)/);
+  assert.match(source, /setPrimaryAcceptedSupported\(assistanceRef.current \|\| failedAttempts > 0\)/);
+  assert.doesNotMatch(source, /className="production-confirmation"/);
   assert.match(source, /English meaning/);
+});
+
+test("keeps lesson progress accessible without a competing visual navigation bar", async () => {
+  const [source, css] = await Promise.all([read("../app/page.tsx"), read("../app/globals.css")]);
+  assert.match(source, /className="lesson-progress-accessible" role="progressbar" aria-label="Lesson progress"/);
+  assert.match(css, /\.lesson-progress-accessible \{[^}]*clip-path: inset\(50%\)/);
+  assert.doesNotMatch(source, /className="progress-track" role="progressbar" aria-label="Lesson progress"/);
+  assert.match(source, /className="progress-track" role="progressbar" aria-label="Setup progress"/);
 });
 
 test("offers typed model recovery after three failed attempts in every language", async () => {

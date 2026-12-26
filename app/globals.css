@@ -104,6 +104,7 @@ button { color: inherit; }
 .xray-action { padding: 8px 12px; border: 1px solid var(--glass-edge); border-radius: 999px; background: var(--glass-clear); box-shadow: 0 5px 18px var(--glass-shadow), inset 0 1px 0 var(--glass-edge); color: var(--text-accent-strong); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); }
 
 .progress-track { height: 2px; margin: 0 clamp(22px, 4vw, 64px); background: var(--progress-wash); overflow: hidden; }
+.lesson-progress-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .progress-track span { display: block; height: 100%; background: var(--moss); transition: width .5s cubic-bezier(.2,.8,.2,1); }
 
 .lesson-stage { width: 100%; min-width: 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; padding: clamp(32px, 6vh, 72px) 22px; overflow-y: auto; }
@@ -216,12 +217,13 @@ button { color: inherit; }
 
 .exercise-title { font-size: clamp(2.4rem, 6vw, 5.2rem) !important; line-height: 1.05 !important; }
 .instruction { margin: 22px 0 40px; color: var(--muted); font-family: var(--serif); font-size: 1.05rem; line-height: 1.55; }
-.production-path { margin: -20px 0 34px; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--subtle); font-size: .72rem; }
+.production-path { margin: 12px 0 20px; flex-wrap: wrap; display: flex; justify-content: center; align-items: center; gap: 10px; color: var(--subtle); font-size: .72rem; }
 .production-path span { padding-bottom: 4px; border-bottom: 1px solid transparent; }
 .production-path span.active { color: var(--text-accent-strong); border-color: var(--moss); font-weight: 700; }
 .production-path span.complete { color: var(--text-accent); }
 .production-path i { color: var(--faint); font-style: normal; }
-.production-confirmation { width: fit-content; margin: -16px auto 22px; padding: 8px 12px; background: var(--sage); color: var(--text-accent-strong); font-size: .76rem; }
+.stage-mastery .exercise-content > .instruction { margin-bottom: 12px; }
+.stage-mastery .exercise-content > .assessment-kind { margin: 0 0 12px; }
 .answer-field { display: block; width: min(640px, 100%); min-height: 112px; max-height: min(40svh, 320px); margin: 30px auto 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--control-wash); color: var(--ink); caret-color: var(--moss); text-align: left; font-size: clamp(1.1rem, 3.2vw, 1.35rem); line-height: 1.5; outline: none; resize: none; overflow-y: auto; overflow-wrap: anywhere; scroll-margin-block: 16px 84px; }
 .answer-field:focus { border-color: var(--moss-dark); box-shadow: 0 0 0 3px color-mix(in srgb, var(--moss) 12%, transparent); }
 .answer-field::placeholder { color: var(--subtle); }

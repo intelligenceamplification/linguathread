@@ -859,9 +859,7 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
       </header>
 
       {visibleDestination === "lesson" && !dailyPractice && stage !== "complete" && (
-        <div className="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
-          <span style={{ width: `${Math.max(4, progress)}%` }} />
-        </div>
+        <div className="lesson-progress-accessible" role="progressbar" aria-label="Lesson progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)} />
       )}
 
       <section ref={lessonStageRef} className={`lesson-stage${curriculumStatus?.source !== "published" ? " curriculum-recovery-stage" : ""}`} aria-label="Learning activity">
@@ -994,7 +992,6 @@ function Lesson({ profile, targetLanguage, profileStatus, entryIntent, onEditLan
             <h1 className="exercise-title">{productionFor(lesson,productionLanguage).prompt}</h1>
             <p className="instruction">{productionFor(lesson,productionLanguage).instruction}</p><p className="assessment-kind">{alignmentCaution(lesson.id,productionLanguage) ? "Guided comparison · original recordings differ in meaning" : "Meaning · reviewed equivalent expressions accepted"}</p>{alignmentCaution(lesson.id,productionLanguage) && <p className="instruction">{alignmentCaution(lesson.id,productionLanguage)}</p>}
             {bridgeEnabled && <p className="production-path"><span className={productionLanguage === targetLanguage ? "active" : "complete"}>English meaning</span><i>→</i><span className={productionLanguage === targetLanguage ? "active" : "complete"}>{targetLanguage}</span><i>→</i><span className={productionLanguage === secondaryLanguage ? "active" : ""}>{secondaryLanguage}</span></p>}
-            {spanishConfirmed && productionLanguage === secondaryLanguage && <p className="production-confirmation">{targetLanguage} {primaryAcceptedSupported ? "practised with support" : "response accepted"} · {primaryAcceptedText || view.primary.answer}</p>}
             {failedAttempts < 3 ? (
               <>
                 <AnswerField value={answer} onChange={(value) => { setAnswer(value); setFeedback("idle"); }} onEnter={checkMastery} placeholder={productionLanguage === "Spanish" ? "Escribe en español" : "Viết bằng tiếng Việt"} label={`${productionLanguage} answer`} lang={productionLanguage === "Spanish" ? "es" : "vi"} />
